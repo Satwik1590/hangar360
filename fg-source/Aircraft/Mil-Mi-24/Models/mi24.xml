@@ -1,0 +1,837 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+
+<PropertyList include="Mil-Mi-24-bombableinclude.xml">
+
+  <path>mi24.ac</path>
+
+  <!-- MP sound call -->
+  <sound>
+    <path>Aircraft/Mil-Mi-24/Sounds/mp-sound.xml</path>
+  </sound>
+
+  <nasal>
+    <load>
+      var livery_update = aircraft.livery_update.new("Aircraft/Mil-Mi-24/Models/Liveries", 10);
+    </load>
+
+    <unload>
+      livery_update.stop();
+    </unload>
+  </nasal>
+
+  <animation>
+    <!-- Objets opaques -->
+    <object-name>fuselage</object-name>
+    <object-name>porteGH</object-name>
+    <object-name>porteGB</object-name>
+    <object-name>porteDH</object-name>
+    <object-name>porteDB</object-name>
+    <object-name>portepilote</object-name>
+    <object-name>ailes</object-name>
+    <object-name>ailes2</object-name>
+    <object-name>tourvitres</object-name>
+    <object-name>porteA</object-name>
+    <object-name>porteG</object-name>
+    <object-name>porteG2</object-name>
+    <object-name>porteD</object-name>
+    <object-name>porteD2</object-name>
+    <object-name>supports</object-name>
+    <object-name>supportrotor</object-name>
+    <object-name>antennes</object-name>
+    <object-name>supportslampes</object-name>
+    <object-name>perche</object-name>
+    <object-name>air</object-name>
+    <object-name>poignees</object-name>
+    <object-name>gun-base</object-name>
+    <object-name>tourelle</object-name>
+    <object-name>nozeL</object-name>
+    <object-name>nozeR</object-name>
+    <object-name>IR-cooler-housing</object-name>
+    <object-name>IR-cooler-tube</object-name>
+    <object-name>gsh30</object-name>
+    <object-name>headlight</object-name>
+
+    <object-name>trous</object-name>
+    <object-name>cachesentrees</object-name>
+    <object-name>entreecentrale</object-name>
+    <object-name>sortiesair</object-name>
+    <object-name>axeA</object-name>
+    <object-name>axeA0</object-name>
+    <object-name>axeA1</object-name>
+    <object-name>axeA2</object-name>
+    <object-name>axeA3</object-name>
+    <object-name>axeA4</object-name>
+    <object-name>roueA</object-name>
+    <object-name>axeG</object-name>
+    <object-name>roueG</object-name>
+    <object-name>axeD</object-name>
+    <object-name>roueD</object-name>
+    <object-name>patte</object-name>
+    <object-name>sousmissiles</object-name>
+    <object-name>cables</object-name>
+    <object-name>gun-core</object-name>
+    <object-name>gun-barels</object-name>
+    <object-name>IR-cooler-gill</object-name>
+    <object-name>IR-cooler-rim</object-name>
+    <object-name>flare-disp</object-name>
+    <object-name>gsh30-cannon</object-name>
+
+    <!-- Objets transparents -->
+    <object-name>vitres</object-name>
+    <object-name>vitrepilote</object-name>
+    <object-name>vitresG</object-name>
+    <object-name>vitresD</object-name>
+    <object-name>lampes</object-name>
+    <object-name>lampeRed</object-name>
+    <object-name>lampeGreen</object-name>
+    <object-name>headlight.glass</object-name>
+    <!-- HDR mode -->
+    <object-name>HDRvitres</object-name>
+    <object-name>HDRvitrepilote</object-name>
+    <object-name>HDRvitresG</object-name>
+    <object-name>HDRvitresD</object-name>
+  </animation>
+
+  <animation>
+    <type>material</type>
+    <object-name>fuselage</object-name>
+    <object-name>porteGH</object-name>
+    <object-name>porteGB</object-name>
+    <object-name>porteDH</object-name>
+    <object-name>porteDB</object-name>
+    <object-name>portepilote</object-name>
+    <object-name>ailes</object-name>
+    <object-name>ailes2</object-name>
+    <object-name>tourvitres</object-name>
+    <object-name>porteA</object-name>
+    <object-name>porteG</object-name>
+    <object-name>porteG2</object-name>
+    <object-name>porteD</object-name>
+    <object-name>porteD2</object-name>
+    <object-name>supports</object-name>
+    <object-name>supportrotor</object-name>
+    <object-name>antennes</object-name>
+    <object-name>supportslampes</object-name>
+    <object-name>perche</object-name>
+    <object-name>air</object-name>
+    <object-name>poignees</object-name>
+    <object-name>gun-base</object-name>
+    <object-name>tourelle</object-name>
+    <object-name>nozeL</object-name>
+    <object-name>nozeR</object-name>
+    <object-name>IR-cooler-housing</object-name>
+    <object-name>IR-cooler-tube</object-name>
+    <object-name>gsh30</object-name>
+    <object-name>headlight</object-name>
+    <object-name>trous</object-name>
+    <object-name>cachesentrees</object-name>
+    <object-name>entreecentrale</object-name>
+    <object-name>sortiesair</object-name>
+    <object-name>axeA</object-name>
+    <object-name>axeA0</object-name>
+    <object-name>axeA1</object-name>
+    <object-name>axeA2</object-name>
+    <object-name>axeA3</object-name>
+    <object-name>axeA4</object-name>
+    <object-name>roueA</object-name>
+    <object-name>axeG</object-name>
+    <object-name>roueG</object-name>
+    <object-name>axeD</object-name>
+    <object-name>roueD</object-name>
+    <object-name>patte</object-name>
+    <object-name>sousmissiles</object-name>
+    <object-name>cables</object-name>
+    <object-name>gun-core</object-name>
+    <object-name>gun-barels</object-name>
+    <object-name>IR-cooler-gill</object-name>
+    <object-name>IR-cooler-rim</object-name>
+    <object-name>flare-disp</object-name>
+    <object-name>gsh30-cannon</object-name>
+    <object-name>vitres</object-name>
+    <object-name>vitrepilote</object-name>
+    <object-name>vitresG</object-name>
+    <object-name>vitresD</object-name>
+    <object-name>lampes</object-name>
+    <object-name>lampeRed</object-name>
+    <object-name>lampeGreen</object-name>
+    <object-name>headlight.glass</object-name>
+    <object-name>HDRvitres</object-name>
+    <object-name>HDRvitrepilote</object-name>
+    <object-name>HDRvitresG</object-name>
+    <object-name>HDRvitresD</object-name>
+
+    <property-base>sim/model/livery</property-base>
+    <texture-prop>texture</texture-prop>
+    <texture>texture.png</texture>
+    <specular>
+      <red-prop>specular/red</red-prop>
+      <green-prop>specular/green</green-prop>
+      <blue-prop>specular/blue</blue-prop>
+    </specular>
+  </animation>
+
+  <effect>
+    <inherits-from>Aircraft/Mil-Mi-24/Models/Effects/Bump/bumpspec</inherits-from>
+    <object-name>fuselage</object-name>
+    <object-name>porteGH</object-name>
+    <object-name>porteGB</object-name>
+    <object-name>porteDH</object-name>
+    <object-name>porteDB</object-name>
+    <object-name>portepilote</object-name>
+    <object-name>ailes</object-name>
+    <object-name>ailes2</object-name>
+    <object-name>tourvitres</object-name>
+    <object-name>porteA</object-name>
+    <object-name>porteG</object-name>
+    <object-name>porteG2</object-name>
+    <object-name>porteD</object-name>
+    <object-name>porteD2</object-name>
+    <object-name>supports</object-name>
+    <object-name>supportrotor</object-name>
+    <object-name>antennes</object-name>
+    <object-name>supportslampes</object-name>
+    <object-name>perche</object-name>
+    <object-name>air</object-name>
+    <object-name>poignees</object-name>
+    <object-name>gun-base</object-name>
+    <object-name>tourelle</object-name>
+    <object-name>nozeL</object-name>
+    <object-name>nozeR</object-name>
+    <object-name>IR-cooler-housing</object-name>
+    <object-name>IR-cooler-tube</object-name>
+    <object-name>gsh30</object-name>
+    <object-name>headlight</object-name>
+  </effect>
+
+  <!-- working for Compositor -->
+  <effect>
+    <inherits-from>Effects/Glass/glass</inherits-from>
+    <object-name>HDRvitres</object-name>
+    <object-name>HDRvitresG</object-name>
+    <object-name>HDRvitresD</object-name>
+    <object-name>HDRvitrepilote</object-name>
+  </effect>
+
+  <effect>
+    <inherits-from>Effects/Glass/glassrain</inherits-from>
+    <object-name>vitres</object-name>
+    <object-name>vitresG</object-name>
+    <object-name>vitresD</object-name>
+    <object-name>vitrepilote</object-name>
+  </effect>
+
+  <!-- Sélection des vitres en fonction de HDR ou pas -->
+  <animation>
+    <type>select</type>
+    <condition>
+      <!-- <property>sim/rendering/hdr/hdr-enabled</property> -->
+      <property>sim/multiplay/generic/bool[2]</property>
+    </condition>
+    <object-name>HDRvitres</object-name>
+    <object-name>HDRvitresG</object-name>
+    <object-name>HDRvitresD</object-name>
+    <object-name>HDRvitrepilote</object-name>
+  </animation>
+
+  <animation>
+    <type>select</type>
+    <condition>
+      <!-- <not><property>sim/rendering/hdr/hdr-enabled</property></not> -->
+      <not><property>sim/multiplay/generic/bool[2]</property></not>
+    </condition>
+    <object-name>vitres</object-name>
+    <object-name>vitresG</object-name>
+    <object-name>vitresD</object-name>
+    <object-name>vitrepilote</object-name>
+  </animation>
+
+  <animation>
+    <type>select</type>
+    <object-name>IR-cooler-tube</object-name>
+    <object-name>IR-cooler-housing</object-name>
+    <object-name>IR-cooler-rim</object-name>
+    <object-name>IR-cooler-gill</object-name>
+    <condition>
+      <!-- <property>sim/model/mi24/ir-cooler</property> -->
+      <property>sim/multiplay/generic/bool[1]</property>
+    </condition>
+  </animation>
+
+  <animation>
+    <type>select</type>
+    <object-name>tourelle</object-name>
+    <object-name>gun-base</object-name>
+    <object-name>gun-core</object-name>
+    <object-name>gun-barels</object-name>
+    <condition>
+      <equals>
+        <!-- <property>sim/modem/mode</property> -->
+        <property>sim/multiplay/generic/string[0]</property>
+        <value>HindE</value>
+      </equals>
+    </condition>
+  </animation>
+
+  <animation>
+    <type>select</type>
+    <object-name>gsh30</object-name>
+    <object-name>gsh30-cannon</object-name>
+    <condition>
+      <equals>
+        <!-- <property>sim/modem/mode</property> -->
+        <property>sim/multiplay/generic/string[0]</property>
+        <value>HindF</value>
+      </equals>
+    </condition>
+  </animation>
+
+  <model>
+    <path>Interior/interior.xml</path>
+  </model>
+
+  <model>
+    <path>light/all-lights.xml</path>
+  </model>
+
+  <model>
+    <path>Effects/ground/all-ground.xml</path>
+  </model>
+
+  <model>
+    <path>Effects/Weapons/3D/all-weapons.xml</path>
+  </model>
+
+  <model>
+    <path>Effects/Weapons/guns/all-fires.xml</path>
+  </model>
+
+  <model>
+    <path>Effects/Particles/all-particles.xml</path>
+  </model>
+
+  <model>
+    <path>Effects/cranking/all-crankings.xml</path>
+  </model>
+
+  <model>
+    <path>Externals/MainRotor/all-mainrotor.xml</path>
+  </model>
+
+  <model>
+    <path>Externals/TailRotor/all-tailrotor.xml</path>
+  </model>
+
+  <!-- Les portes des trains -->
+  <animation>
+    <type>rotate</type>
+    <object-name>porteA</object-name>
+    <property>gear/gear[0]/position-norm</property>
+    <factor> 105 </factor>
+    <center>
+      <x-m> -5.701 </x-m>
+      <y-m>  0.000 </y-m>
+      <z-m> -2.107 </z-m>
+    </center>
+    <axis>
+      <x> 0 </x>
+      <y> 1 </y>
+      <z> 0 </z>
+    </axis>
+  </animation>
+
+  <animation>
+    <type>rotate</type>
+    <object-name>porteG</object-name>
+    <property>gear/gear[1]/position-norm</property>
+    <interpolation>
+      <entry><ind> 0.0 </ind><dep>    0 </dep></entry>
+      <entry><ind> 0.3 </ind><dep> -110 </dep></entry>
+      <entry><ind> 1.0 </ind><dep> -110 </dep></entry>
+    </interpolation>
+    <axis>
+      <x1-m> -0.711 </x1-m>
+      <y1-m> -0.831 </y1-m>
+      <z1-m> -1.778 </z1-m>
+      <x2-m> -0.421 </x2-m>
+      <y2-m> -0.821 </y2-m>
+      <z2-m> -1.713 </z2-m>
+    </axis>
+  </animation>
+
+  <animation>
+    <type>rotate</type>
+    <object-name>porteG2</object-name>
+    <property>gear/gear[1]/position-norm</property>
+    <interpolation>
+      <entry><ind> 0.0 </ind><dep>   0 </dep></entry>
+      <entry><ind> 0.3 </ind><dep> -80 </dep></entry>
+      <entry><ind> 0.9 </ind><dep> -80 </dep></entry>
+      <entry><ind> 1.0 </ind><dep>   0 </dep></entry>
+    </interpolation>
+    <axis>
+      <x1-m>  0.351 </x1-m>
+      <y1-m> -0.591 </y1-m>
+      <z1-m> -1.786 </z1-m>
+      <x2-m>  0.355 </x2-m>
+      <y2-m> -0.415 </y2-m>
+      <z2-m> -1.894 </z2-m>
+    </axis>
+  </animation>
+
+  <animation>
+    <type>rotate</type>
+    <object-name>porteD</object-name>
+    <property>gear/gear[2]/position-norm</property>
+    <interpolation>
+      <entry><ind> 0.0 </ind><dep>    0 </dep></entry>
+      <entry><ind> 0.3 </ind><dep> -110 </dep></entry>
+      <entry><ind> 1.0 </ind><dep> -110 </dep></entry>
+    </interpolation>
+    <axis>
+      <x1-m> -0.421 </x1-m>
+      <y1-m>  0.821 </y1-m>
+      <z1-m> -1.713 </z1-m>
+      <x2-m> -0.711 </x2-m>
+      <y2-m>  0.831 </y2-m>
+      <z2-m> -1.778 </z2-m>
+    </axis>
+  </animation>
+
+  <animation>
+    <type>rotate</type>
+    <object-name>porteD2</object-name>
+    <property>gear/gear[2]/position-norm</property>
+    <interpolation>
+      <entry><ind> 0.0 </ind><dep>   0 </dep></entry>
+      <entry><ind> 0.3 </ind><dep> -80 </dep></entry>
+      <entry><ind> 0.9 </ind><dep> -80 </dep></entry>
+      <entry><ind> 1.0 </ind><dep>   0 </dep></entry>
+    </interpolation>
+    <axis>
+      <x1-m>  0.355 </x1-m>
+      <y1-m>  0.415 </y1-m>
+      <z1-m> -1.894 </z1-m>
+      <x2-m>  0.351 </x2-m>
+      <y2-m>  0.591 </y2-m>
+      <z2-m> -1.786 </z2-m>
+    </axis>
+  </animation>
+
+  <!-- Les trains de roues -->
+  <animation>
+    <name>TrainAvant</name>
+    <object-name>axeA</object-name>
+    <object-name>axeA0</object-name>
+    <object-name>axeA1</object-name>
+    <object-name>axeA2</object-name>
+    <object-name>axeA3</object-name>
+    <object-name>axeA4</object-name>
+    <object-name>roueA</object-name>
+  </animation>
+
+  <animation>
+    <type>rotate</type>
+    <object-name>TrainAvant</object-name>
+    <property>gear/gear[0]/position-norm</property>
+    <interpolation>
+      <entry><ind> 0 </ind><dep> -82 </dep></entry>
+      <entry><ind> 1 </ind><dep>   0 </dep></entry>
+    </interpolation>
+    <center>
+      <x-m> -5.538 </x-m>
+      <y-m>  0.000 </y-m>
+      <z-m> -1.787 </z-m>
+    </center>
+    <axis>
+      <x> 0 </x>
+      <y> 1 </y>
+      <z> 0 </z>
+    </axis>
+  </animation>
+
+  <animation>
+    <name>TrainGauche</name>
+    <object-name>axeG</object-name>
+    <object-name>roueG</object-name>
+  </animation>
+
+  <animation>
+    <type>rotate</type>
+    <object-name>TrainGauche</object-name>
+    <property>gear/gear[1]/position-norm</property>
+    <interpolation>
+      <entry><ind> 0 </ind><dep> -95 </dep></entry>
+      <entry><ind> 1 </ind><dep>   0 </dep></entry>
+    </interpolation>
+    <axis>
+      <x1-m> -0.916 </x1-m>
+      <y1-m> -0.747 </y1-m>
+      <z1-m> -1.658 </z1-m>
+      <x2-m> -0.916 </x2-m>
+      <y2-m> -0.424 </y2-m>
+      <z2-m> -2.043 </z2-m>
+    </axis>
+  </animation>
+
+  <animation>
+    <name>TrainDroit</name>
+    <object-name>axeD</object-name>
+    <object-name>roueD</object-name>
+  </animation>
+
+  <animation>
+    <type>rotate</type>
+    <object-name>TrainDroit</object-name>
+    <property>gear/gear[2]/position-norm</property>
+    <interpolation>
+      <entry><ind> 0 </ind><dep> -95 </dep></entry>
+      <entry><ind> 1 </ind><dep>   0 </dep></entry>
+    </interpolation>
+    <axis>
+      <x1-m> -0.916 </x1-m>
+      <y1-m>  0.424 </y1-m>
+      <z1-m> -2.043 </z1-m>
+      <x2-m> -0.916 </x2-m>
+      <y2-m>  0.747 </y2-m>
+      <z2-m> -1.658 </z2-m>
+    </axis>
+  </animation>
+
+  <!-- Steering -->
+  <animation>
+    <type>rotate</type>
+    <object-name>axeA</object-name>
+    <object-name>axeA0</object-name>
+    <object-name>axeA3</object-name>
+    <object-name>roueA</object-name>
+    <property>gear/gear[0]/caster-angle-deg</property>
+    <factor> -0.6 </factor>
+    <center>
+      <x-m> -5.53719 </x-m>
+      <y-m>  0.00000 </y-m>
+      <z-m> -2.17125 </z-m>
+    </center>
+    <axis>
+      <x> 0 </x>
+      <y> 0 </y>
+      <z> 1 </z>
+    </axis>
+  </animation>
+
+  <!-- Rotation des roues lors du roulage -->
+  <animation>
+    <type>spin</type>
+    <object-name>roueA</object-name>
+    <!-- <property>gear/gear[0]/rollspeed-ms</property> -->
+    <property>sim/multiplay/generic/float[14]</property>
+    <factor> 30 </factor>
+    <center>
+      <x-m> -5.53755 </x-m>
+      <y-m>  0.00000 </y-m>
+      <z-m> -2.70736 </z-m>
+    </center>
+    <axis>
+      <x>  0 </x>
+      <y> -1 </y>
+      <z>  0 </z>
+    </axis>
+  </animation>
+
+  <animation>
+    <type>spin</type>
+    <object-name>roueG</object-name>
+    <!-- <property>gear/gear[1]/rollspeed-ms</property> -->
+    <property>sim/multiplay/generic/float[15]</property>
+    <factor> 30 </factor>
+    <center>
+      <x-m> -0.74400 </x-m>
+      <y-m> -1.31694 </y-m>
+      <z-m> -2.54459 </z-m>
+    </center>
+    <axis>
+      <x>  0 </x>
+      <y> -1 </y>
+      <z>  0 </z>
+    </axis>
+  </animation>
+
+  <animation>
+    <type>spin</type>
+    <object-name>roueD</object-name>
+    <!-- <property>gear/gear[2]/rollspeed-ms</property> -->
+    <property>sim/multiplay/generic/float[16]</property>
+    <factor> 30 </factor>
+    <center>
+      <x-m> -0.74400 </x-m>
+      <y-m>  1.31694 </y-m>
+      <z-m> -2.54459 </z-m>
+    </center>
+    <axis>
+      <x>  0 </x>
+      <y> -1 </y>
+      <z>  0 </z>
+    </axis>
+  </animation>
+
+  <!-- compression -->
+  <animation>
+    <type>translate</type>
+    <object-name>axeA</object-name>
+    <object-name>axeA0</object-name>
+    <object-name>axeA3</object-name>
+    <object-name>roueA</object-name>
+    <!-- <property>gear/gear[0]/compression-norm</property> -->
+    <property>sim/multiplay/generic/float[34]</property>
+    <interpolation>
+      <entry><ind> 0.00 </ind><dep>  0.00 </dep></entry>
+      <!-- <entry><ind> 0.27 </ind><dep> -0.11 </dep></entry> -->
+      <entry><ind> 1.00 </ind><dep> -0.18 </dep></entry>
+    </interpolation>
+    <axis>
+      <x>  0 </x>
+      <y>  0 </y>
+      <z> -1 </z>
+    </axis>
+  </animation>
+
+  <animation>
+    <type>rotate</type>
+    <object-name>TrainGauche</object-name>
+    <!-- <property>gear/gear[1]/compression-norm</property> -->
+    <property>sim/multiplay/generic/float[35]</property>
+    <interpolation>
+      <entry><ind> 0.0 </ind><dep> -3 </dep></entry>
+      <entry><ind> 0.1 </ind><dep>  1 </dep></entry>
+      <entry><ind> 1.0 </ind><dep>  4 </dep></entry>
+    </interpolation>
+    <axis>
+      <x1-m> -0.557518 </x1-m>
+      <y1-m> -0.350569 </y1-m>
+      <z1-m> -2.106210 </z1-m>
+      <x2-m> -0.909962 </x2-m>
+      <y2-m> -0.436430 </y2-m>
+      <z2-m> -2.155060 </z2-m>
+    </axis>
+  </animation>
+
+  <animation>
+    <type>rotate</type>
+    <object-name>TrainDroit</object-name>
+    <!-- <property>gear/gear[2]/compression-norm</property> -->
+    <property>sim/multiplay/generic/float[36]</property>
+    <interpolation>
+      <entry><ind> 0.0 </ind><dep> -3 </dep></entry>
+      <entry><ind> 0.1 </ind><dep>  1 </dep></entry>
+      <entry><ind> 1.0 </ind><dep>  4 </dep></entry>
+    </interpolation>
+    <axis>
+      <x2-m> -0.557518 </x2-m>
+      <y2-m>  0.350569 </y2-m>
+      <z2-m> -2.106210 </z2-m>
+      <x1-m> -0.909962 </x1-m>
+      <y1-m>  0.436430 </y1-m>
+      <z1-m> -2.155060 </z1-m>
+    </axis>
+  </animation>
+
+  <!-- Porte pilote -->
+  <animation>
+    <type>pick</type>
+    <object-name>portepilote</object-name>
+    <object-name>vitrepilote</object-name>
+    <object-name>HDRvitrepilote</object-name>
+    <visible>true</visible>
+    <action>
+      <button>0</button>
+      <repeatable>false</repeatable>
+      <binding>
+        <condition>
+          <and>
+            <property>gear/gear[0]/wow</property>
+            <property>gear/gear[1]/wow</property>
+            <property>gear/gear[2]/wow</property>
+            <less-than>
+              <property>gear/gear[0]/rollspeed-ms</property>
+              <value>10</value>
+            </less-than>
+          </and>
+        </condition>
+        <command>nasal</command>
+        <script>doors.crew.toggle();</script>
+      </binding>
+    </action>
+  </animation>
+
+  <animation>
+    <type>rotate</type>
+    <object-name>portepilote</object-name>
+    <object-name>vitrepilote</object-name>
+    <object-name>HDRvitrepilote</object-name>
+    <!-- <property>sim/model/door-positions/crew/position-norm</property> -->
+    <property>sim/multiplay/generic/float[11]</property>
+    <factor> -100 </factor>
+    <axis>
+      <x1-m> -5.021 </x1-m>
+      <y1-m>  0.867 </y1-m>
+      <z1-m> -1.019 </z1-m>
+      <x2-m> -5.021 </x2-m>
+      <y2-m>  0.805 </y2-m>
+      <z2-m> -0.836 </z2-m>
+    </axis>
+  </animation>
+
+  <!-- Portes de la soute -->
+  <animation>
+    <type>pick</type>
+    <object-name>porteGH</object-name>
+    <object-name>vitresG</object-name>
+    <object-name>HDRvitresG</object-name>
+    <object-name>porteDH</object-name>
+    <object-name>vitresD</object-name>
+    <object-name>HDRvitresD</object-name>
+    <object-name>porteGB</object-name>
+    <object-name>porteDB</object-name>
+    <visible>true</visible>
+    <action>
+      <button>0</button>
+      <repeatable>false</repeatable>
+      <binding>
+        <condition>
+          <and>
+            <property>gear/gear[0]/wow</property>
+            <property>gear/gear[1]/wow</property>
+            <property>gear/gear[2]/wow</property>
+            <less-than>
+              <property>gear/gear[0]/rollspeed-ms</property>
+              <value>10</value>
+            </less-than>
+          </and>
+        </condition>
+        <command>nasal</command>
+        <script>doors.passenger.toggle();</script>
+      </binding>
+    </action>
+  </animation>
+
+  <animation>
+    <type>rotate</type>
+    <object-name>porteGH</object-name>
+    <object-name>vitresG</object-name>
+    <object-name>HDRvitresG</object-name>
+    <!-- <property>sim/model/door-positions/passenger/position-norm</property> -->
+    <property>sim/multiplay/generic/float[12]</property>
+    <interpolation>
+      <entry><ind> 0 </ind><dep>    0 </dep></entry>
+      <entry><ind> 1 </ind><dep> -108 </dep></entry>
+    </interpolation>
+    <axis>
+      <x1-m> -3.837 </x1-m>
+      <y1-m> -0.875 </y1-m>
+      <z1-m> -0.546 </z1-m>
+      <x2-m> -3.294 </x2-m>
+      <y2-m> -0.879 </y2-m>
+      <z2-m> -0.546 </z2-m>
+    </axis>
+  </animation>
+
+  <animation>
+    <type>rotate</type>
+    <object-name>porteGB</object-name>
+    <!-- <property>sim/model/door-positions/passenger/position-norm</property> -->
+    <property>sim/multiplay/generic/float[12]</property>
+    <interpolation>
+      <entry><ind> 0 </ind><dep>   0 </dep></entry>
+      <entry><ind> 1 </ind><dep> 115 </dep></entry>
+    </interpolation>
+    <axis>
+      <x1-m> -3.837 </x1-m>
+      <y1-m> -0.822 </y1-m>
+      <z1-m> -1.770 </z1-m>
+      <x2-m> -3.294 </x2-m>
+      <y2-m> -0.831 </y2-m>
+      <z2-m> -1.770 </z2-m>
+    </axis>
+  </animation>
+
+  <animation>
+    <type>rotate</type>
+    <object-name>porteDH</object-name>
+    <object-name>vitresD</object-name>
+    <object-name>HDRvitresD</object-name>
+    <!-- <property>sim/model/door-positions/passenger/position-norm</property> -->
+    <property>sim/multiplay/generic/float[12]</property>
+    <interpolation>
+      <entry><ind> 0 </ind><dep>    0 </dep></entry>
+      <entry><ind> 1 </ind><dep> -108 </dep></entry>
+    </interpolation>
+    <axis>
+      <x1-m> -3.294 </x1-m>
+      <y1-m>  0.879 </y1-m>
+      <z1-m> -0.546 </z1-m>
+      <x2-m> -3.837 </x2-m>
+      <y2-m>  0.875 </y2-m>
+      <z2-m> -0.546 </z2-m>
+    </axis>
+  </animation>
+
+  <animation>
+    <type>rotate</type>
+    <object-name>porteDB</object-name>
+    <!-- <property>sim/model/door-positions/passenger/position-norm</property> -->
+    <property>sim/multiplay/generic/float[12]</property>
+    <interpolation>
+      <entry><ind> 0 </ind><dep>   0 </dep></entry>
+      <entry><ind> 1 </ind><dep> 115 </dep></entry>
+    </interpolation>
+    <axis>
+      <x1-m> -3.294 </x1-m>
+      <y1-m>  0.831 </y1-m>
+      <z1-m> -1.770 </z1-m>
+      <x2-m> -3.837 </x2-m>
+      <y2-m>  0.822 </y2-m>
+      <z2-m> -1.770 </z2-m>
+    </axis>
+  </animation>
+
+  <!--==========Turning Turret =====================-->
+  <animation>
+    <type>rotate</type>
+    <object-name>tourelle</object-name>
+    <object-name>gun-base</object-name>
+    <object-name>gun-core</object-name>
+    <object-name>gun-barels</object-name>
+    <!-- <property>sim/model/turret[0]/heading</property> -->
+    <property>sim/multiplay/generic/float[17]</property>
+    <center>
+      <x-m> -7.47883 </x-m>
+      <y-m>  0.00000 </y-m>
+      <z-m> -1.93837 </z-m>
+    </center>
+    <axis>
+      <x>  0 </x>
+      <y>  0 </y>
+      <z> -1 </z>
+    </axis>
+  </animation>
+
+  <animation>
+    <type>rotate</type>
+    <object-name>gun-base</object-name>
+    <object-name>gun-core</object-name>
+    <object-name>gun-barels</object-name>
+    <!-- <property>sim/model/turret[0]/pitch</property> -->
+    <property>sim/multiplay/generic/float[18]</property>
+    <offset-deg> -10 </offset-deg>
+    <center>
+      <x-m> -7.67853 </x-m>
+      <y-m>  0.00000 </y-m>
+      <z-m> -2.22304 </z-m>
+    </center>
+    <axis>
+      <x> 0 </x>
+      <y> 1 </y>
+      <z> 0 </z>
+    </axis>
+  </animation>
+
+</PropertyList>

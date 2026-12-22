@@ -1,0 +1,2176 @@
+﻿<?xml version="1.0"?>
+
+<!-- Copyright (c) 2026 Josh Davidson (Octal450) -->
+
+<PropertyList>
+	
+	<sim>
+		<author>Josh Davidson/Octal450 (Flight Dynamics, Systems, Instruments), Semir Gebran/CaptB, John Williams/tikibar, and Jormapaappa1235 (3D, Textures)</author>
+		<authors>
+			<author>
+				<name>Josh Davidson</name>
+				<description>Flight Dynamics, Systems, Instruments</description>
+				<nick>Octal450</nick>
+			</author>
+			<author>
+				<name>Semir Gebran</name>
+				<description>3D, Textures</description>
+				<nick>CaptB</nick>
+			</author>
+			<author>
+				<name>John Williams</name>
+				<description>3D, Textures</description>
+				<nick>tikibar</nick>
+			</author>
+			<author>
+				<name>Jormapaappa1235</name>
+				<description>3D, Textures</description>
+			</author>
+		</authors>
+		<chase-distance-m type="double">-110</chase-distance-m>
+		<checklists include="gui/checklists.xml"/>
+		<current-view>
+			<z-offset-default type="float">110</z-offset-default>
+			<z-offset-min-m type="float">30</z-offset-min-m>
+			<z-offset-max-m type="float">300</z-offset-max-m>
+		</current-view>
+		<expected-aircraft-dir-name type="string">MD-11</expected-aircraft-dir-name>
+		<flight-recorder include="Systems/flight-recorder.xml"/>
+		<gui n="0" include="gui/it-gui.xml"/>
+		<help include="gui/help.xml"/>
+		<hud n="0">
+			<enable3d n="0">false</enable3d>
+			<enable3d n="1">false</enable3d>
+		</hud>
+		<instrument-options>
+			<canvas-popup-enable type="bool">true</canvas-popup-enable>
+		</instrument-options>
+		<instrumentation>
+			<path>Aircraft/MD-11/Systems/instrumentation-setup.xml</path>
+		</instrumentation>
+		<menubar>
+			<default>
+				<menu n="100">
+					<label>|</label>
+					<enabled type="bool">false</enabled>
+				</menu>
+				<menu n="101">
+					<label>Aircraft</label>
+					<item>
+						<label>Configuration Center</label>
+						<binding>
+							<command>dialog-show</command>
+							<dialog-name>acconfig-main</dialog-name>
+						</binding>
+					</item>
+					<item>
+						<label>Select Livery</label>
+						<binding>
+							<command>nasal</command>
+							<script>aircraft.livery.dialog.toggle();</script>
+						</binding>
+					</item>
+					<item>
+						<label>Help and Shortcuts</label>
+						<binding>
+							<command>nasal</command>
+							<script>gui.showHelpDialog("/sim/help");</script>
+						</binding>
+					</item>
+					<item>
+						<label>Checklists</label>
+						<binding>
+							<command>dialog-show</command>
+							<dialog-name>checklist</dialog-name>
+						</binding>
+					</item>
+					<item>
+						<label>Load Manager</label>
+						<binding>
+							<command>dialog-show</command>
+							<dialog-name>load-manager</dialog-name>
+						</binding>
+					</item>
+					<item>
+						<label>System Failures</label>
+						<binding>
+							<command>dialog-show</command>
+							<dialog-name>acconfig-failures</dialog-name>
+						</binding>
+					</item>
+					<item>
+						<label>Flight Control Monitor</label>
+						<binding>
+							<command>dialog-show</command>
+							<dialog-name>acconfig-fctl</dialog-name>
+						</binding>
+					</item>
+					<item>
+						<label>CG Applet</label>
+						<binding>
+							<command>dialog-show</command>
+							<dialog-name>cg</dialog-name>
+						</binding>
+					</item>
+					<item>
+						<label>Pushback</label>
+						<binding>
+							<command>dialog-show</command>
+							<dialog-name>autopush</dialog-name>
+						</binding>
+					</item>
+				</menu>
+				<menu n="102">
+					<label>2D Panels</label>
+					<item>
+						<label>DUs:</label>
+						<enabled type="bool">false</enabled>
+					</item>
+					<item>
+						<label>Captain's PFD</label>
+						<binding>
+							<command>nasal</command>
+							<script>canvas_pfd.showPfd1();</script>
+						</binding>
+					</item>
+					<item>
+						<label>First Officer's PFD</label>
+						<binding>
+							<command>nasal</command>
+							<script>canvas_pfd.showPfd2();</script>
+						</binding>
+					</item>
+					<item>
+						<label>Engine and Alert Display</label>
+						<binding>
+							<command>nasal</command>
+							<script>canvas_ead.showEad();</script>
+						</binding>
+					</item>
+					<item>
+						<label>System Display</label>
+						<binding>
+							<command>nasal</command>
+							<script>canvas_sd.showSd();</script>
+						</binding>
+					</item>
+					<item>
+						<label>Integrated Standby</label>
+						<binding>
+							<command>nasal</command>
+							<script>canvas_isfd.showIsfd();</script>
+						</binding>
+					</item>
+					<item>
+						<label>Panels:</label>
+						<enabled type="bool">false</enabled>
+					</item>
+					<item>
+						<label>AFS Panel</label>
+						<binding>
+							<command>nasal</command>
+							<script>panel2d.afsDialog.open();</script>
+						</binding>
+					</item>
+					<item>
+						<label>Engine Start Panel</label>
+						<binding>
+							<command>nasal</command>
+							<script>panel2d.engineStartDialog.open();</script>
+						</binding>
+					</item>
+					<item>
+						<label>Captain's MCDU</label>
+						<binding>
+							<command>nasal</command>
+							<script>canvas_mcdu.showMcdu1();</script>
+						</binding>
+					</item>
+					<item>
+						<label>First Officer's MCDU</label>
+						<binding>
+							<command>nasal</command>
+							<script>canvas_mcdu.showMcdu2();</script>
+						</binding>
+					</item>
+					<item>
+						<label>Auxiliary MCDU</label>
+						<binding>
+							<command>nasal</command>
+							<script>canvas_mcdu.showMcdu3();</script>
+						</binding>
+					</item>
+					<item>
+						<label>Web Panels:</label>
+						<enabled type="bool">false</enabled>
+					</item>
+					<item>
+						<label>Remote MCDU</label>
+						<binding>
+							<command>dialog-show</command>
+							<dialog-name>mcdu-web</dialog-name>
+						</binding>
+					</item>
+				</menu>
+				<menu n="103">
+					<label>Navigation</label>
+					<item>
+						<label>Route Manager</label>
+						<binding>
+							<command>dialog-show</command>
+							<dialog-name>route-manager</dialog-name>
+						</binding>
+					</item>
+					<item>
+						<label>Previous Waypoint</label>
+						<binding>
+							<command>nasal</command>
+							<script>setprop("/autopilot/route-manager/input", "@previous")</script>
+						</binding>
+					</item>
+					<item>
+						<label>Next Waypoint</label>
+						<binding>
+							<command>nasal</command>
+							<script>setprop("/autopilot/route-manager/input", "@next")</script>
+						</binding>
+					</item>
+				</menu>
+				<menu n="104">
+					<label>Documentation</label>
+					<item>
+						<label>Auto Flight and FCC</label>
+						<binding>
+							<command>open-browser</command>
+							<path>https://github.com/Octal450/FlightGear-Aircraft-Documentation/blob/master/MD-11/Auto_Flight_and_FCC.pdf</path>
+						</binding>
+					</item>
+					<item>
+						<label>FMS and MCDU</label>
+						<binding>
+							<command>open-browser</command>
+							<path>https://github.com/Octal450/FlightGear-Aircraft-Documentation/blob/master/MD-11/FMS_and_MCDU.pdf</path>
+						</binding>
+					</item>
+					<item>
+						<label>Thrust Limits and FADEC</label>
+						<binding>
+							<command>open-browser</command>
+							<path>https://github.com/Octal450/FlightGear-Aircraft-Documentation/blob/master/MD-11/Thrust_Limits_and_FADEC.pdf</path>
+						</binding>
+					</item>
+				</menu>
+			</default>
+		</menubar>
+		<minimum-fg-version>2024.1.1</minimum-fg-version>
+		<model n="0">
+			<autopush>
+				<available type="int">1</available>
+				<chocks alias="/services/chocks/enable"/>
+				<connected type="bool">0</connected>
+				<debug type="bool">0</debug>
+				<driver>
+					<F_V type="float">8.0</F_V>
+					<K_psi type="float">0.03</K_psi>
+					<F_psi type="float">1.0</F_psi>
+					<K_psidot type="float">0.03</K_psidot>
+					<F_psidot type="float">1.0</F_psidot>
+				</driver>
+				<enabled type="int"/>
+				<F_d type="float">0.0</F_d>
+				<F_i type="float">0.1</F_i>
+				<F_p type="float">0.15</F_p>
+				<K_d type="float">0.0</K_d>
+				<K_i type="float">0.25</K_i>
+				<K_p type="float">0.5</K_p>
+				<min-turn-radius-m type="float">15</min-turn-radius-m>
+				<pitch-deg type="float">0.0</pitch-deg>
+				<position-norm type="double">0</position-norm>
+				<route>
+					<show type="bool"/>
+					<show-wingtip type="bool"/>
+				</route>
+				<steer-cmd-norm alias="/systems/fcs/tiller/autopush-cmd"/>
+				<stopping-distance-m type="float">5.0</stopping-distance-m>
+				<target-speed-km_h type="float">0.0</target-speed-km_h>
+				<yaw alias="/systems/fcs/tiller/actuator"/>
+				<yaw-mult type="float">1.0</yaw-mult>
+			</autopush>
+			<fallback-model-index type="int">358</fallback-model-index>
+			<wingflex type="double">0</wingflex>
+			<wingflex-enable type="bool">0</wingflex-enable>
+		</model>
+		<multiplay n="0">
+			<generic n="0">
+				<bool n="0" alias="/services/chocks/enable"/>
+				<bool n="1" alias="/options/drogues-shown"/>
+				<float n="0" alias="/gear/gear[0]/rollspeed-ms"/>
+				<float n="1" alias="/gear/gear[1]/rollspeed-ms"/>
+				<float n="2" alias="/gear/gear[2]/rollspeed-ms"/>
+				<float n="3" alias="/gear/gear[3]/rollspeed-ms"/>
+				<float n="4" alias="/systems/gear/unit[1]/angle-deg"/>
+				<float n="5" alias="/systems/gear/unit[2]/angle-deg"/>
+				<float n="7" alias="/engines/engine[0]/reverser-pos-norm"/>
+				<float n="8" alias="/engines/engine[1]/reverser-pos-norm"/>
+				<float n="9" alias="/engines/engine[2]/reverser-pos-norm"/>
+				<float n="10" alias="/gear/gear[0]/steering-norm"/>
+				<float n="11" alias="/fdm/jsbsim/fcs/slat-pos-norm"/>
+				<float n="12" alias="/sim/model/wingflex"/>
+				<float n="13" alias="/systems/fcs/boom-final"/>
+				<float n="14" alias="/systems/fcs/spoiler-l1/final-deg"/>
+				<float n="15" alias="/systems/fcs/spoiler-l2/final-deg"/>
+				<float n="16" alias="/systems/fcs/spoiler-l3/final-deg"/>
+				<float n="17" alias="/systems/fcs/spoiler-l4/final-deg"/>
+				<float n="18" alias="/systems/fcs/spoiler-l5/final-deg"/>
+				<float n="19" alias="/systems/fcs/spoiler-r1/final-deg"/>
+				<float n="20" alias="/systems/fcs/spoiler-r2/final-deg"/>
+				<float n="21" alias="/systems/fcs/spoiler-r3/final-deg"/>
+				<float n="22" alias="/systems/fcs/spoiler-r4/final-deg"/>
+				<float n="23" alias="/systems/fcs/spoiler-r5/final-deg"/>
+				<float n="24" alias="/systems/fcs/stabilizer/final-deg"/>
+				<float n="25" alias="/gear/gear[4]/rollspeed-ms"/> <!-- Dummy gear -->
+				<float n="26" alias="/gear/gear[5]/rollspeed-ms"/> <!-- Dummy gear -->
+			</generic>
+			<visibility-range-nm type="int">130</visibility-range-nm>
+		</multiplay>
+		<rating>
+			<FDM type="int">5</FDM>
+			<systems type="int">5</systems>
+			<cockpit type="int">5</cockpit>
+			<model type="int">5</model>
+		</rating>
+		<sound n="0">
+			<suppress-warning type="bool">1</suppress-warning>
+		</sound>
+		<status>Pre V1.0</status>
+		<systems n="0">
+			<electrical>
+				<path></path>
+			</electrical>
+			<autopilot n="0">
+				<path>Aircraft/MD-11/Systems/afs-drivers.xml</path>
+			</autopilot>
+			<autopilot n="1">
+				<path>Aircraft/MD-11/Systems/afs-roll-yaw.xml</path>
+			</autopilot>
+			<autopilot n="2">
+				<path>Aircraft/MD-11/Systems/afs-pitch.xml</path>
+			</autopilot>
+			<autopilot n="3">
+				<path>Aircraft/MD-11/Systems/afs-thrust.xml</path>
+			</autopilot>
+			<autopilot n="4">
+				<path>Aircraft/MD-11/Systems/core-rules.xml</path>
+			</autopilot>
+			<autopilot n="5">
+				<path>Aircraft/MD-11/Systems/instrumentation.xml</path>
+			</autopilot>
+			<!-- 6 is sound -->
+			<autopilot n="7">
+				<path>Aircraft/MD-11/Sounds/common-sound-control.xml</path>
+			</autopilot>
+		</systems>
+		<tags>
+			<tag>transport</tag>
+			<tag>douglas</tag>
+			<tag>mc-donnell-douglas</tag>
+			<tag>1990s</tag>
+			<tag>2000s</tag>
+			<tag>ifr</tag>
+			<tag>retractable-gear</tag>
+			<tag>glass-cockpit</tag>
+			<tag>pressurised</tag>
+			<tag>jet</tag>
+			<tag>3-engine</tag>
+		</tags>
+		<view n="0">
+			<name>Captain View</name>
+			<internal type="bool" archive="y">true</internal>
+			<config>
+				<x-offset-m archive="y">-0.52398</x-offset-m>
+				<y-offset-m archive="y">1.36</y-offset-m>
+				<z-offset-m archive="y">-26.79</z-offset-m>
+				<default-field-of-view-deg type="double">82</default-field-of-view-deg>
+				<heading-offset-deg archive="y">0</heading-offset-deg>
+				<pitch-offset-deg archive="y">-15.5</pitch-offset-deg>
+				<roll-offset-deg archive="y">0</roll-offset-deg>
+			</config>
+		</view>
+		<view n="100">
+			<name>First Officer View</name>
+			<type>lookfrom</type>
+			<internal type="bool" archive="y">true</internal>
+			<config>
+				<from-model type="bool">true</from-model>
+				<x-offset-m archive="y">0.52398</x-offset-m>
+				<y-offset-m archive="y">1.36</y-offset-m>
+				<z-offset-m archive="y">-26.79</z-offset-m>
+				<default-field-of-view-deg type="double">82</default-field-of-view-deg>
+				<heading-offset-deg archive="y">0</heading-offset-deg>
+				<pitch-offset-deg archive="y">-15.5</pitch-offset-deg>
+				<roll-offset-deg archive="y">0</roll-offset-deg>
+			</config>
+		</view>
+		<view n="101"> 
+			<name>Overhead Panel View</name>
+			<type>lookfrom</type>
+			<internal type="bool" archive="y">true</internal>
+			<config>
+				<from-model type="bool">true</from-model>
+				<x-offset-m archive="y">0</x-offset-m>
+				<y-offset-m archive="y">1.32</y-offset-m>
+				<z-offset-m archive="y">-26.76</z-offset-m>
+				<default-field-of-view-deg type="double">103</default-field-of-view-deg>
+				<heading-offset-deg archive="y">0</heading-offset-deg>
+				<pitch-offset-deg archive="y">52</pitch-offset-deg>
+				<roll-offset-deg archive="y">0</roll-offset-deg>
+			</config>
+		</view>
+		<view n="102">
+			<name>Forward Pedestal View</name>
+			<type>lookfrom</type>
+			<internal type="bool" archive="y">true</internal>
+			<config>
+				<from-model type="bool">true</from-model>
+				<x-offset-m archive="y">0</x-offset-m>
+				<y-offset-m archive="y">1.37</y-offset-m>
+				<z-offset-m archive="y">-27</z-offset-m>
+				<default-field-of-view-deg type="double">77</default-field-of-view-deg>
+				<heading-offset-deg archive="y">0</heading-offset-deg>
+				<pitch-offset-deg archive="y">-68</pitch-offset-deg>
+				<roll-offset-deg archive="y">0</roll-offset-deg>
+			</config>
+		</view>
+		<view n="103">
+			<name>Aft Pedestal View</name>
+			<type>lookfrom</type>
+			<internal type="bool" archive="y">true</internal>
+			<config>
+				<from-model type="bool">true</from-model>
+				<x-offset-m archive="y">0</x-offset-m>
+				<y-offset-m archive="y">1.32</y-offset-m>
+				<z-offset-m archive="y">-26.84</z-offset-m>
+				<default-field-of-view-deg type="double">73</default-field-of-view-deg>
+				<heading-offset-deg archive="y">0</heading-offset-deg>
+				<pitch-offset-deg archive="y">-90</pitch-offset-deg>
+				<roll-offset-deg archive="y">0</roll-offset-deg>
+			</config>
+		</view>
+		<view n="104">
+			<name>Glareshield View</name>
+			<type>lookfrom</type>
+			<internal type="bool" archive="y">true</internal>
+			<config>
+				<from-model type="bool">true</from-model>
+				<x-offset-m archive="y">0</x-offset-m>
+				<y-offset-m archive="y">1.33</y-offset-m>
+				<z-offset-m archive="y">-26.79</z-offset-m>
+				<default-field-of-view-deg type="double">63</default-field-of-view-deg>
+				<heading-offset-deg archive="y">0</heading-offset-deg>
+				<pitch-offset-deg archive="y">-14.6</pitch-offset-deg>
+				<roll-offset-deg archive="y">0</roll-offset-deg>
+			</config>
+		</view>
+		<view n="105">
+			<name>MCDU View</name>
+			<type>lookfrom</type>
+			<internal type="bool" archive="y">true</internal>
+			<config>
+				<from-model type="bool">true</from-model>
+				<x-offset-m archive="y">0</x-offset-m>
+				<y-offset-m archive="y">1.17</y-offset-m>
+				<z-offset-m archive="y">-27.25</z-offset-m>
+				<default-field-of-view-deg type="double">77</default-field-of-view-deg>
+				<heading-offset-deg archive="y">0</heading-offset-deg>
+				<pitch-offset-deg archive="y">-68</pitch-offset-deg>
+				<roll-offset-deg archive="y">0</roll-offset-deg>
+			</config>
+		</view>
+		<view n="106">
+			<name>Left Front View</name>
+			<type>lookfrom</type>
+			<internal type="bool" archive="y">false</internal>
+			<config>
+				<from-model type="bool">true</from-model>
+				<x-offset-m archive="y">-3.53</x-offset-m>
+				<y-offset-m archive="y">1.0092</y-offset-m>
+				<z-offset-m archive="y">-7.5</z-offset-m>
+				<default-field-of-view-deg type="double">82</default-field-of-view-deg>
+				<heading-offset-deg archive="y">129</heading-offset-deg>
+				<pitch-offset-deg archive="y">-7</pitch-offset-deg>
+				<roll-offset-deg archive="y">0</roll-offset-deg>
+			</config>
+		</view>
+		<view n="107">
+			<name>Right Front View</name>
+			<type>lookfrom</type>
+			<internal type="bool" archive="y">false</internal>
+			<config>
+				<from-model type="bool">true</from-model>
+				<x-offset-m archive="y">3.53</x-offset-m>
+				<y-offset-m archive="y">1.0092</y-offset-m>
+				<z-offset-m archive="y">-7.5</z-offset-m>
+				<default-field-of-view-deg type="double">82</default-field-of-view-deg>
+				<heading-offset-deg archive="y">231</heading-offset-deg>
+				<pitch-offset-deg archive="y">-7</pitch-offset-deg>
+				<roll-offset-deg archive="y">0</roll-offset-deg>
+			</config>
+		</view>
+		<view n="108">
+			<name>Left Mid View</name>
+			<type>lookfrom</type>
+			<internal type="bool" archive="y">false</internal>
+			<config>
+				<from-model type="bool">true</from-model>
+				<x-offset-m archive="y">-3.53</x-offset-m>
+				<y-offset-m archive="y">1.0092</y-offset-m>
+				<z-offset-m archive="y">3.9</z-offset-m>
+				<default-field-of-view-deg type="double">82</default-field-of-view-deg>
+				<heading-offset-deg>103</heading-offset-deg>
+				<pitch-offset-deg archive="y">-7</pitch-offset-deg>
+				<roll-offset-deg archive="y">0</roll-offset-deg>
+			</config>
+		</view>
+		<view n="109">
+			<name>Right Mid View</name>
+			<type>lookfrom</type>
+			<internal type="bool" archive="y">false</internal>
+			<config>
+				<from-model type="bool">true</from-model>
+				<x-offset-m archive="y">3.53</x-offset-m>
+				<y-offset-m archive="y">1.0092</y-offset-m>
+				<z-offset-m archive="y">3.9</z-offset-m>
+				<default-field-of-view-deg type="double">82</default-field-of-view-deg>
+				<heading-offset-deg>257</heading-offset-deg>
+				<pitch-offset-deg archive="y">-7</pitch-offset-deg>
+				<roll-offset-deg archive="y">0</roll-offset-deg>
+			</config>
+		</view>
+		<view n="110">
+			<name>Left Aft View</name>
+			<type>lookfrom</type>
+			<internal type="bool" archive="y">false</internal>
+			<config>
+				<from-model type="bool">true</from-model>
+				<x-offset-m archive="y">-3.53</x-offset-m>
+				<y-offset-m archive="y">1.0092</y-offset-m>
+				<z-offset-m archive="y">9.9</z-offset-m>
+				<default-field-of-view-deg type="double">82</default-field-of-view-deg>
+				<heading-offset-deg>75</heading-offset-deg>
+				<pitch-offset-deg archive="y">-7</pitch-offset-deg>
+				<roll-offset-deg archive="y">0</roll-offset-deg>
+			</config>
+		</view>
+		<view n="111">
+			<name>Right Aft View</name>
+			<type>lookfrom</type>
+			<internal type="bool" archive="y">false</internal>
+			<config>
+				<from-model type="bool">true</from-model>
+				<x-offset-m archive="y">3.53</x-offset-m>
+				<y-offset-m archive="y">1.0092</y-offset-m>
+				<z-offset-m archive="y">9.9</z-offset-m>
+				<default-field-of-view-deg type="double">82</default-field-of-view-deg>
+				<heading-offset-deg>285</heading-offset-deg>
+				<pitch-offset-deg archive="y">-7</pitch-offset-deg>
+				<roll-offset-deg archive="y">0</roll-offset-deg>
+			</config>
+		</view>
+	</sim>
+	
+	<consumables n="0">
+		<fuel>
+			<tank n="0"><name>Tank 1 Outboard</name></tank>
+			<tank n="1"><name>Tank 1 Inboard</name></tank>
+			<tank n="2"><name>Tank 2</name></tank>
+			<tank n="3"><name>Tank 3 Inboard</name></tank>
+			<tank n="4"><name>Tank 3 Outboard</name></tank>
+			<tank n="5"><name>Upper Aux Tank</name></tank>
+			<tank n="6"><name>Lower Aux Tank</name></tank>
+			<tank n="7"><name>Tail Tank</name></tank>
+			<tank n="8"><name>Engine 1 Pipe</name></tank>
+			<tank n="9"><name>Engine 2 Pipe</name></tank>
+			<tank n="10"><name>Engine 3 Pipe</name></tank>
+			<tank n="11"><name>APU Pipe</name></tank>
+		</fuel>
+	</consumables>
+	
+	<controls n="0">
+		<abs n="0">
+			<knob type="int">0</knob>
+		</abs>
+		<apu n="0">
+			<start type="bool">0</start>
+		</apu>
+		<autobrake n="0">
+			<active type="bool">0</active>
+			<brake-left type="double">0</brake-left>
+			<brake-right type="double">0</brake-right>
+		</autobrake>
+		<cockpit n="0">
+			<ap-disc-1 type="bool">0</ap-disc-1>
+			<ap-disc-2 type="bool">0</ap-disc-2>
+			<armrest type="double">1</armrest>
+			<compass-cmd type="bool">0</compass-cmd>
+			<crp n="0">
+				<major-rotate type="int">50000</major-rotate>
+				<minor-rotate type="int">50000</minor-rotate>
+			</crp>
+			<crp n="1">
+				<major-rotate type="int">50000</major-rotate>
+				<minor-rotate type="int">50000</minor-rotate>
+			</crp>
+			<crp n="2">
+				<major-rotate type="int">50000</major-rotate>
+				<minor-rotate type="int">50000</minor-rotate>
+			</crp>
+			<fcp n="0">
+				<alt-rotate type="int">50000</alt-rotate>
+				<baro-l-rotate type="int">50000</baro-l-rotate>
+				<baro-r-rotate type="int">50000</baro-r-rotate>
+				<hdg-rotate type="int">50000</hdg-rotate>
+				<mins-l-rotate type="int">50000</mins-l-rotate>
+				<mins-r-rotate type="int">50000</mins-r-rotate>
+				<spd-rotate type="int">50000</spd-rotate>
+				<vs-rotate type="int">50000</vs-rotate>
+			</fcp>
+			<flaps-lever-translate-cmd type="double">0</flaps-lever-translate-cmd>
+			<isfd-baro-rotate type="int">50016</isfd-baro-rotate>
+			<manual-landing-alt-rotate type="int">50016</manual-landing-alt-rotate>
+			<shade-left-cmd type="double">0</shade-left-cmd>
+			<shade-right-cmd type="double">0</shade-right-cmd>
+		</cockpit>
+		<electrical n="0">
+			<ac-tie-1 type="bool">1</ac-tie-1>
+			<ac-tie-2 type="bool">1</ac-tie-2>
+			<ac-tie-3 type="bool">1</ac-tie-3>
+			<adg-elec type="bool">0</adg-elec>
+			<apu-pwr type="bool">0</apu-pwr>
+			<battery type="bool">0</battery>
+			<cab-bus type="bool">1</cab-bus>
+			<dc-tie-1 type="bool">1</dc-tie-1>
+			<dc-tie-3 type="bool">1</dc-tie-3>
+			<emer-pwr type="int">0</emer-pwr>
+			<ext-pwr type="bool">0</ext-pwr>
+			<extg-pwr type="bool">0</extg-pwr>
+			<galley-1 type="bool">1</galley-1>
+			<galley-2 type="bool">1</galley-2>
+			<galley-3 type="bool">1</galley-3>
+			<gen-1 type="bool">1</gen-1>
+			<gen-2 type="bool">1</gen-2>
+			<gen-3 type="bool">1</gen-3>
+			<gen-drive-1 type="bool">1</gen-drive-1>
+			<gen-drive-2 type="bool">1</gen-drive-2>
+			<gen-drive-3 type="bool">1</gen-drive-3>
+			<ground-cart type="bool">0</ground-cart>
+			<smoke-elec-air type="int">0</smoke-elec-air>
+			<system type="bool">1</system>
+		</electrical>
+		<engines n="0">
+			<engine n="0">
+				<cutoff type="bool">1</cutoff>
+				<cutoff-switch type="bool">1</cutoff-switch>
+				<start-cmd type="bool">0</start-cmd>
+				<start-switch type="bool">0</start-switch>
+				<starter type="bool">0</starter>
+			</engine>
+			<engine n="1">
+				<cutoff type="bool">1</cutoff>
+				<cutoff-switch type="bool">1</cutoff-switch>
+				<start-cmd type="bool">0</start-cmd>
+				<start-switch type="bool">0</start-switch>
+				<starter type="bool">0</starter>
+			</engine>
+			<engine n="2">
+				<cutoff type="bool">1</cutoff>
+				<cutoff-switch type="bool">1</cutoff-switch>
+				<start-cmd type="bool">0</start-cmd>
+				<start-switch type="bool">0</start-switch>
+				<starter type="bool">0</starter>
+			</engine>
+			<engine n="3"> <!-- APU -->
+				<cutoff type="bool">1</cutoff>
+				<starter type="bool">0</starter>
+			</engine>
+			<exceedance-reset type="bool">0</exceedance-reset>
+			<fu-reset type="bool">0</fu-reset>
+		</engines>
+		<fadec n="0">
+			<altn-1 type="bool">0</altn-1>
+			<altn-2 type="bool">0</altn-2>
+			<altn-3 type="bool">0</altn-3>
+		</fadec>
+		<fcc n="0">
+			<flap-limit type="int">0</flap-limit>
+			<elevator-feel type="int">0</elevator-feel>
+			<elevator-feel-man type="bool">0</elevator-feel-man>
+			<lsas-left-in type="bool">1</lsas-left-in>
+			<lsas-left-out type="bool">1</lsas-left-out>
+			<lsas-right-in type="bool">1</lsas-right-in>
+			<lsas-right-out type="bool">1</lsas-right-out>
+			<yd-lower-a type="bool">1</yd-lower-a>
+			<yd-lower-b type="bool">1</yd-lower-b>
+			<yd-upper-a type="bool">1</yd-upper-a>
+			<yd-upper-b type="bool">1</yd-upper-b>
+		</fcc>
+		<flight n="0">
+			<dial-a-flap type="double">15</dial-a-flap> <!-- Rounded in md-11-fcc.xml -->
+			<elevator-trim type="double">-0.194</elevator-trim> <!-- About 3.0ANU -->
+			<elevator-trim-lever type="int">0</elevator-trim-lever>
+			<slat-stow type="bool">0</slat-stow>
+			<speedbrake-arm type="bool">0</speedbrake-arm>
+		</flight>
+		<fuel n="0">
+			<alt-pump type="bool">0</alt-pump>
+			<fill-1 type="bool">0</fill-1>
+			<fill-2 type="bool">0</fill-2>
+			<fill-3 type="bool">0</fill-3>
+			<pumps-1 type="bool">0</pumps-1>
+			<pumps-2 type="bool">0</pumps-2>
+			<pumps-3 type="bool">0</pumps-3>
+			<system type="bool">1</system>
+			<trans-aux-l type="bool">0</trans-aux-l>
+			<trans-aux-r type="bool">0</trans-aux-r>
+			<trans-tail type="bool">0</trans-tail>
+			<trans-1 type="bool">0</trans-1>
+			<trans-2 type="bool">0</trans-2>
+			<trans-3 type="bool">0</trans-3>
+			<x-feed-1 type="bool">0</x-feed-1>
+			<x-feed-2 type="bool">0</x-feed-2>
+			<x-feed-3 type="bool">0</x-feed-3>
+		</fuel>
+		<gear n="0">
+			<anti-skid type="bool">1</anti-skid>
+			<brake-parking type="bool">0</brake-parking>
+			<center-gear-up type="bool">0</center-gear-up>
+			<lever type="int">3</lever>
+		</gear>
+		<hydraulics n="0">
+			<aux-pump-1 type="bool">0</aux-pump-1>
+			<aux-pump-2 type="bool">0</aux-pump-2>
+			<deflected-aileron type="bool">0</deflected-aileron>
+			<gear-gravity-ext type="bool">0</gear-gravity-ext>
+			<l-pump-1 type="bool">1</l-pump-1>
+			<l-pump-2 type="bool">1</l-pump-2>
+			<l-pump-3 type="bool">1</l-pump-3>
+			<press-test type="bool">0</press-test>
+			<r-pump-1 type="bool">1</r-pump-1>
+			<r-pump-2 type="bool">1</r-pump-2>
+			<r-pump-3 type="bool">1</r-pump-3>
+			<rmp-1-3 type="bool">0</rmp-1-3>
+			<rmp-2-3 type="bool">0</rmp-2-3>
+			<system type="bool">1</system>
+		</hydraulics>
+		<ignition n="0">
+			<ign-a type="bool">0</ign-a>
+			<ign-b type="bool">0</ign-b>
+			<ign-ovrd type="bool">0</ign-ovrd>
+		</ignition>
+		<iru n="0">
+			<knob type="bool">0</knob>
+		</iru>
+		<iru n="1">
+			<knob type="bool">0</knob>
+		</iru>
+		<iru n="2">
+			<knob type="bool">0</knob>
+		</iru>
+		<iru-common n="0">
+			<mcdu-btn type="bool">0</mcdu-btn>
+		</iru-common>
+		<lighting n="0">
+			<beacon type="bool">0</beacon>
+			<emer-lt type="double">0</emer-lt>
+			<fcp-flood type="double">0</fcp-flood>
+			<fcp-integ type="double">0</fcp-integ>
+			<landing-light-l type="double">0</landing-light-l>
+			<landing-light-n type="double">0</landing-light-n>
+			<landing-light-r type="double">0</landing-light-r>
+			<logo-lights type="bool">0</logo-lights>
+			<main-flood type="double">0</main-flood>
+			<main-integ type="double">0</main-integ>
+			<nav-lights type="bool">0</nav-lights>
+			<overhead-flood type="double">0</overhead-flood>
+			<overhead-integ type="double">0</overhead-integ>
+			<stby-compass type="bool">0</stby-compass>
+			<strobe-lights type="bool">0</strobe-lights>
+			<thunderstorm type="bool">0</thunderstorm>
+			<turnoff-light-l type="bool">0</turnoff-light-l>
+			<turnoff-light-r type="bool">0</turnoff-light-r>
+		</lighting>
+		<pneumatics n="0">
+			<avionics-fan type="bool">1</avionics-fan>
+			<bleed-apu type="bool">0</bleed-apu>
+			<bleed-1 type="bool">1</bleed-1>
+			<bleed-2 type="bool">1</bleed-2>
+			<bleed-3 type="bool">1</bleed-3>
+			<cabin-aft-temp type="int">72</cabin-aft-temp>
+			<cabin-mid-temp type="int">72</cabin-mid-temp>
+			<cabin-fwd-temp type="int">72</cabin-fwd-temp>
+			<cargo-aft-temp type="int">40</cargo-aft-temp>
+			<cargo-aft-ventilation type="bool">1</cargo-aft-ventilation>
+			<cargo-fwd-temp type="int">40</cargo-fwd-temp>
+			<cargo-fwd-ventilation type="bool">1</cargo-fwd-ventilation>
+			<cockpit-temp type="int">72</cockpit-temp>
+			<econ type="bool">1</econ>
+			<ground-air type="bool">0</ground-air>
+			<isol-1-2 type="bool">0</isol-1-2>
+			<isol-1-3 type="bool">0</isol-1-3>
+			<pack-1 type="bool">1</pack-1>
+			<pack-2 type="bool">1</pack-2>
+			<pack-3 type="bool">1</pack-3>
+			<pax-load-hundreds type="int">2</pax-load-hundreds>
+			<pax-load-tens type="int">8</pax-load-tens>
+			<system type="bool">1</system>
+			<trim-air type="bool">1</trim-air>
+		</pneumatics>
+		<pressurization n="0">
+			<cabin-manual type="int">0</cabin-manual>
+			<manual-landing-alt type="int">0</manual-landing-alt>
+			<manual-landing-alt-set type="bool">0</manual-landing-alt-set>
+			<system type="bool">1</system>
+		</pressurization>
+		<switches n="0">
+			<adg-handle type="double">0</adg-handle>
+			<annun-dim type="bool">0</annun-dim>
+			<annun-test type="bool">0</annun-test>
+			<gpws type="int">0</gpws>
+			<gpws-cover type="bool">0</gpws-cover>
+			<minimums-baro type="int">200</minimums-baro>
+			<minimums-mode type="bool">0</minimums-mode>
+			<minimums-ra type="int">200</minimums-ra>
+			<no-smoking-sign type="double">1</no-smoking-sign> <!-- Smoking is bad! -->
+			<no-smoking-sign-status type="bool">1</no-smoking-sign-status>
+			<seatbelt-sign type="double">0</seatbelt-sign>
+			<seatbelt-sign-status type="bool">0</seatbelt-sign-status>
+			<wiper-l type="int">0</wiper-l>
+			<wiper-r type="int">0</wiper-r>
+		</switches>
+		<warnings n="0">
+			<gear-warning-inhibit type="bool">0</gear-warning-inhibit>
+		</warnings>
+	</controls>
+	
+	<engines n="0">
+		<engine n="0">
+			<egt-actual type="double">0</egt-actual>
+			<epr-actual type="double">1</epr-actual>
+			<ff-actual type="double">0</ff-actual>
+			<fuel-flow_pph type="double">0</fuel-flow_pph>
+			<n1 type="double">0</n1>
+			<n1-actual type="double">0</n1-actual>
+			<n2 type="double">0</n2>
+			<n2-actual type="double">0</n2-actual>
+			<oil-qty-input type="double">20</oil-qty-input> <!-- Randomized later in sim init -->
+			<reverser-pos-norm type="double">0</reverser-pos-norm>
+			<running type="bool">0</running>
+			<state type="int">0</state>
+		</engine>
+		<engine n="1">
+			<egt-actual type="double">0</egt-actual>
+			<epr-actual type="double">1</epr-actual>
+			<ff-actual type="double">0</ff-actual>
+			<fuel-flow_pph type="double">0</fuel-flow_pph>
+			<n1 type="double">0</n1>
+			<n1-actual type="double">0</n1-actual>
+			<n2 type="double">0</n2>
+			<n2-actual type="double">0</n2-actual>
+			<oil-qty-input type="double">20</oil-qty-input> <!-- Randomized later in sim init -->
+			<reverser-pos-norm type="double">0</reverser-pos-norm>
+			<running type="bool">0</running>
+			<state type="int">0</state>
+		</engine>
+		<engine n="2">
+			<egt-actual type="double">0</egt-actual>
+			<epr-actual type="double">1</epr-actual>
+			<ff-actual type="double">0</ff-actual>
+			<fuel-flow_pph type="double">0</fuel-flow_pph>
+			<n1 type="double">0</n1>
+			<n1-actual type="double">0</n1-actual>
+			<n2 type="double">0</n2>
+			<n2-actual type="double">0</n2-actual>
+			<oil-qty-input type="double">20</oil-qty-input> <!-- Randomized later in sim init -->
+			<reverser-pos-norm type="double">0</reverser-pos-norm>
+			<running type="bool">0</running>
+			<state type="int">0</state>
+		</engine>
+		<engine n="3"> <!-- APU -->
+			<egt-actual type="double">0</egt-actual>
+			<ff-actual type="double">0</ff-actual>
+			<fuel-flow_pph type="double">0</fuel-flow_pph>
+			<n1 type="double">0</n1>
+			<n1-actual type="double">0</n1-actual>
+			<n2 type="double">0</n2>
+			<n2-actual type="double">0</n2-actual>
+			<oil-qty-input type="double">7</oil-qty-input> <!-- Randomized later in sim init -->
+			<running type="bool">0</running>
+			<state type="int">0</state>
+		</engine>
+	</engines>
+	
+	<fdm n="0">
+		<jsbsim n="0">
+			<external_reactions n="0">
+				<tractor>
+					<magnitude alias="/sim/model/autopush/force-lbf"/>
+					<x alias="/sim/model/autopush/force-x"/>
+					<y alias="/sim/model/autopush/force-y"/>
+				</tractor>
+			</external_reactions>
+			<fcs n="0">
+				<slat-pos-deg type="double">0</slat-pos-deg>
+			</fcs>
+			<zero type="int">0</zero>
+		</jsbsim>
+	</fdm>
+	
+	<gear n="0">
+		<gear n="0">
+			<tyre-smoke type="bool">0</tyre-smoke>
+		</gear>
+		<gear n="1">
+			<tyre-smoke type="bool">0</tyre-smoke>
+		</gear>
+		<gear n="2">
+			<tyre-smoke type="bool">0</tyre-smoke>
+		</gear>
+		<gear n="3">
+			<tyre-smoke type="bool">0</tyre-smoke>
+		</gear>
+	</gear>
+	
+	<input n="0">
+		<keyboard n="0">
+			<key n="2">
+				<name>Ctrl-b</name>
+				<desc>Cycle speedbrake setting</desc>
+				<binding>
+					<command>nasal</command>
+					<script>core.speedbrakeKey();</script>
+				</binding>
+			</key>
+			<key n="4">
+				<name>CTRL-d</name>
+				<desc>ATS Disconnect</desc>
+				<binding>
+					<command>nasal</command>
+					<script>
+						setprop("/controls/cockpit/at-disc-1", 1);
+						setprop("/controls/cockpit/at-disc-2", 1);
+						cockpit.ApPanel.atDisc();
+					</script>
+				</binding>
+				<mod-up>
+					<binding>
+						<command>nasal</command>
+						<script>
+							setprop("/controls/cockpit/at-disc-1", 0);
+							setprop("/controls/cockpit/at-disc-2", 0);
+						</script>
+					</binding>
+				</mod-up>
+			</key>
+			<key n="7">
+				<name>CTRL-g</name>
+				<desc>Go Around</desc>
+				<binding>
+					<command>nasal</command>
+					<script>
+						setprop("/controls/cockpit/toga-1", 1);
+						setprop("/controls/cockpit/toga-2", 1);
+						cockpit.ApPanel.toga();
+					</script>
+				</binding>
+				<mod-up>
+					<binding>
+						<command>nasal</command>
+						<script>
+							setprop("/controls/cockpit/toga-1", 0);
+							setprop("/controls/cockpit/toga-2", 0);
+						</script>
+					</binding>
+				</mod-up>
+			</key>
+			<key n="24">
+				<name>Ctrl-x</name>
+				<desc>Reset zoom to default</desc>
+				<binding>
+					<command>nasal</command>
+					<script>core.fovZoom(0);</script>
+				</binding>
+			</key>
+			<key n="33">
+				<name>PAGE UP</name>
+				<desc>Throttle Increase</desc>
+				<binding>
+					<command>nasal</command>
+					<script>
+						setprop("/controls/engines/engine[0]/throttle", getprop("/controls/engines/engine[1]/throttle") + 0.01); # Not a typo, always use engine[1] as a reference
+						setprop("/controls/engines/engine[1]/throttle", getprop("/controls/engines/engine[1]/throttle") + 0.01);
+						setprop("/controls/engines/engine[2]/throttle", getprop("/controls/engines/engine[1]/throttle") + 0.01); # Not a typo, always use engine[1] as a reference
+					</script>
+				</binding>
+			</key>
+			<key n="34">
+				<name>PAGE DN</name>
+				<desc>Throttle Decrease</desc>
+				<binding>
+					<command>nasal</command>
+					<script>
+						setprop("/controls/engines/engine[0]/throttle", getprop("/controls/engines/engine[1]/throttle") - 0.01); # Not a typo, always use engine[1] as a reference
+						setprop("/controls/engines/engine[1]/throttle", getprop("/controls/engines/engine[1]/throttle") - 0.01);
+						setprop("/controls/engines/engine[2]/throttle", getprop("/controls/engines/engine[1]/throttle") - 0.01); # Not a typo, always use engine[1] as a reference
+					</script>
+				</binding>
+			</key>
+			<key n="49">
+				<name>1</name>
+				<desc>Captain View/Elevator Trim Up</desc>
+				<binding>
+					<condition>
+						<not><property>/systems/acconfig/options/keyboard-mode</property></not>
+					</condition>
+					<command>nasal</command>
+					<script>core.setView(1);</script>
+				</binding>
+				<binding>
+					<condition>
+						<property>/systems/acconfig/options/keyboard-mode</property>
+					</condition>
+					<command>nasal</command>
+					<script>controls.elevatorTrim(-1);</script>
+				</binding>
+			</key>
+			<key n="50">
+				<name>2</name>
+				<desc>First Officer View/Elevator Up</desc>
+				<binding>
+					<condition>
+						<not><property>/systems/acconfig/options/keyboard-mode</property></not>
+					</condition>
+					<command>nasal</command>
+					<script>core.setView(2);</script>
+				</binding>
+				<binding>
+					<condition>
+						<property>/systems/acconfig/options/keyboard-mode</property>
+					</condition>
+					<command>nasal</command>
+					<script>setprop("/controls/flight/elevator", getprop("/controls/flight/elevator") - 0.05);</script>
+				</binding>
+			</key>
+			<key n="51">
+				<name>3</name>
+				<desc>Overhead View/Throttle Decrease</desc>
+				<binding>
+					<condition>
+						<not><property>/systems/acconfig/options/keyboard-mode</property></not>
+					</condition>
+					<command>nasal</command>
+					<script>core.setView(3);</script>
+				</binding>
+				<binding>
+					<condition>
+						<property>/systems/acconfig/options/keyboard-mode</property>
+					</condition>
+					<command>nasal</command>
+					<script>
+						setprop("/controls/engines/engine[0]/throttle", getprop("/controls/engines/engine[1]/throttle") - 0.01); # Not a typo, always use engine[1] as a reference
+						setprop("/controls/engines/engine[1]/throttle", getprop("/controls/engines/engine[1]/throttle") - 0.01);
+						setprop("/controls/engines/engine[2]/throttle", getprop("/controls/engines/engine[1]/throttle") - 0.01); # Not a typo, always use engine[1] as a reference
+					</script>
+				</binding>
+			</key>
+			<key n="52">
+				<name>4</name>
+				<desc>Forward Pedestal/Aileron Left</desc>
+				<binding>
+					<condition>
+						<not><property>/systems/acconfig/options/keyboard-mode</property></not>
+					</condition>
+					<command>nasal</command>
+					<script>core.setView(4);</script>
+				</binding>
+				<binding>
+					<condition>
+						<property>/systems/acconfig/options/keyboard-mode</property>
+					</condition>
+					<command>nasal</command>
+					<script>setprop("/controls/flight/aileron", getprop("/controls/flight/aileron") - 0.05);</script>
+				</binding>
+			</key>
+			<key n="53">
+				<name>5</name>
+				<desc>Aft Pedestal/Center Controls</desc>
+				<binding>
+					<condition>
+						<not><property>/systems/acconfig/options/keyboard-mode</property></not>
+					</condition>
+					<command>nasal</command>
+					<script>core.setView(5);</script>
+				</binding>
+				<binding>
+					<condition>
+						<property>/systems/acconfig/options/keyboard-mode</property>
+					</condition>
+					<command>nasal</command>
+					<script>
+						setprop("/controls/flight/aileron", 0);
+						setprop("/controls/flight/elevator", 0);
+						setprop("/controls/flight/rudder", 0);
+					</script>
+				</binding>
+			</key>
+			<key n="54">
+				<name>6</name>
+				<desc>Glareshield View/Aileron Right</desc>
+				<binding>
+					<condition>
+						<not><property>/systems/acconfig/options/keyboard-mode</property></not>
+					</condition>
+					<command>nasal</command>
+					<script>core.setView(6);</script>
+				</binding>
+				<binding>
+					<condition>
+						<property>/systems/acconfig/options/keyboard-mode</property>
+					</condition>
+					<command>nasal</command>
+					<script>setprop("/controls/flight/aileron", getprop("/controls/flight/aileron") + 0.05);</script>
+				</binding>
+			</key>
+			<key n="55">
+				<name>7</name>
+				<desc>MCDU View/Elevator Trim Down</desc>
+				<binding>
+					<condition>
+						<not><property>/systems/acconfig/options/keyboard-mode</property></not>
+					</condition>
+					<command>nasal</command>
+					<script>core.setView(7);</script>
+				</binding>
+				<binding>
+					<condition>
+						<property>/systems/acconfig/options/keyboard-mode</property>
+					</condition>
+					<command>nasal</command>
+					<script>controls.elevatorTrim(1);</script>
+				</binding>
+			</key>
+			<key n="56">
+				<name>8</name>
+				<desc>Elevator Down</desc>
+				<!--binding>
+					<condition>
+						<not><property>/systems/acconfig/options/keyboard-mode</property></not>
+					</condition>
+					<command>nasal</command>
+					<script>core.setView(8);</script>
+				</binding-->
+				<binding>
+					<condition>
+						<property>/systems/acconfig/options/keyboard-mode</property>
+					</condition>
+					<command>nasal</command>
+					<script>setprop("/controls/flight/elevator", getprop("/controls/flight/elevator") + 0.05);</script>
+				</binding>
+			</key>
+			<key n="57">
+				<name>9</name>
+				<desc>Throttle Increase</desc>
+				<!--binding>
+					<condition>
+						<not><property>/systems/acconfig/options/keyboard-mode</property></not>
+					</condition>
+					<command>nasal</command>
+					<script>core.setView(9);</script>
+				</binding-->
+				<binding>
+					<condition>
+						<property>/systems/acconfig/options/keyboard-mode</property>
+					</condition>
+					<command>nasal</command>
+					<script>
+						setprop("/controls/engines/engine[0]/throttle", getprop("/controls/engines/engine[1]/throttle") + 0.01); # Not a typo, always use engine[1] as a reference
+						setprop("/controls/engines/engine[1]/throttle", getprop("/controls/engines/engine[1]/throttle") + 0.01);
+						setprop("/controls/engines/engine[2]/throttle", getprop("/controls/engines/engine[1]/throttle") + 0.01); # Not a typo, always use engine[1] as a reference
+					</script>
+				</binding>
+			</key>
+			<key n="67">
+				<name>C</name>
+				<desc>Open checklist dialog</desc>
+				<binding>
+					<command>dialog-show</command>
+					<dialog-name>checklist</dialog-name>
+				</binding>
+			</key>
+			<key n="68">
+				<name>D</name>
+				<desc>AFS Disconnect</desc>
+				<binding>
+					<command>nasal</command>
+					<script>
+						setprop("/controls/cockpit/ap-disc-1", 1);
+						setprop("/controls/cockpit/ap-disc-2", 1);
+						cockpit.ApPanel.apDisc();
+					</script>
+				</binding>
+				<mod-up>
+					<binding>
+						<command>nasal</command>
+						<script>
+							setprop("/controls/cockpit/ap-disc-1", 0);
+							setprop("/controls/cockpit/ap-disc-2", 0);
+						</script>
+					</binding>
+				</mod-up>
+			</key>
+			<key n="70">
+				<name>F</name>
+				<desc>Thrust to full</desc>
+				<binding>
+					<command>nasal</command>
+					<script>systems.doFullThrust();</script>
+				</binding>
+			</key>
+			<key n="76">
+				<name>L</name>
+				<desc>Open Load Manager</desc>
+				<binding>
+					<command>nasal</command>
+					<script>core.LoadManager.openDialog();</script>
+				</binding>
+			</key>
+			<key n="80">
+				<name>P</name>
+				<desc>Open CG dialog</desc>
+				<binding>
+					<command>dialog-show</command>
+					<dialog-name>cg</dialog-name>
+				</binding>
+			</key>
+			<key n="88">
+				<name>X</name>
+				<desc>Increase field of view</desc>
+				<binding>
+					<command>nasal</command>
+					<script>core.fovZoom(1);</script>
+				</binding>
+			</key>
+			<key n="99">
+				<name>c</name>
+				<desc>Reset view to center</desc>
+				<binding>
+					<command>nasal</command>
+					<script>core.resetView();</script>
+				</binding>
+			</key>
+			<key n="101">
+				<name>e</name>
+				<desc>Throttles to idle</desc>
+				<binding>
+					<command>nasal</command>
+					<script>systems.doIdleThrust();</script>
+				</binding>
+			</key>
+			<key n="102">
+				<name>f</name>
+				<desc>Thrust to limit</desc>
+				<binding>
+					<command>nasal</command>
+					<script>systems.doLimitThrust();</script>
+				</binding>
+			</key>
+			<key n="120">
+				<name>x</name>
+				<desc>Decrease field of view</desc>
+				<binding>
+					<command>nasal</command>
+					<script>core.fovZoom(-1);</script>
+				</binding>
+			</key>
+			<key n="127">
+				<name>DEL</name>
+				<desc>Toggle reversers</desc>
+				<binding>
+					<command>nasal</command>
+					<script>systems.toggleRevThrust();</script>
+				</binding>
+			</key>
+			<key n="257">
+				<name>F1</name>
+				<desc>Disengage/Decrease reversers</desc>
+				<binding>
+					<command>nasal</command>
+					<script>systems.unRevThrust();</script>
+				</binding>
+			</key>
+			<key n="258">
+				<name>F2</name>
+				<desc>Engage/Increase reversers</desc>
+				<binding>
+					<command>nasal</command>
+					<script>systems.doRevThrust();</script>
+				</binding>
+			</key>
+			<key n="267">
+				<name>F11</name>
+				<desc>AFS Panel</desc>
+				<binding>
+					<command>nasal</command>
+					<script>panel2d.afsDialog.open();</script>
+				</binding>
+			</key>
+			<key n="362">
+				<name>Home</name>
+				<desc>Elevator Trim Down</desc>
+				<binding>
+					<command>nasal</command>
+					<script>controls.elevatorTrim(1);</script>
+				</binding>
+			</key>
+			<key n="363">
+				<name>End</name>
+				<desc>Elevator Trim Up</desc>
+				<binding>
+					<command>nasal</command>
+					<script>controls.elevatorTrim(-1);</script>
+				</binding>
+			</key>
+		</keyboard>
+		<mice n="0">
+			<mouse n="0">
+				<mode n="0">
+					<button n="3">
+						<binding n="0">
+							<script></script>
+						</binding>
+						<binding n="1">
+							<condition>
+								<and>
+									<property>/devices/status/mice/mouse[0]/button[2]</property>
+									<not><property>/sim/mouse/right-button-mode-cycle-enabled</property></not>
+								</and>
+							</condition>
+							<command>nasal</command>
+							<script>core.fovZoom(-1);</script>
+						</binding>
+					</button>
+					<button n="4">
+						<binding n="0">
+							<script></script>
+						</binding>
+						<binding n="1">
+							<condition>
+								<and>
+									<property>/devices/status/mice/mouse[0]/button[2]</property>
+									<not><property>/sim/mouse/right-button-mode-cycle-enabled</property></not>
+								</and>
+							</condition>
+							<command>nasal</command>
+							<script>core.fovZoom(1);</script>
+						</binding>
+					</button>
+				</mode>
+				<mode n="1"> <!-- Mouse Yoke Support -->
+					<button n="3">
+						<binding n="0">
+							<command>nasal</command>
+							<script></script>
+						</binding>
+						<binding n="1">
+							<command>nasal</command>
+							<script>controls.elevatorTrim(1);</script>
+						</binding>
+					</button>
+					<button n="4">
+						<binding n="0">
+							<command>nasal</command>
+							<script></script>
+						</binding>
+						<binding n="1">
+							<command>nasal</command>
+							<script>controls.elevatorTrim(-1);</script>
+						</binding>
+					</button>
+				</mode>
+			</mouse>
+		</mice>
+	</input>
+	
+	<instrumentation n="0">
+		<acp n="0"> <!-- Both mostly tied together -->
+			<adf1-on type="bool">0</adf1-on>
+			<adf1-vol type="double">0</adf1-vol>
+			<adf2-on type="bool">0</adf2-on>
+			<adf2-vol type="double">0</adf2-vol>
+			<cab-on type="bool">0</cab-on>
+			<cab-vol type="double">0.4</cab-vol>
+			<ident type="bool">0</ident>
+			<int-on type="bool">0</int-on>
+			<int-vol type="double">0.7</int-vol>
+			<ils1-on type="bool">0</ils1-on>
+			<ils1-vol type="double">0</ils1-vol>
+			<ils2-on type="bool">0</ils2-on>
+			<ils2-vol type="double">0</ils2-vol>
+			<mic type="int">0</mic>
+			<mkr-on type="bool">0</mkr-on>
+			<mkr-vol type="double">0.2</mkr-vol>
+			<pa-on type="double">0</pa-on>
+			<pa-vol type="double">0.2</pa-vol>
+			<vhf1-on type="bool">1</vhf1-on>
+			<vhf1-vol type="double">0</vhf1-vol>
+			<vhf2-on type="bool">0</vhf2-on>
+			<vhf2-vol type="double">0</vhf2-vol>
+			<vhf3-on type="bool">0</vhf3-on>
+			<vhf3-vol type="double">0</vhf3-vol>
+			<vor1-on type="bool">0</vor1-on>
+			<vor1-vol type="double">0</vor1-vol>
+			<vor2-on type="bool">0</vor2-on>
+			<vor2-vol type="double">0</vor2-vol>
+		</acp>
+		<acp n="1"> <!-- Ident is separate -->
+			<ident type="bool">0</ident>
+		</acp>
+		<acp n="2"> <!-- Ident is separate -->
+			<ident type="bool">0</ident>
+		</acp>
+		<adf n="0">
+			<frequencies n="0">
+				<selected-khz type="double">0</selected-khz>
+			</frequencies>
+			<serviceable type="bool">true</serviceable>
+			<volume-norm type="double">0</volume-norm>
+		</adf>
+		<adf n="1">
+			<frequencies n="0">
+				<selected-khz type="double">0</selected-khz>
+			</frequencies>
+			<serviceable type="bool">true</serviceable>
+			<volume-norm type="double">0</volume-norm>
+		</adf>
+		<airspeed-indicator n="0">
+			<indicated-mach type="double">0</indicated-mach>
+			<indicated-speed-kt type="double">0</indicated-speed-kt>
+		</airspeed-indicator>
+		<altimeter n="0">
+			<indicated-altitude-ft type="double">0</indicated-altitude-ft>
+			<inhg type="bool">1</inhg>
+			<oldqnh type="double">29.92</oldqnh>
+			<qfe type="bool">0</qfe>
+			<std type="bool">0</std>
+		</altimeter>
+		<comm n="0">
+			<frequencies n="0">
+				<selected-mhz type="double">121.4</selected-mhz>
+				<selected-mhz-fmt type="string">121.40</selected-mhz-fmt>
+				<standby-mhz type="double">118.1</standby-mhz>
+				<standby-mhz-fmt type="string">118.10</standby-mhz-fmt>
+			</frequencies>
+			<serviceable type="bool">true</serviceable>
+			<volume type="double">0.1</volume>
+		</comm>
+		<comm n="1">
+			<frequencies n="0">
+				<selected-mhz type="double">119.4</selected-mhz>
+				<selected-mhz-fmt type="string">119.40</selected-mhz-fmt>
+				<standby-mhz type="double">122.6</standby-mhz>
+				<standby-mhz-fmt type="string">122.60</standby-mhz-fmt>
+			</frequencies>
+			<serviceable type="bool">true</serviceable>
+			<volume type="double">0</volume>
+		</comm>
+		<comm n="2">
+			<frequencies n="0">
+				<selected-mhz type="double">124.6</selected-mhz>
+				<selected-mhz-fmt type="string">124.60</selected-mhz-fmt>
+				<standby-mhz type="double">123.2</standby-mhz>
+				<standby-mhz-fmt type="string">123.20</standby-mhz-fmt>
+			</frequencies>
+			<serviceable type="bool">true</serviceable>
+			<volume type="double">0</volume>
+		</comm>
+		<crp n="0">
+			<mode type="int">0</mode>
+		</crp>
+		<crp n="1">
+			<mode type="int">1</mode>
+		</crp>
+		<crp n="2">
+			<mode type="int">2</mode>
+		</crp>
+		<dme n="0"> <!-- VOR 1 -->
+			<frequencies n="0">
+				<selected-mhz type="double">109.6</selected-mhz>
+				<source type="string">/instrumentation/nav[0]/frequencies/selected-mhz</source>
+			</frequencies>
+			<serviceable type="bool">true</serviceable>
+			<volume type="double">0</volume>
+		</dme>
+		<dme n="1"> <!-- VOR 2 -->
+			<frequencies n="0">
+				<selected-mhz type="double">112.8</selected-mhz>
+				<source type="string">/instrumentation/nav[1]/frequencies/selected-mhz</source>
+			</frequencies>
+			<serviceable type="bool">true</serviceable>
+			<volume type="double">0</volume>
+		</dme>
+		<dme n="2"> <!-- ILS -->
+			<frequencies n="0">
+				<selected-mhz type="double">111.15</selected-mhz>
+				<source type="string">/instrumentation/nav[2]/frequencies/selected-mhz</source>
+			</frequencies>
+			<serviceable type="bool">true</serviceable>
+			<volume type="double">0</volume>
+		</dme>
+		<du n="0">
+			<du1-dimmer type="double">1</du1-dimmer>
+			<du2-dimmer type="double">1</du2-dimmer>
+			<du3-dimmer type="double">1</du3-dimmer>
+			<du4-dimmer type="double">1</du4-dimmer>
+			<du5-dimmer type="double">1</du5-dimmer>
+			<du6-dimmer type="double">1</du6-dimmer>
+			<irs-capt type="bool">0</irs-capt>
+			<irs-fo type="bool">0</irs-fo>
+		</du>
+		<efis n="0">
+			<mfd n="0">
+				<true-north type="bool">0</true-north>
+			</mfd>
+		</efis>
+		<efis n="1">
+			<mfd n="0">
+				<true-north type="bool">0</true-north>
+			</mfd>
+		</efis>
+		<marker-beacon n="0">
+			<volume type="double">0</volume>
+		</marker-beacon>
+		<mcdu n="0">
+			<dimmer type="double">1</dimmer>
+		</mcdu>
+		<mcdu n="1">
+			<dimmer type="double">1</dimmer>
+		</mcdu>
+		<mcdu n="2">
+			<dimmer type="double">1</dimmer>
+		</mcdu>
+		<mk-viii n="0"> <!-- See http://wiki.flightgear.org/index.php/GPWS -->
+			<serviceable type="bool">true</serviceable>
+			<configuration-module n="0">
+				<category-1 type="int">255</category-1>
+				<category-3 type="int">2</category-3>
+				<category-4 type="int">7</category-4>
+				<category-5 type="int">0</category-5>
+				<category-6 type="int">1</category-6>
+				<category-7 type="int">124</category-7>
+				<category-8 type="int">3</category-8>
+				<category-9 type="int">3</category-9> 
+				<category-10 type="int">6</category-10>
+				<category-13 type="int">7</category-13>
+				<category-14 type="int">0</category-14>
+			</configuration-module>
+			<input-feeders n="0">
+				<discretes n="0">
+					<!-- Disable the built-in input feeder -->
+					<landing-flaps type="bool">false</landing-flaps>
+				</discretes>
+			</input-feeders>
+			<inputs n="0">
+				<arinc429 n="0">
+					<decision-height-ncd type="bool">0</decision-height-ncd>
+					<decision-height type="double">0</decision-height> <!-- Disable -->
+				</arinc429>
+			</inputs>
+			<speaker n="0">
+				<max-dist type="double">100</max-dist>
+				<reference-dist type="double">20</reference-dist>
+				<volume type="double">2</volume>
+			</speaker>
+			<voice n="0">
+				<file-prefix>Aircraft/MD-11/Sounds/GPWS/</file-prefix>
+			</voice>
+		</mk-viii>
+		<nav n="0"> <!-- VOR 1 -->
+			<frequencies n="0">
+				<selected-mhz type="double">0</selected-mhz>
+			</frequencies>
+			<radials n="0">
+				<selected-deg type="double">-1</selected-deg>
+			</radials>
+			<serviceable type="bool">true</serviceable>
+			<volume type="double">0</volume>
+		</nav>
+		<nav n="1"> <!-- VOR 2 -->
+			<frequencies n="0">
+				<selected-mhz type="double">0</selected-mhz>
+			</frequencies>
+			<radials n="0">
+				<selected-deg type="double">-1</selected-deg>
+			</radials>
+			<serviceable type="bool">true</serviceable>
+			<volume type="double">0</volume>
+		</nav>
+		<nav n="2"> <!-- ILS -->
+			<cdi n="0">
+				<serviceable type="bool">true</serviceable>
+			</cdi>
+			<frequencies n="0">
+				<selected-mhz type="double">0</selected-mhz>
+			</frequencies>
+			<radials n="0">
+				<selected-deg type="double">-1</selected-deg>
+			</radials>
+			<serviceable type="bool">true</serviceable>
+			<volume type="double">0</volume>
+		</nav>
+		<tcas n="0">
+			<inputs n="0">
+				<mode type="int">0</mode>
+			</inputs>
+			<voice n="0">
+				<file-prefix type="string">Sounds/tcas/female/</file-prefix>
+			</voice>
+			<serviceable type="bool">true</serviceable>
+			<speaker n="0">
+				<max-dist>2</max-dist>
+				<reference-dist>1</reference-dist>
+				<volume>0.8</volume>
+			</speaker>
+		</tcas>
+		<transponder n="0">
+			<input n="0">
+				<alt-report type="bool">1</alt-report>
+				<xpdr type="bool">0</xpdr>
+			</input>
+			<inputs n="0">
+				<knob-mode type="int">1</knob-mode>
+			</inputs>
+			<output n="0">
+				<knob type="int">0</knob>
+			</output>
+		</transponder>
+	</instrumentation>
+	
+	<it-autoflight>
+		<input n="0">
+			<alt type="int">0</alt>
+			<ap1-avail type="bool">0</ap1-avail>
+			<ap2-avail type="bool">0</ap2-avail>
+			<athr-avail type="bool">0</athr-avail>
+			<bank-limit-sw type="int">0</bank-limit-sw>
+			<fpa type="double">0</fpa>
+			<kts type="int">250</kts>
+			<kts-mach type="bool">0</kts-mach>
+			<mach type="double">0.5</mach>
+			<ovrd-1 type="bool">0</ovrd-1>
+			<ovrd-2 type="bool">0</ovrd-2>
+			<true-course type="bool">0</true-course>
+			<vs type="int">0</vs>
+		</input>
+		<internal n="0">
+			<active-fms type="int">1</active-fms>
+			<alt type="int">0</alt>
+			<bank-limit type="double">25</bank-limit>
+			<kts type="int">250</kts>
+			<kts-mach type="bool">0</kts-mach>
+			<mach type="double">0.5</mach>
+			<parallel-rudder-active type="bool">0</parallel-rudder-active>
+			<throttle-saturated type="int">0</throttle-saturated>
+			<vert-speed-fpm type="double">0</vert-speed-fpm>
+		</internal>
+		<output n="0">
+			<ap1 type="bool">0</ap1>
+			<ap2 type="bool">0</ap2>
+			<athr type="bool">0</athr>
+			<clamp type="bool">0</clamp>
+			<lat type="int">0</lat>
+			<spd-prot type="int">0</spd-prot>
+			<thr-mode type="int">0</thr-mode>
+			<vert type="int">0</vert>
+		</output>
+		<sound n="0">
+			<apoff type="bool">0</apoff>
+			<apoff-single type="bool">0</apoff-single>
+		</sound>
+	</it-autoflight>
+	
+	<payload n="0">
+		<armament n="0">
+			<msg type="bool">0</msg>
+		</armament>
+	</payload>
+	
+	<position n="0">
+		<wow type="bool">1</wow>
+	</position>
+	
+	<rotors n="0"> <!-- Used as a hack to bring properties over MP without using up floats -->
+		<main n="0">
+			<blade n="0">
+				<flap-deg alias="/systems/fcs/aileron-out-l/final-deg"/>
+				<position-deg alias="/systems/fcs/elevator-out-l/final-deg"/>
+			</blade>
+			<blade n="1">
+				<flap-deg alias="/systems/fcs/aileron-in-l/final-deg"/>
+				<position-deg alias="/systems/fcs/elevator-in-l/final-deg"/>
+			</blade>
+			<blade n="2">
+				<flap-deg alias="/systems/fcs/aileron-in-r/final-deg"/>
+				<position-deg alias="/systems/fcs/elevator-in-r/final-deg"/>
+			</blade>
+			<blade n="3">
+				<flap-deg alias="/systems/fcs/aileron-out-r/final-deg"/>
+				<position-deg alias="/systems/fcs/elevator-out-r/final-deg"/>
+			</blade>
+		</main>
+		<tail n="0">
+			<blade n="0">
+				<position-deg alias="/systems/fcs/rudder-upper/final-deg"/>
+			</blade>
+			<blade n="1">
+				<position-deg alias="/systems/fcs/rudder-lower/final-deg"/>
+			</blade>
+		</tail>
+	</rotors>
+	
+	<services n="0">
+		<chocks n="0">
+			<enable type="bool">1</enable>
+		</chocks>
+	</services>
+	
+	<systems n="0">
+		<abs n="0">
+			<armed type="bool">0</armed>
+			<mode type="int">0</mode>
+		</abs>
+		<acconfig n="0">
+			<autoconfig-running type="bool">0</autoconfig-running>
+			<options n="0">
+				<aileron-drives-tiller type="bool">0</aileron-drives-tiller>
+				<autopush n="0">
+					<show-route type="bool">1</show-route>
+					<show-wingtip type="bool">1</show-wingtip>
+				</autopush>
+				<cabin-temp-f type="bool">1</cabin-temp-f>
+				<deflected-aileron type="bool">1</deflected-aileron>
+				<eight-three-three-radios type="bool">0</eight-three-three-radios>
+				<eng-tapes type="bool">0</eng-tapes>
+				<isfd type="bool">0</isfd>
+				<irs-aligns-instantly type="bool">0</irs-aligns-instantly>
+				<keyboard-mode type="bool">0</keyboard-mode>
+				<load-manager-pax-count type="bool">1</load-manager-pax-count>
+				<n1-below-epr type="bool">0</n1-below-epr>
+				<rcws type="bool">0</rcws>
+				<rising-runway-t-bar type="bool">1</rising-runway-t-bar>
+				<separate-tiller-axis type="bool">0</separate-tiller-axis>
+				<single-cue-fd type="bool">0</single-cue-fd>
+			</options>
+		</acconfig>
+		<apu n="0">
+			<lights n="0">
+				<avail-flash type="bool">0</avail-flash>
+			</lights>
+			<state type="int">0</state>
+		</apu>
+		<caws n="0">
+			<apoff n="0">
+				<out type="double">0</out>
+				<single-out type="double">0</single-out>
+			</apoff>
+			<landing-gear n="0">
+				<out type="double">0</out>
+			</landing-gear>
+			<logic n="0">
+				<altitude-alert type="int">0</altitude-alert>
+			</logic>
+			<overspeed n="0">
+				<out type="double">0</out>
+			</overspeed>
+			<slat-overspeed n="0">
+				<out type="double">0</out>
+			</slat-overspeed>
+			<stabilizer-motion n="0">
+				<out type="double">0</out>
+			</stabilizer-motion>
+		</caws>
+		<cockpit n="0">
+			<wipers n="0">
+				<wiper-l-out type="double">0</wiper-l-out>
+				<wiper-r-out type="double">0</wiper-r-out>
+			</wipers>
+		</cockpit>
+		<electrical n="0">
+			<epcu n="0">
+				<split-buses type="bool">0</split-buses>
+			</epcu>
+			<lights n="0">
+				<manual-flash type="int">0</manual-flash>
+			</lights>
+		</electrical>
+		<fadec n="0">
+			<ats-cmd-1 type="double">0</ats-cmd-1>
+			<ats-cmd-2 type="double">0</ats-cmd-2>
+			<ats-cmd-3 type="double">0</ats-cmd-3>
+			<epr n="0">
+				<c1 type="double">1</c1>
+				<c2 type="double">1</c2>
+			</epr>
+			<limit n="0">
+				<active-mode type="string">T/O</active-mode>
+				<active-mode-int type="int">0</active-mode-int>
+				<auto type="bool">1</auto>
+				<pw-derate type="bool">1</pw-derate>
+			</limit>
+			<reverse-1 n="0">
+				<engage type="bool">0</engage>
+				<position-cmd-out type="bool">0</position-cmd-out>
+			</reverse-1>
+			<reverse-2 n="0">
+				<engage type="bool">0</engage>
+				<position-cmd-out type="bool">0</position-cmd-out>
+			</reverse-2>
+			<reverse-3 n="0">
+				<engage type="bool">0</engage>
+				<position-cmd-out type="bool">0</position-cmd-out>
+			</reverse-3>
+			<throttle-compare-max type="double">0</throttle-compare-max>
+			<throttle-lever-feedback n="0" type="double">0</throttle-lever-feedback>
+			<throttle-lever-feedback n="1" type="double">0</throttle-lever-feedback>
+			<throttle-lever-feedback n="2" type="double">0</throttle-lever-feedback>
+		</fadec>
+		<failures n="0">
+			<apu n="0">
+				<fire type="bool">0</fire>
+			</apu>
+			<brakes n="0">
+				<abs type="bool">0</abs>
+			</brakes>
+			<electrical n="0">
+				<ac-tie-1 type="bool">0</ac-tie-1>
+				<ac-tie-2 type="bool">0</ac-tie-2>
+				<ac-tie-3 type="bool">0</ac-tie-3>
+				<apu type="bool">0</apu>
+				<battery type="bool">0</battery>
+				<dc-tie-1 type="bool">0</dc-tie-1>
+				<dc-tie-3 type="bool">0</dc-tie-3>
+				<gen-1 type="bool">0</gen-1>
+				<gen-2 type="bool">0</gen-2>
+				<gen-3 type="bool">0</gen-3>
+				<si type="bool">0</si>
+				<system type="bool">0</system>
+				<tr-1 type="bool">0</tr-1>
+				<tr-2a type="bool">0</tr-2a>
+				<tr-2b type="bool">0</tr-2b>
+				<tr-3 type="bool">0</tr-3>
+			</electrical>
+			<engines n="0">
+				<fire-1 type="bool">0</fire-1>
+				<fire-2 type="bool">0</fire-2>
+				<fire-3 type="bool">0</fire-3>
+			</engines>
+			<fcc n="0">
+				<elevator-feel type="bool">0</elevator-feel>
+				<flap-limit type="bool">0</flap-limit>
+				<lsas-left-in type="bool">0</lsas-left-in>
+				<lsas-left-out type="bool">0</lsas-left-out>
+				<lsas-right-in type="bool">0</lsas-right-in>
+				<lsas-right-out type="bool">0</lsas-right-out>
+				<yd-upper-a type="bool">0</yd-upper-a>
+				<yd-upper-b type="bool">0</yd-upper-b>
+				<yd-lower-a type="bool">0</yd-lower-a>
+				<yd-lower-b type="bool">0</yd-lower-b>
+			</fcc>
+			<fuel n="0">
+				<aft-pump-1 type="bool">0</aft-pump-1>
+				<aft-pump-2l type="bool">0</aft-pump-2l>
+				<aft-pump-2r type="bool">0</aft-pump-2r>
+				<aft-pump-3 type="bool">0</aft-pump-3>
+				<alt-pump type="bool">0</alt-pump>
+				<apu-start-pump type="bool">0</apu-start-pump>
+				<fwd-pump-1 type="bool">0</fwd-pump-1>
+				<fwd-pump-2 type="bool">0</fwd-pump-2>
+				<fwd-pump-3 type="bool">0</fwd-pump-3>
+				<system type="bool">0</system>
+				<trans-1 type="bool">0</trans-1>
+				<trans-2 type="bool">0</trans-2>
+				<trans-3 type="bool">0</trans-3>
+				<trans-aux-lower-l type="bool">0</trans-aux-lower-l>
+				<trans-aux-lower-r type="bool">0</trans-aux-lower-r>
+				<trans-aux-upper-l type="bool">0</trans-aux-upper-l>
+				<trans-aux-upper-r type="bool">0</trans-aux-upper-r>
+				<trans-tail-l type="bool">0</trans-tail-l>
+				<trans-tail-r type="bool">0</trans-tail-r>
+			</fuel>
+			<gear n="0">
+				<center-actuator type="bool">0</center-actuator>
+				<left-actuator type="bool">0</left-actuator>
+				<nose-actuator type="bool">0</nose-actuator>
+				<right-actuator type="bool">0</right-actuator>
+			</gear>
+			<hydraulics n="0">
+				<aux-pump-1 type="bool">0</aux-pump-1>
+				<aux-pump-2 type="bool">0</aux-pump-2>
+				<catastrophic-aft type="bool">0</catastrophic-aft>
+				<l-pump-1 type="bool">0</l-pump-1>
+				<l-pump-2 type="bool">0</l-pump-2>
+				<l-pump-3 type="bool">0</l-pump-3>
+				<nrmp-2-1 type="bool">0</nrmp-2-1>
+				<nrmp-3-2 type="bool">0</nrmp-3-2>
+				<r-pump-1 type="bool">0</r-pump-1>
+				<r-pump-2 type="bool">0</r-pump-2>
+				<r-pump-3 type="bool">0</r-pump-3>
+				<rmp-1-3 type="bool">0</rmp-1-3>
+				<rmp-2-3 type="bool">0</rmp-2-3>
+				<sys-1-leak type="bool">0</sys-1-leak>
+				<sys-2-leak type="bool">0</sys-2-leak>
+				<sys-3-leak type="bool">0</sys-3-leak>
+				<system type="bool">0</system>
+			</hydraulics>
+			<pneumatics n="0">
+				<bleed-apu type="bool">0</bleed-apu>
+				<bleed-1 type="bool">0</bleed-1>
+				<bleed-2 type="bool">0</bleed-2>
+				<bleed-3 type="bool">0</bleed-3>
+				<pack-1 type="bool">0</pack-1>
+				<pack-2 type="bool">0</pack-2>
+				<pack-3 type="bool">0</pack-3>
+				<system type="bool">0</system>
+			</pneumatics>
+			<pressurization n="0">
+				<depressurization type="bool">0</depressurization>
+				<system type="bool">0</system>
+			</pressurization>
+		</failures>
+		<fcc n="0">
+			<afs n="0">
+				<pitch-cmd type="double">0</pitch-cmd>
+				<roll-cmd type="double">0</roll-cmd>
+				<yaw-cmd type="double">0</yaw-cmd>
+			</afs>
+			<elevator-feel n="0">
+				<auto type="bool">1</auto>
+			</elevator-feel>
+			<manual type="bool">0</manual>
+			<speed type="double">0</speed>
+		</fcc>
+		<fms n="0">
+			<flight-data n="0">
+				<airport-from-alt type="int">-2000</airport-from-alt>
+				<airport-to-alt type="int">-2000</airport-to-alt>
+				<can-calc-vspeeds type="bool">0</can-calc-vspeeds>
+				<cruise-fl type="int">0</cruise-fl>
+				<cost-index type="int">-1</cost-index>
+				<flex-active type="bool">0</flex-active>
+				<flex-temp type="int">0</flex-temp>
+				<gw-lbs type="double">0</gw-lbs>
+				<land-flaps type="int">35</land-flaps>
+				<oat-c type="int">-100</oat-c>
+				<tocg type="double">0</tocg>
+				<to-flaps type="double">0</to-flaps>
+				<to-packs type="bool">0</to-packs>
+				<to-slope type="int">-100</to-slope>
+				<to-wind type="int">-100</to-wind>
+				<togw-lbs type="double">0</togw-lbs>
+				<v1 type="int">0</v1>
+				<v2 type="int">0</v2>
+				<vr type="int">0</vr>
+				<zfwcg type="double">0</zfwcg>
+				<zfw-lbs type="double">0</zfw-lbs>
+			</flight-data>
+			<fms-spd n="0">
+				<active type="bool">0</active>
+				<econ-kts type="int">0</econ-kts>
+				<econ-kts-mach type="bool">0</econ-kts-mach>
+				<econ-mach type="double">0</econ-mach>
+				<kts type="int">0</kts>
+				<kts-mach type="bool">0</kts-mach>
+				<mach type="double">0</mach>
+			</fms-spd>
+			<internal n="0">
+				<phase type="int">0</phase>
+			</internal>
+		</fms>
+		<fuel n="0">
+			<lights n="0">
+				<manual-flash type="int">0</manual-flash>
+			</lights>
+			<tail-fuel-management type="bool">0</tail-fuel-management>
+		</fuel>
+		<gear n="0">
+			<unit n="0">
+				<tire-l-psi-input type="double">170</tire-l-psi-input> <!-- Randomized later in sim init -->
+				<tire-r-psi-input type="double">170</tire-r-psi-input> <!-- Randomized later in sim init -->
+			</unit>
+			<unit n="1">
+				<tire-l-aft-psi-input type="double">210</tire-l-aft-psi-input> <!-- Randomized later in sim init -->
+				<tire-l-fwd-psi-input type="double">210</tire-l-fwd-psi-input> <!-- Randomized later in sim init -->
+				<tire-r-aft-psi-input type="double">210</tire-r-aft-psi-input> <!-- Randomized later in sim init -->
+				<tire-r-fwd-psi-input type="double">210</tire-r-fwd-psi-input> <!-- Randomized later in sim init -->
+			</unit>
+			<unit n="2">
+				<tire-l-aft-psi-input type="double">210</tire-l-aft-psi-input> <!-- Randomized later in sim init -->
+				<tire-l-fwd-psi-input type="double">210</tire-l-fwd-psi-input> <!-- Randomized later in sim init -->
+				<tire-r-aft-psi-input type="double">210</tire-r-aft-psi-input> <!-- Randomized later in sim init -->
+				<tire-r-fwd-psi-input type="double">210</tire-r-fwd-psi-input> <!-- Randomized later in sim init -->
+			</unit>
+			<unit n="3">
+				<tire-l-psi-input type="double">170</tire-l-psi-input> <!-- Randomized later in sim init -->
+				<tire-r-psi-input type="double">170</tire-r-psi-input> <!-- Randomized later in sim init -->
+			</unit>
+		</gear>
+		<hydraulics n="0">
+			<lights n="0">
+				<manual-flash type="int">0</manual-flash>
+			</lights>
+			<sys-1-qty-input type="double">8</sys-1-qty-input> <!-- Randomized later in sim init -->
+			<sys-2-qty-input type="double">8</sys-2-qty-input> <!-- Randomized later in sim init -->
+			<sys-3-qty-input type="double">8</sys-3-qty-input> <!-- Randomized later in sim init -->
+		</hydraulics>
+		<load-manager n="0">
+			<pax n="0" type="int">0</pax>
+			<pax n="1" type="int">0</pax>
+			<pax n="2" type="int">0</pax>
+			<tank-capacity n="0" type="int">0</tank-capacity>
+			<tank-capacity n="1" type="int">0</tank-capacity>
+			<tank-capacity n="2" type="int">0</tank-capacity>
+			<tank-capacity n="3" type="int">0</tank-capacity>
+			<tank-capacity n="4" type="int">0</tank-capacity>
+			<tank-capacity n="5" type="int">0</tank-capacity>
+			<tank-capacity n="6" type="int">0</tank-capacity>
+			<tank-capacity n="7" type="int">0</tank-capacity>
+			<total-fuel type="int">0</total-fuel>
+			<weight n="3" type="int">0</weight>
+			<weight n="4" type="int">0</weight>
+			<weight n="5" type="int">0</weight>
+			<weight-f n="0" type="int">0</weight-f>
+			<weight-f n="1" type="int">0</weight-f>
+			<weight-f n="2" type="int">0</weight-f>
+			<weight-p n="0" type="int">0</weight-p>
+			<weight-p n="1" type="int">0</weight-p>
+			<weight-p n="2" type="int">0</weight-p>
+		</load-manager>
+		<pneumatics n="0">
+			<lights n="0">
+				<manual-flash type="int">0</manual-flash>
+			</lights>
+		</pneumatics>
+		<pressurization n="0">
+			<lights n="0">
+				<manual-flash type="int">0</manual-flash>
+			</lights>
+		</pressurization>
+		<misc n="0">
+			<minimums-ref-alt type="double">0</minimums-ref-alt>
+		</misc>
+		<shake n="0">
+			<shaking type="double">0</shaking>
+		</shake>
+	</systems>
+	
+	<nasal n="0">
+		<pts>
+			<file>Aircraft/MD-11/Nasal/property-tree-setup.nas</file>
+		</pts>
+		<core>
+			<file>Aircraft/MD-11/Nasal/core.nas</file>
+			<file>Aircraft/MD-11/Nasal/hack-canvas.nas</file>
+			<file>Aircraft/MD-11/Nasal/load-manager.nas</file>
+			<file>Aircraft/MD-11/Nasal/thunder-effects.nas</file>
+			<file>Aircraft/MD-11/Nasal/view-controller.nas</file>
+			<file>Aircraft/MD-11/Models/Instruments/ND/ND.nas</file>
+		</core>
+		<acconfig>
+			<file>Aircraft/MD-11/Nasal/acconfig.nas</file>
+		</acconfig>
+		<systems>
+			<file>Aircraft/MD-11/Nasal/Systems/apu.nas</file>
+			<file>Aircraft/MD-11/Nasal/Systems/brakes.nas</file>
+			<file>Aircraft/MD-11/Nasal/Systems/electrical.nas</file>
+			<file>Aircraft/MD-11/Nasal/Systems/engines.nas</file>
+			<file>Aircraft/MD-11/Nasal/Systems/fadec.nas</file>
+			<file>Aircraft/MD-11/Nasal/Systems/fcc.nas</file>
+			<file>Aircraft/MD-11/Nasal/Systems/fcs.nas</file>
+			<file>Aircraft/MD-11/Nasal/Systems/fuel.nas</file>
+			<file>Aircraft/MD-11/Nasal/Systems/gear.nas</file>
+			<file>Aircraft/MD-11/Nasal/Systems/hydraulics.nas</file>
+			<file>Aircraft/MD-11/Nasal/Systems/ignition.nas</file>
+			<file>Aircraft/MD-11/Nasal/Systems/irs.nas</file>
+			<file>Aircraft/MD-11/Nasal/Systems/pneumatics.nas</file>
+			<file>Aircraft/MD-11/Nasal/Systems/pressurization.nas</file>
+			<file>Aircraft/MD-11/Nasal/Systems/warnings.nas</file>
+			<file>Aircraft/MD-11/Nasal/Displays/DU-controller.nas</file>
+		</systems>
+		<afs>
+			<file>Aircraft/MD-11/Nasal/AFS/AFS.nas</file>
+			<file>Aircraft/MD-11/Nasal/AFS/AFS-b.nas</file>
+		</afs>
+		<fms>
+			<file>Aircraft/MD-11/Nasal/FMS/FMS.nas</file>
+			<file>Aircraft/MD-11/Nasal/FMS/flight-data.nas</file>
+			<file>Aircraft/MD-11/Nasal/FMS/speeds.nas</file>
+		</fms>
+		<mcdu>
+			<file>Aircraft/MD-11/Nasal/MCDU/MCDU.nas</file>
+			<file>Aircraft/MD-11/Nasal/MCDU/closestairports.nas</file>
+			<file>Aircraft/MD-11/Nasal/MCDU/fallback.nas</file>
+			<file>Aircraft/MD-11/Nasal/MCDU/init.nas</file>
+			<file>Aircraft/MD-11/Nasal/MCDU/menus.nas</file>
+			<file>Aircraft/MD-11/Nasal/MCDU/navradio.nas</file>
+			<file>Aircraft/MD-11/Nasal/MCDU/perf.nas</file>
+			<file>Aircraft/MD-11/Nasal/MCDU/posref.nas</file>
+			<file>Aircraft/MD-11/Nasal/MCDU/status.nas</file>
+			<file>Aircraft/MD-11/Nasal/MCDU/thrlim.nas</file>
+			<file>Aircraft/MD-11/Nasal/MCDU/toappr.nas</file>
+		</mcdu>
+		<cockpit>
+			<file>Aircraft/MD-11/Nasal/cockpit.nas</file>
+		</cockpit>
+		<canvas_pfd>
+			<file>Aircraft/MD-11/Nasal/Displays/PFD.nas</file>
+		</canvas_pfd>
+		<canvas_ead>
+			<file>Aircraft/MD-11/Nasal/Displays/EAD.nas</file>
+		</canvas_ead>
+		<canvas_sd>
+			<file>Aircraft/MD-11/Nasal/Displays/SD.nas</file>
+			<file>Aircraft/MD-11/Nasal/Displays/SD-AIR.nas</file>
+			<file>Aircraft/MD-11/Nasal/Displays/SD-CONFIG.nas</file>
+			<file>Aircraft/MD-11/Nasal/Displays/SD-ELEC.nas</file>
+			<file>Aircraft/MD-11/Nasal/Displays/SD-ENG.nas</file>
+			<file>Aircraft/MD-11/Nasal/Displays/SD-FUEL.nas</file>
+			<file>Aircraft/MD-11/Nasal/Displays/SD-HYD.nas</file>
+		</canvas_sd>
+		<canvas_isfd>
+			<file>Aircraft/MD-11/Nasal/Displays/ISFD.nas</file>
+		</canvas_isfd>
+		<canvas_mcdu>
+			<file>Aircraft/MD-11/Nasal/Displays/MCDU.nas</file>
+		</canvas_mcdu>
+		<instruments>
+			<file>Aircraft/MD-11/Nasal/Instruments/efis.nas</file>
+			<file>Aircraft/MD-11/Nasal/Instruments/radios.nas</file>
+			<file>Aircraft/MD-11/Nasal/Instruments/transponder.nas</file>
+		</instruments>
+		<autopush>
+			<file>Aircraft/MD-11/Nasal/Autopush/autopush.nas</file>
+		</autopush>
+		<autopush_driver>
+			<file>Aircraft/MD-11/Nasal/Autopush/driver.nas</file>
+		</autopush_driver>
+		<dynarr>
+			<file>Aircraft/MD-11/Nasal/Autopush/dynarr.nas</file>
+		</dynarr>
+		<autopush_route>
+			<file>Aircraft/MD-11/Nasal/Autopush/route.nas</file>
+		</autopush_route>
+		<panel2d>
+			<file>Aircraft/MD-11/Nasal/Panel2D/common.nas</file>
+			<file>Aircraft/MD-11/Nasal/Panel2D/afs.nas</file>
+			<file>Aircraft/MD-11/Nasal/Panel2D/engine-start.nas</file>
+		</panel2d>
+	</nasal>
+
+</PropertyList>

@@ -1,0 +1,333 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+
+<PropertyList>
+
+  <sim                     include="views.xml">
+
+    <fuel-fraction>1</fuel-fraction>
+
+    <sound>
+      <path>Aircraft/MirageIII/Sounds/mirageIII-sound.xml</path>
+    </sound>
+
+    <model>
+      <path>Aircraft/MirageIII/Models/mirageIII.xml</path>
+      <livery>
+        <file              type="string"/>
+        <specular>
+          <red             type="float"> 0.02 </red>
+          <green           type="float"> 0.02 </green>
+          <blue            type="float"> 0.02 </blue>
+        </specular>
+      </livery>
+      <show-bombe          type="bool"/>
+      <show-matrar530      type="bool"/>
+      <show-reservoirs500  type="bool"/>
+      <show-reservoirs1300 type="bool"/>
+      <show-reservoirs1700 type="bool"/>
+      <show-sidewinder     type="bool"/>
+      <show-yoke           type="bool"/>
+      <RadarMode           type="int">0</RadarMode>
+    </model>
+
+    <rendering             include="rendering.xml"/>
+
+    <systems               include="rules.xml"/>
+
+    <instrumentation       include="initialisation.xml"/>
+
+    <submodels>
+      <serviceable         type="bool">true</serviceable>
+      <path>Aircraft/MirageIII/Models/Effects/Weapons/release.xml</path>
+    </submodels>
+
+    <multiplay>
+      <chat_display>1</chat_display>
+      <generic>
+        <!-- Immat -->
+        <int    n="0"  type="int"/>
+        <int    n="1"  type="int"/>
+        <int    n="2"  type="int"/>
+        <int    n="3"  type="int"/>
+        <int    n="4"  type="int"/>
+        <int    n="5"  type="int"/>
+        <!-- -->
+        <bool   n="0"  alias="/controls/engines/engine[0]/cutoff"/>
+        <bool   n="1"  alias="/sim/model/show-bombe"/>
+        <bool   n="2"  alias="/sim/rendering/hdr/hdr-enabled"/>
+        <bool   n="3"  alias="/gear/gear[0]/wow"/>
+        <bool   n="4"  alias="/gear/gear[1]/wow"/>
+        <bool   n="5"  alias="/gear/gear[2]/wow"/>
+
+        <bool   n="6"  alias="/sim/model/show-matra530"/>
+        <bool   n="7"  alias="/sim/model/show-reservoir500"/>
+        <bool   n="8"  alias="/sim/model/show-reservoir1300"/>
+        <bool   n="9"  alias="/sim/model/show-reservoir1700"/>
+        <bool   n="10" alias="/sim/model/show-rsidewinter"/>
+        <!-- Lights -->
+        <bool   n="11" alias="/controls/lighting/beacon"/>
+        <bool   n="12" alias="/sim/model/lights/beacon/state"/>
+        <bool   n="13" alias="/controls/lighting/strobe"/>
+        <bool   n="14" alias="/sim/model/lights/sbc1/state"/>
+        <bool   n="15" alias="/controls/lighting/nav-lights"/>
+        <bool   n="16" alias="/controls/lighting/landing-lights"/>
+        <!-- -->
+        <bool   n="17"  alias="/controls/armament/master-arm"/>
+        <bool   n="18"  alias="/sim/model/show-yoke"/>
+        <!-- Doors -->
+        <float  n="0"  alias="/sim/model/door-positions/crew/position-norm"/>
+        <!-- -->
+        <float  n="1"  alias="/position/altitude-ft">0</float>
+        <!-- Engines -->
+        <float  n="2"  alias="/engines/engine[0]/n1"/>
+        <float  n="3"  alias="/surface-positions/spoiler-pos-norm"/>
+        <float  n="4"  alias="/engines/engine[0]/n2"/>
+        <float  n="5"  alias="/engines/engine[0]/afterburner"/>
+        <float  n="6"  alias="/controls/engines/engine[0]/throttle"/>
+        <!-- -->
+        <float  n="7"  alias="/sim/time/sun-angle-rad"/>
+        <!-- Ground -->
+        <float  n="8"  alias="/gear/gear[0]/rollspeed-ms"/>
+        <float  n="9"  alias="/gear/gear[1]/rollspeed-ms"/>
+        <float  n="10" alias="/gear/gear[2]/rollspeed-ms"/>
+        <!-- -->
+        <float  n="11" alias="/sim/model/door-positions/parachute/position-norm"/>
+        <!-- -->
+        <float  n="12" alias="/gear/gear[0]/compression-norms"/>
+        <float  n="13" alias="/gear/gear[1]/compression-norm"/>
+        <float  n="14" alias="/gear/gear[2]/compression-norm"/>
+        <!-- -->
+        <float  n="15" alias="/gear/gear[0]/caster-angle-deg"/>
+        <!-- Mode -->
+        <string n="0"  alias="/sim/model/mode"/>
+        <!-- For Bombable -->
+        <int    n="10" alias="/controls/armament/trigger"/>
+        <int    n="11" alias="/controls/armament/trigger1"/>
+        <int    n="12" alias="/controls/armament/trigger2"/>
+        <int    n="13" alias="/ai/submodels/sidewinder-number"/>
+        <int    n="14" alias="/controls/armament/flares-release"/>
+        <string n="9"  type="string"/>
+      </generic>
+    </multiplay>
+
+    <!--
+                           /-\
+           _______________/   \_______________
+              |     |     \___/     |    |
+             1.L   2.L      |      2.R  1.R
+             (0)   (1)   Center    (3)  (4)
+                           (2)
+    -->
+    <weight            n="0">
+      <name            type="string">pylon1.L</name>
+      <weight-lb       type="double">0</weight-lb>
+      <selected        type="string">none</selected>
+      <opt             n="0">
+        <name          type="string">none</name>
+        <lbs           type="double">0</lbs>
+      </opt>
+      <opt             n="1">
+        <name          type="string">AIM-9 Sidewinder</name>
+        <lbs           type="double">190</lbs>
+      </opt>
+    </weight>
+
+    <weight            n="1">
+      <name            type="string">pylon2.L</name>
+      <tank            type="int">2</tank>
+      <weight-lb       type="double">0</weight-lb>
+      <selected        type="string">none</selected>
+      <opt             n="0">
+        <name          type="string">none</name>
+        <lbs           type="double">0</lbs>
+        <gals          type="double">0</gals>
+      </opt>
+      <opt             n="1">
+        <name          type="string"> 500 l Droptank</name>
+        <lbs           type="double">1102</lbs>
+        <gals          type="double">164</gals>
+      </opt>
+      <opt             n="2">
+        <name          type="string">1300 l Droptank</name>
+        <lbs           type="double">2866</lbs>
+        <gals          type="double">426.5</gals>
+      </opt>
+      <opt             n="3">
+        <name          type="string">1700 l Droptank</name>
+        <lbs           type="double">3747</lbs>
+        <gals          type="double">557.6</gals>
+      </opt>
+    </weight>
+
+    <weight            n="2">
+      <name            type="string">pylon1.L</name>
+      <weight-lb       type="double">0</weight-lb>
+      <selected        type="string">none</selected>
+      <opt             n="0">
+        <name          type="string">none</name>
+        <lbs           type="double">0</lbs>
+      </opt>
+      <opt             n="1">
+        <name          type="string">AN 52 Bomb</name>
+        <lbs           type="double">1003</lbs>
+      </opt>
+      <opt             n="2">
+        <name          type="string">Matra R530</name>
+        <lbs           type="double">551</lbs>
+      </opt>
+    </weight>
+
+    <weight            n="3">
+      <name            type="string">pylon2.R</name>
+      <tank            type="int">3</tank>
+      <weight-lb       type="double">0</weight-lb>
+      <selected        type="string">none</selected>
+      <opt             n="0">
+        <name          type="string">none</name>
+        <lbs           type="double">0</lbs>
+        <gals          type="double">0</gals>
+      </opt>
+      <opt             n="1">
+        <name          type="string"> 500 l Droptank</name>
+        <lbs           type="double">1102</lbs>
+        <gals          type="double">164</gals>
+      </opt>
+      <opt             n="2">
+        <name          type="string">1300 l Droptank</name>
+        <lbs           type="double">2866</lbs>
+        <gals          type="double">426.5</gals>
+      </opt>
+      <opt             n="3">
+        <name          type="string">1700 l Droptank</name>
+        <lbs           type="double">3747</lbs>
+        <gals          type="double">557.6</gals>
+      </opt>
+    </weight>
+
+    <weight            n="4">
+      <name            type="string">pylon1.R</name>
+      <weight-lb       type="double">0</weight-lb>
+      <selected        type="string">none</selected>
+      <opt             n="0">
+        <name          type="string">none</name>
+        <lbs           type="double">0</lbs>
+      </opt>
+      <opt             n="1">
+        <name          type="string">AIM-9 Sidewinder</name>
+        <lbs           type="double">190</lbs>
+      </opt>
+    </weight>
+
+    <help              include="help.xml"/>
+
+    <menubar           include="../Dialogs/mirageIII-menu.xml"/>
+
+    <aircraft-data     include="aircraft-data.xml"/>
+
+    <hud>
+      <path            n="1">Aircraft/MirageIII/Systems/hud.xml</path>
+    </hud>
+
+  </sim>
+
+  <input               include="mirageIII-keyboard.xml"/>
+
+  <controls            include="controls.xml"/>
+
+  <engines             include="engines.xml"/>
+
+  <systems             include="systems.xml"/>
+
+  <consumables         include="consumables.xml"/>
+
+  <ai                  include="ai.xml"/>
+
+  <instrumentation     include="instrumentation.xml">
+    <gsdi>
+      <serviceable     type="bool">true</serviceable>
+      <enabled         type="bool">true</enabled>
+    </gsdi>
+  </instrumentation>
+
+  <nasal>
+    <doors>
+      <file>Aircraft/MirageIII/Nasal/doors.nas</file>
+    </doors>
+    <mirageIII>
+      <file>Aircraft/MirageIII/Nasal/hdr.nas</file>
+      <file>Aircraft/MirageIII/Nasal/liveries.nas</file>
+      <file>Aircraft/MirageIII/Nasal/light.nas</file>
+      <file>Aircraft/MirageIII/Nasal/parachute.nas</file>
+      <file>Aircraft/MirageIII/Nasal/convert.nas</file>
+      <file>Aircraft/MirageIII/Nasal/Electrical.nas</file>
+      <file>Aircraft/MirageIII/Nasal/millibar.nas</file>
+      <file>Aircraft/MirageIII/Nasal/hud.nas</file>
+      <file>Aircraft/MirageIII/Nasal/dialog.nas</file>
+      <file>Aircraft/MirageIII/Nasal/mass.nas</file>
+      <file>Aircraft/MirageIII/Nasal/map.nas</file>
+    </mirageIII>
+    <kcs55>
+      <file>Aircraft/MirageIII/Models/Interior/Panel/right/Instruments/kcs55/kcs55.nas</file>
+      <script>
+        <![CDATA[
+          KCS55.new();
+        ]]>
+      </script>
+    </kcs55>
+    <radar>
+      <file>Aircraft/MirageIII/Nasal/radar.nas</file>
+    </radar>
+    <aar>
+      <file>Aircraft/MirageIII/Nasal/aar.nas</file>
+    </aar>
+    <radardist>
+      <file>Aircraft/MirageIII/Nasal/radardist.nas</file>
+    </radardist>
+    <rwr>
+      <file>Aircraft/MirageIII/Nasal/rwr.nas</file>
+    </rwr>
+    <weapons>
+      <file>Aircraft/MirageIII/Nasal/weapons.nas</file>
+    </weapons>
+    <engines>
+      <file>Aircraft/MirageIII/Nasal/generic-yasim-engine.nas</file>
+      <file>Aircraft/MirageIII/Nasal/engines-yasim.nas</file>
+    </engines>
+
+    aircraft.data.add(
+
+      "instrumentation/nav[0]/power-btn",
+      "instrumentation/nav[0]/audio-btn",
+      "instrumentation/nav[0]/frequencies/selected-mhz",
+      "instrumentation/nav[0]/frequencies/standby-mhz",
+      "instrumentation/nav[0]/to-flag",
+      "instrumentation/nav[0]/from-flag",
+      "instrumentation/nav[0]/radials/selected-deg",
+      "instrumentation/nav[0]/gs-needle-deflection",
+      "instrumentation/nav[0]/heading-needle-deflection",
+      "instrumentation/nav[0]/in-range",
+      "instrumentation/comm[0]/volume",
+      "instrumentation/comm[0]/frequencies/selected-mhz",
+      "instrumentation/comm[0]/frequencies/standby-mhz",
+      "instrumentation/comm[0]/test-btn",
+
+      "instrumentation/nav[1]/power-btn",
+      "instrumentation/nav[1]/audio-btn",
+      "instrumentation/nav[1]/frequencies/selected-mhz",
+      "instrumentation/nav[1]/frequencies/standby-mhz",
+      "instrumentation/nav[1]/to-flag",
+      "instrumentation/nav[1]/from-flag",
+      "instrumentation/nav[1]/radials/selected-deg",
+      "instrumentation/nav[1]/gs-needle-deflection",
+      "instrumentation/nav[1]/heading-needle-deflection",
+      "instrumentation/nav[1]/in-range",
+      "instrumentation/comm[1]/volume",
+      "instrumentation/comm[1]/frequencies/selected-mhz",
+      "instrumentation/comm[1]/frequencies/standby-mhz",
+      "instrumentation/comm[1]/test-btn",
+
+    );
+
+  </nasal>
+
+</PropertyList>

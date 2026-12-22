@@ -1,0 +1,254 @@
+﻿<?xml version="1.0" encoding="UTF-8" ?>
+
+<!-- Copyright (c) 2026 Josh Davidson (Octal450) -->
+<!-- CFM LEAP engine -->
+
+<PropertyList include="A320-main.xml">
+
+	<sim> 
+		<description>Airbus A320-251N (LEAP-1A26)</description>
+		<flight-model>jsb</flight-model>
+		<aero>FDE/A320neo-CFM</aero>
+		<variant-of>A320neo-PW</variant-of>
+		<model>
+			<path>Aircraft/A320-family/Models/A320neo-CFM.xml</path>
+			<livery>
+				<file>SAS</file>
+				<texture-fuselage>SAS-fuselage.png</texture-fuselage>
+				<texture-engine>SAS-engine.png</texture-engine>
+			</livery>
+			<livery-dir type="string">Aircraft/A320-family/Models/Liveries/CFM-NEO</livery-dir>
+		</model>
+		
+		<sound>
+			<path>Aircraft/A320-family/Sounds/leapx-sound.xml</path>
+		</sound>
+		
+		<chase-distance-m type="double" archive="y">-80</chase-distance-m>
+		<view n="0">
+			<name>Captain View</name>
+			<internal archive="y">true</internal>
+			<config>
+				<x-offset-m archive="y">-0.45</x-offset-m>
+				<y-offset-m archive="y">1.403</y-offset-m>
+				<z-offset-m archive="y">-16.193</z-offset-m>
+				<default-field-of-view-deg type="double">63</default-field-of-view-deg>
+				<heading-offset-deg archive="y">0</heading-offset-deg>
+				<pitch-offset-deg archive="y">-16</pitch-offset-deg>
+				<roll-offset-deg archive="y">0</roll-offset-deg>
+			</config>
+		</view>
+		<view n="100">
+			<name>First Officer View</name>
+			<type>lookfrom</type>
+			<internal archive="y">true</internal>
+			<config>
+				<from-model type="bool">true</from-model>
+				<x-offset-m archive="y">0.45</x-offset-m>
+				<y-offset-m archive="y">1.403</y-offset-m>
+				<z-offset-m archive="y">-16.193</z-offset-m>
+				<default-field-of-view-deg type="double">63</default-field-of-view-deg>
+				<heading-offset-deg archive="y">0</heading-offset-deg>
+				<pitch-offset-deg archive="y">-16</pitch-offset-deg>
+				<roll-offset-deg archive="y">0</roll-offset-deg>
+			</config>
+		</view>
+		<view n="101">
+			<name>Overhead Panel View</name>
+			<type>lookfrom</type>
+			<internal archive="y">true</internal>
+			<config>
+				<from-model type="bool">true</from-model>
+				<x-offset-m archive="y">0</x-offset-m>
+				<y-offset-m archive="y">1.366</y-offset-m>
+				<z-offset-m archive="y">-16.183</z-offset-m>
+				<default-field-of-view-deg type="double">115</default-field-of-view-deg>
+				<heading-offset-deg archive="y">0</heading-offset-deg>
+				<pitch-offset-deg archive="y">65.5</pitch-offset-deg>
+				<roll-offset-deg archive="y">0</roll-offset-deg>
+			</config>
+		</view>
+		<view n="102">
+			<name>Forward Pedestal View</name>
+			<type>lookfrom</type>
+			<internal archive="y">true</internal>
+			<config>
+				<from-model type="bool">true</from-model>
+				<x-offset-m archive="y">0.0</x-offset-m>
+				<y-offset-m archive="y">1.366</y-offset-m>
+				<z-offset-m archive="y">-16.593</z-offset-m>
+				<default-field-of-view-deg type="double">63</default-field-of-view-deg>
+				<heading-offset-deg archive="y">0</heading-offset-deg>
+				<pitch-offset-deg archive="y">-76</pitch-offset-deg>
+				<roll-offset-deg archive="y">0</roll-offset-deg>
+			</config>
+		</view>
+		<view n="103">
+			<name>Aft Pedestal View</name>
+			<type>lookfrom</type>
+			<internal archive="y">true</internal>
+			<config>
+				<from-model type="bool">true</from-model>
+				<x-offset-m archive="y">0.0</x-offset-m>
+				<y-offset-m archive="y">1.366</y-offset-m>
+				<z-offset-m archive="y">-16.243</z-offset-m>
+				<default-field-of-view-deg type="double">63</default-field-of-view-deg>
+				<heading-offset-deg archive="y">0</heading-offset-deg>
+				<pitch-offset-deg archive="y">-82</pitch-offset-deg>
+				<roll-offset-deg archive="y">0</roll-offset-deg>
+			</config>
+		</view>
+		<view n="104">
+			<name>FCU Panel View</name>
+			<type>lookfrom</type>
+			<internal archive="y">true</internal>
+			<config>
+				<from-model type="bool">true</from-model>
+				<x-offset-m archive="y">0.0</x-offset-m>
+				<y-offset-m archive="y">1.403</y-offset-m>
+				<z-offset-m archive="y">-16.193</z-offset-m>
+				<default-field-of-view-deg type="double">52</default-field-of-view-deg>
+				<heading-offset-deg archive="y">0</heading-offset-deg>
+				<pitch-offset-deg archive="y">-14.6</pitch-offset-deg>
+				<roll-offset-deg archive="y">0</roll-offset-deg>
+			</config>
+		</view>
+		<view n="105">
+			<name>Left Front View</name>
+			<type>lookfrom</type>
+			<internal archive="y">false</internal>
+			<config>
+				<from-model type="bool">true</from-model>
+				<x-offset-m archive="y">-2.18</x-offset-m>
+				<y-offset-m archive="y">1.319</y-offset-m>
+				<z-offset-m archive="y">-6.79</z-offset-m>
+				<default-field-of-view-deg type="double">85</default-field-of-view-deg>
+				<heading-offset-deg archive="y">117.488</heading-offset-deg>
+				<pitch-offset-deg archive="y">0</pitch-offset-deg>
+				<roll-offset-deg archive="y">0</roll-offset-deg>
+			</config>
+		</view>
+		<view n="106">
+			<name>Right Front View</name>
+			<type>lookfrom</type>
+			<internal archive="y">false</internal>
+			<config>
+				<from-model type="bool">true</from-model>
+				<x-offset-m archive="y">2.18</x-offset-m>
+				<y-offset-m archive="y">1.319</y-offset-m>
+				<z-offset-m archive="y">-6.79</z-offset-m>
+				<default-field-of-view-deg type="double">85</default-field-of-view-deg>
+				<heading-offset-deg archive="y">242.512</heading-offset-deg>
+				<pitch-offset-deg archive="y">0</pitch-offset-deg>
+				<roll-offset-deg archive="y">0</roll-offset-deg>
+			</config>
+		</view>
+		<view n="107">
+			<name>Left Mid View</name>
+			<type>lookfrom</type>
+			<internal archive="y">false</internal>
+			<config>
+				<from-model type="bool">true</from-model>
+				<x-offset-m archive="y">-2.20</x-offset-m>
+				<y-offset-m archive="y">1.319</y-offset-m>
+				<z-offset-m archive="y">-1.69</z-offset-m>
+				<default-field-of-view-deg type="double">85</default-field-of-view-deg>
+				<heading-offset-deg archive="y">111</heading-offset-deg>
+				<pitch-offset-deg archive="y">0</pitch-offset-deg>
+				<roll-offset-deg archive="y">0</roll-offset-deg>
+			</config>
+		</view>
+		<view n="108">
+			<name>Right Mid View</name>
+			<type>lookfrom</type>
+			<internal archive="y">false</internal>
+			<config>
+				<from-model type="bool">true</from-model>
+				<x-offset-m archive="y">2.20</x-offset-m>
+				<y-offset-m archive="y">1.319</y-offset-m>
+				<z-offset-m archive="y">-1.69</z-offset-m>
+				<default-field-of-view-deg type="double">85</default-field-of-view-deg>
+				<heading-offset-deg archive="y">249</heading-offset-deg>
+				<pitch-offset-deg archive="y">0</pitch-offset-deg>
+				<roll-offset-deg archive="y">0</roll-offset-deg>
+			</config>
+		</view>
+		<view n="109">
+			<name>Left Aft View</name>
+			<type>lookfrom</type>
+			<internal archive="y">false</internal>
+			<config>
+				<from-model type="bool">true</from-model>
+				<x-offset-m archive="y">-2.13</x-offset-m>
+				<y-offset-m archive="y">1.319</y-offset-m>
+				<z-offset-m archive="y">3.2</z-offset-m>
+				<default-field-of-view-deg type="double">85</default-field-of-view-deg>
+				<heading-offset-deg archive="y">70</heading-offset-deg>
+				<pitch-offset-deg archive="y">0</pitch-offset-deg>
+				<roll-offset-deg archive="y">0</roll-offset-deg>
+			</config>
+		</view>
+		<!-- Walker is 110 and 111 -->
+		<view n="112">
+			<name>Right Aft View</name>
+			<type>lookfrom</type>
+			<internal archive="y">false</internal>
+			<config>
+				<from-model type="bool">true</from-model>
+				<x-offset-m archive="y">2.13</x-offset-m>
+				<y-offset-m archive="y">1.319</y-offset-m>
+				<z-offset-m archive="y">3.2</z-offset-m>
+				<default-field-of-view-deg type="double">85</default-field-of-view-deg>
+				<heading-offset-deg archive="y">290</heading-offset-deg>
+				<pitch-offset-deg archive="y">0</pitch-offset-deg>
+				<roll-offset-deg archive="y">0</roll-offset-deg>
+			</config>
+		</view>
+		
+		<systems n="0">
+			<property-rule n="100">
+				<path>Aircraft/A320-family/Systems/leapx-sound.xml</path>
+			</property-rule>
+		</systems>
+
+	</sim>
+	
+	<fdm n="0">
+		<jsbsim n="0">
+			<inertia n="0">
+				<empty-weight-x-in type="double">-95.807087</empty-weight-x-in> <!-- -2.4335 meters, 28.5% MAC -->
+			</inertia>
+		</jsbsim>
+	</fdm>
+	
+	<limits>
+		<mass-and-balance> <!--Data source: TCDS WV 55 -->
+			<maximum-takeoff-mass-lbs>174200</maximum-takeoff-mass-lbs>
+			<maximum-landing-mass-lbs>148600</maximum-landing-mass-lbs>
+			<maximum-zero-fuel-mass-lbs>141800</maximum-zero-fuel-mass-lbs>
+		</mass-and-balance>
+	</limits>
+	
+	<options n="0">
+		<config-name type="string">A320neo-CFM</config-name>
+		<eng type="string">CFM</eng>
+		<eng-int type="int">0</eng-int>
+		<engine-name type="string">LEAP-1A26</engine-name>
+		<ign-run-n2 type="int">68</ign-run-n2>
+		<maxblock type="double">52.3</maxblock>
+		<maxflap type="int">35</maxflap>
+		<model-number type="string">A320-251N</model-number>
+		<model-options>
+			<sharklet type="bool">1</sharklet>
+		</model-options>
+		<neo type="bool">1</neo>
+	</options>
+	
+	<systems n="0">
+		<ignition n="0">
+			<starter-cutoff-n2 type="double">50</starter-cutoff-n2> <!-- Check -->
+			<starter-engage-n2 type="double">16</starter-engage-n2> <!-- Check -->
+		</ignition>
+	</systems>
+
+</PropertyList>

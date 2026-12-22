@@ -1,0 +1,93 @@
+English/Français
+
+[English]
+----------
+
+A little history
+================
+
+McDonnell-F-4-Phantom
+=====================
+
+Manufacturer                  :
+Type                          :
+Year                          :
+Powerplant                    :
+Wingspan                      :
+Length                        :
+Height                        :
+weight                        :
+Cruise speed                  :
+Range                         :
+Crew                          :
+
+Some useful keys:
+=================
+
+Thanks
+======
+
+Paolo AMOROSO for adding various liveries and external objects
+Manuel ACE for new livery and details
+
+===============
+BARANGER Emmanuel
+August,   04, 2023
+August,   06, 2023
+August,   07, 2023
+January,  29, 2024
+June,     10, 2024
+February, 06, 2025
+March,    05, 2025
+June,     11, 2025
+April,    11, 2026
+
+http://helijah.free.fr/flightgear/hangar.htm
+embaranger@gmail.com
+
+
+[Français]
+----------
+
+Un peu d'histoire
+=================
+
+McDonnell-F-4-Phantom
+=====================
+
+Constructeur                  :
+Type                          :
+Année                         :
+Moteur                        :
+Envergure                     :
+Longueur                      :
+Hauteur                       :
+Poids estimé au décollage     :
+Vitesse estimée de croisière  :
+Autonomie estimée             :
+Equipage                      :
+
+
+Quelques touches utiles :
+=========================
+
+Remerciements
+=============
+
+Paolo AMOROSO pour l'ajout de diverses livrées et objets externes
+Manuel Ace pour sa nouvelle livrée et les détails ajoutés
+
+===============
+BARANGER Emmanuel
+04 Août    2023
+06 Août    2023
+07 Août    2023
+29 Janvier 2024
+10 Juin    2024
+06 Février 2025
+05 Mars    2025
+11 Juin    2025
+11 Avril   2026
+
+http://helijah.free.fr/flightgear/hangar.htm
+embaranger@gmail.com

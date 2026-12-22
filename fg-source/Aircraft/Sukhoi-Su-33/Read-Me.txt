@@ -1,0 +1,88 @@
+English/Français
+
+[English]
+----------
+
+A little history
+================
+
+Sukhoi Su 33 Flanker D
+======================
+
+Manufacturer                  :
+Type                          :
+Year                          :
+Powerplant                    :
+Wingspan                      :
+Length                        :
+Height                        :
+weight                        :
+Cruise speed                  :
+Range                         :
+Crew                          :
+
+Some useful keys:
+=================
+
+Thanks
+======
+
+===============
+BARANGER Emmanuel
+November, 25, 2024
+November, 27, 2024
+December, 31, 2024
+January,  05, 2025
+January,  07, 2025
+February, 20, 2025
+May,      10, 2025
+January,  17, 2026
+January,  23, 2026
+
+http://helijah.free.fr/flightgear/hangar.htm
+http://embaranger.free.fr
+embaranger@gmail.com
+
+[Français]
+----------
+
+Un peu d'histoire
+=================
+
+Sukhoi Su 33 Flanker D
+======================
+
+Constructeur                  :
+Type                          :
+Année                         :
+Moteur                        :
+Envergure                     :
+Longueur                      :
+Hauteur                       :
+Poids à vide                  :
+Vitesse de croisière          :
+Autonomie                     :
+Equipage                      :
+
+
+Quelques touches utiles :
+=========================
+
+Remerciements
+=============
+
+===============
+BARANGER Emmanuel
+25 Novembre 2024
+27 Novembre 2024
+31 Décembre 2024
+05 Janvier  2025
+07 Janvier  2025
+20 Février  2025
+10 Mai      2025
+17 Janvier  2026
+23 Janvier  2026
+
+http://helijah.free.fr/flightgear/hangar.htm
+http://embaranger.free.fr
+embaranger@gmail.com

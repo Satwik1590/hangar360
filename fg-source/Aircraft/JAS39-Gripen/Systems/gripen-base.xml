@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+
+<PropertyList>
+
+  <sim                 include="views.xml">
+
+    <fuel-fraction>1</fuel-fraction>
+
+    <startup>
+      <splash-texture>Aircraft/JAS39-Gripen/gripen-splash.png</splash-texture>
+    </startup>
+
+    <sound>
+      <path>Aircraft/JAS39-Gripen/Sounds/gripen-sound.xml</path>
+    </sound>
+
+    <model>
+      <path>Aircraft/JAS39-Gripen/Models/gripen.xml</path>
+      <livery>
+        <file          type="string"/>
+        <specular>
+          <red         type="float">0.03</red>
+          <green       type="float">0.03</green>
+          <blue        type="float">0.03</blue>
+        </specular>
+      </livery>
+    </model>
+
+    <systems           include="rules.xml"/>
+
+    <instrumentation   include="initialisation.xml"/>
+
+    <multiplay>
+      <chat_display>1</chat_display>
+      <generic>
+        <!-- Immat -->
+        <int    n="0"  type="int"/>
+        <int    n="1"  type="int"/>
+        <int    n="2"  type="int"/>
+        <int    n="3"  type="int"/>
+        <int    n="4"  type="int"/>
+        <int    n="5"  type="int"/>
+        <!-- -->
+        <bool   n="0"  alias="/controls/engines/engine[0]/cutoff"/>
+        <bool   n="1"  alias="/sim/model/show-bombe"/>
+        <bool   n="2"  alias="/sim/rendering/hdr/hdr-enabled"/>
+        <bool   n="3"  alias="/gear/gear[0]/wow"/>
+        <bool   n="4"  alias="/gear/gear[1]/wow"/>
+        <bool   n="5"  alias="/gear/gear[2]/wow"/>
+
+        <bool   n="6"  alias="/sim/model/show-matra530"/>
+        <bool   n="7"  alias="/sim/model/show-reservoir500"/>
+        <bool   n="8"  alias="/sim/model/show-reservoir1300"/>
+        <bool   n="9"  alias="/sim/model/show-reservoir1700"/>
+        <bool   n="10" alias="/sim/model/show-rsidewinter"/>
+
+        <!-- Lights -->
+        <bool   n="11" alias="/controls/lighting/beacon"/>
+        <bool   n="12" alias="/sim/model/lights/beacon/state"/>
+        <bool   n="13" alias="/controls/lighting/strobe"/>
+        <bool   n="14" alias="/sim/model/lights/sbc1/state"/>
+        <bool   n="15" alias="/controls/lighting/nav-lights"/>
+        <bool   n="16" alias="/controls/lighting/landing-lights"/>
+        <!-- Doors -->
+        <float  n="0"  alias="/sim/model/door-positions/crew/position-norm"/>
+        <!-- -->
+        <float  n="1"  alias="/position/altitude-ft">0</float>
+        <!-- Engines -->
+        <float  n="2"  alias="/engines/engine[0]/n1"/>
+        <float  n="4"  alias="/engines/engine[0]/n2"/>
+        <float  n="5"  alias="/engines/engine[0]/afterburner"/>
+        <float  n="6"  alias="/controls/engines/engine[0]/throttle"/>
+        <!-- -->
+        <float  n="7"  alias="/sim/time/sun-angle-rad"/>
+        <!-- Ground -->
+        <float  n="8"  alias="/gear/gear[0]/rollspeed-ms"/>
+        <float  n="9"  alias="/gear/gear[1]/rollspeed-ms"/>
+        <float  n="10" alias="/gear/gear[2]/rollspeed-ms"/>
+        <!-- -->
+        <float  n="11" alias="/sim/model/door-positions/parachute/position-norm"/>
+        <!-- Ground -->
+        <float  n="12" alias="/gear/gear[0]/compression-norm"/>
+        <float  n="13" alias="/gear/gear[1]/compression-norm"/>
+        <float  n="14" alias="/gear/gear[2]/compression-norm"/>
+        <!-- -->
+        <float  n="15" alias="/gear/gear[0]/caster-angle-deg"/>
+        <!-- For Bombable -->
+        <int    n="10" alias="/controls/armament/trigger"/>
+        <string n="9"  type="string"/>
+      </generic>
+    </multiplay>
+
+    <weight            n="0">
+      <name            type="string">Crew</name>
+      <weight-lb       type="double">180</weight-lb>
+      <max-lb          type="double">400</max-lb>
+      <min-lb          type="double">180</min-lb>
+    </weight>
+
+    <flaps             include="flaps.xml"/>
+
+    <help              include="help.xml"/>
+
+    <menubar           include="../Dialogs/gripen-menu.xml"/>
+
+  </sim>
+
+  <input               include="gripen-keyboard.xml"/>
+
+  <controls            include="controls.xml"/>
+
+  <environment         include="environment.xml"/>
+
+  <engines             include="engines.xml"/>
+
+  <consumables         include="consumables.xml"/>
+
+  <instrumentation     include="instrumentation.xml">
+    <gsdi>
+      <serviceable     type="bool">true</serviceable>
+      <enabled         type="bool">true</enabled>
+    </gsdi>
+  </instrumentation>
+
+  <nasal>
+    <doors>
+      <file>Aircraft/JAS39-Gripen/Nasal/doors.nas</file>
+    </doors>
+    <gripen>
+      <file>Aircraft/JAS39-Gripen/Nasal/hdr.nas</file>
+      <file>Aircraft/JAS39-Gripen/Nasal/light.nas</file>
+      <file>Aircraft/JAS39-Gripen/Nasal/liveries.nas</file>
+      <file>Aircraft/JAS39-Gripen/Nasal/Electrical.nas</file>
+      <file>Aircraft/JAS39-Gripen/Nasal/map.nas</file>
+    </gripen>
+    <engines>
+      <file>Aircraft/Generic/Engines/generic-yasim-engine.nas</file>
+      <file>Aircraft/JAS39-Gripen/Nasal/engines-yasim.nas</file>
+    </engines>
+  </nasal>
+
+</PropertyList>

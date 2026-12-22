@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+
+<PropertyList   include="Systems/me262-base.xml">
+
+  <sim>
+
+    <description>Messerschmitt Me-262 (YASim)</description>
+    <authors>
+      <author   n="0">
+        <name>BARANGER Emmanuel (3D/FDM)</name>
+      </author>
+      <author   n="1">
+        <name>Michael KOEHNE (FDM)</name>
+      </author>
+      <author   n="2">
+        <name>Laurent HAYVEL/Richard PATERSON (Texture)</name>
+      </author>
+    </authors>
+
+    <aircraft-version>1.1</aircraft-version>
+    <status>alpha</status>
+    <minimum-fg-version>2018.2.0</minimum-fg-version>
+
+    <flight-model>yasim</flight-model>
+    <aero>Systems/me262-yasim</aero>
+
+    <rating>
+      <FDM      type="int"> 3 </FDM>
+      <systems  type="int"> 2 </systems>
+      <cockpit  type="int"> 3 </cockpit>
+      <model    type="int"> 4 </model>
+    </rating>
+
+    <previews>
+      <preview>
+        <type>exterior</type>
+        <splash type="bool">true</splash>
+        <path>Previews/me262-0.png</path>
+      </preview>
+      <preview>
+        <type>interior</type>
+        <splash type="bool">true</splash>
+        <path>Previews/me262-1.png</path>
+      </preview>
+      <preview>
+        <type>exterior</type>
+        <splash type="bool">true</splash>
+        <path>Previews/me262-2.png</path>
+      </preview>
+      <preview>
+        <type>exterior</type>
+        <splash type="bool">true</splash>
+        <path>Previews/me262-3.png</path>
+      </preview>
+      <preview>
+        <type>exterior</type>
+        <splash type="bool">true</splash>
+        <path>Previews/me262-4.png</path>
+      </preview>
+      <preview>
+        <type>exterior</type>
+        <splash type="bool">true</splash>
+        <path>Previews/me262-5.png</path>
+      </preview>
+      <preview>
+        <type>exterior</type>
+        <splash type="bool">true</splash>
+        <path>Previews/me262-6.png</path>
+      </preview>
+      <preview>
+        <type>exterior</type>
+        <splash type="bool">true</splash>
+        <path>Previews/me262-7.png</path>
+      </preview>
+    </previews>
+
+    <tags>
+      <tag>messerschmitt</tag>
+      <tag>fighter</tag>
+      <tag>bomber</tag>
+      <tag>1940s</tag>
+      <tag>ww2</tag>
+      <tag>jet</tag>
+      <tag>twin-engine</tag>
+      <tag>low-wing</tag>
+      <tag>tricycle</tag>
+      <tag>retractable-gear</tag>
+      <tag>compositor</tag>
+      <tag>HDR</tag>
+    </tags>
+
+  </sim>
+
+</PropertyList>

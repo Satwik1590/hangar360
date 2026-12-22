@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="iso-8859-1"?>
+
+<PropertyList>
+
+  <model>
+    <path>exhausts.xml</path>
+    <offsets>
+      <x-m>  7.09 </x-m>
+      <y-m>  0.00 </y-m>
+      <z-m> -0.16 </z-m>
+    </offsets>
+    <overlay>
+      <animation n="100">
+        <type>scale</type>
+        <property>constants/zero</property>
+        <x-offset> 1 </x-offset>
+        <y-offset> 1 </y-offset>
+        <z-offset> 1 </z-offset>
+      </animation>
+    </overlay>
+  </model>
+
+</PropertyList>

@@ -1,0 +1,20 @@
+Creative Commons Attribution 4.0 International (CC BY 4.0)
+
+Work: "Bombardier CRJ700 series for FlightGear", FlightGear FGAddon Aircraft/CRJ700-family
+(revision 21993), by Ryan Miller, Henning S. and the CRJ700-family contributors.
+
+The 3D model (AC3D files) and textures of the Bombardier CRJ900 shown on this site, except the
+wheel texture (Models/wheel.png), are licensed under CC BY 4.0 (or any later version), as the
+work's own LICENSE file says. The wheel texture and the XML files are licensed under the GNU
+General Public License, version 2 or later (see LICENSE-GPL-2.0.txt).
+
+The work is provided as-is; see the licence for the disclaimer of warranties.
+
+Changes made for this site: converted to a compact JavaScript format (fg/crj900.js), interiors,
+lights and effects left out, parts merged and tagged by region, textures resized and saved as WebP.
+The site's picture of the aircraft (thumbs/<id>.webp) is a snapshot of this converted model and is
+under the same licence.
+
+The full licence text is at:
+  https://creativecommons.org/licenses/by/4.0/legalcode
+Summary: https://creativecommons.org/licenses/by/4.0/

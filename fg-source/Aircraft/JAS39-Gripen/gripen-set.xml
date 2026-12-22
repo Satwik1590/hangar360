@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+
+<PropertyList   include="Systems/gripen-base.xml">
+
+  <sim>
+
+    <description>SAAB Jas 39 Gripen (YASim)</description>
+    <author>Emmanuel BARANGER (3D/FDM)</author>
+
+    <aircraft-version>0.7</aircraft-version>
+    <status>Alpha</status>
+    <minimum-fg-version>2018.2.0</minimum-fg-version>
+
+    <flight-model>yasim</flight-model>
+    <aero>Systems/gripen-yasim</aero>
+
+    <rating>
+      <FDM      type="int"> 2 </FDM>
+      <systems  type="int"> 0 </systems>
+      <cockpit  type="int"> 1 </cockpit>
+      <model    type="int"> 3 </model>
+    </rating>
+
+    <previews>
+      <preview>
+        <type>interior</type>
+        <splash type="bool">true</splash>
+        <path>Previews/gripen-0.png</path>
+      </preview>
+      <preview>
+        <type>exterior</type>
+        <splash type="bool">true</splash>
+        <path>Previews/gripen-1.png</path>
+      </preview>
+      <preview>
+        <type>exterior</type>
+        <splash type="bool">true</splash>
+        <path>Previews/gripen-2.png</path>
+      </preview>
+      <preview>
+        <type>exterior</type>
+        <splash type="bool">true</splash>
+        <path>Previews/gripen-3.png</path>
+      </preview>
+      <preview>
+        <type>exterior</type>
+        <splash type="bool">true</splash>
+        <path>Previews/gripen-4.png</path>
+      </preview>
+      <preview>
+        <type>exterior</type>
+        <splash type="bool">true</splash>
+        <path>Previews/gripen-5.png</path>
+      </preview>
+      <preview>
+        <type>exterior</type>
+        <splash type="bool">true</splash>
+        <path>Previews/gripen-6.png</path>
+      </preview>
+      <preview>
+        <type>exterior</type>
+        <splash type="bool">true</splash>
+        <path>Previews/gripen-7.png</path>
+      </preview>
+    </previews>
+
+    <tags>
+      <tag>saab</tag>
+      <tag>fighter</tag>
+      <tag>1990s</tag>
+      <tag>2000s</tag>
+      <tag>2010s</tag>
+      <tag>2020s</tag>
+      <tag>delta</tag>
+      <tag>canard</tag>
+      <tag>retractable-gear</tag>
+      <tag>glass-cockpit</tag>
+      <tag>hud</tag>
+      <tag>ifr</tag>
+      <tag>supersonic</tag>
+      <tag>afterburner</tag>
+      <tag>jet</tag>
+      <tag>single-engine</tag>
+      <tag>compositor</tag>
+      <tag>HDR</tag>
+    </tags>
+
+  </sim>
+
+</PropertyList>

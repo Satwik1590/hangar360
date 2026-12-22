@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+
+<PropertyList>
+
+  <!-- Gauche -->
+  <model>
+    <path>parachute.xml</path>
+    <offsets>
+      <x-m>  5.800 </x-m>
+      <y-m>  0.000 </y-m>
+      <z-m> -1.000 </z-m>
+      <pitch-deg> -7 </pitch-deg>
+    </offsets>
+  </model>
+
+</PropertyList>

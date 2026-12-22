@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hangar 360</title>
+<meta name="description" content="Explore 148 aircraft in 3D: spin them around, compare them, and watch takeoff races and air battles. Free, no ads, no tracking by this site.">
+<meta name="theme-color" content="#0F1B33">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><rect width='24' height='24' rx='6' fill='%230F1B33'/><path fill='%23FFA63D' d='M20 15.5v-1.6l-6.6-4.1V5.2a1.4 1.4 0 0 0-2.8 0v4.6L4 13.9v1.6l6.6-2v4.1l-1.7 1.2V20l3.1-.9 3.1.9v-1.2l-1.7-1.2v-4.1z'/></svg>">
+<link rel="stylesheet" href="site.css?v=21">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-plane" viewBox="0 0 24 24"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M10 20v-6h4v6"/></symbol>
+  <symbol id="i-look" viewBox="0 0 24 24"><path d="M12 3 4 7.5v9L12 21l8-4.5v-9z"/><path d="M4 7.5 12 12l8-4.5M12 12v9"/></symbol>
+  <symbol id="i-compare" viewBox="0 0 24 24"><path d="M12 3v18M7 21h10"/><path d="M5 7h14"/><path d="M5 7 2 14a3 3 0 0 0 6 0zM19 7l-3 7a3 3 0 0 0 6 0z"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="11" rx="5.5"/><path d="M7 11v3M5.5 12.5h3"/><circle cx="16" cy="11.3" r=".6"/><circle cx="18" cy="13.7" r=".6"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+  <symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-swap" viewBox="0 0 24 24"><path d="M4 8h14l-3-3M20 16H6l3 3"/></symbol>
+  <symbol id="i-ruler" viewBox="0 0 24 24"><rect x="2" y="8" width="20" height="8" rx="1.5"/><path d="M6 8v3M10 8v4M14 8v3M18 8v4"/></symbol>
+  <symbol id="i-wings" viewBox="0 0 24 24"><path d="M2 13h20M5 10l-3 3 3 3M19 10l3 3-3 3"/><path d="M9 13V9h6v4"/></symbol>
+  <symbol id="i-speed" viewBox="0 0 24 24"><path d="M4 18a8 8 0 1 1 16 0"/><path d="m12 18 4-6"/><path d="M2 18h3M19 18h3"/></symbol>
+  <symbol id="i-mach" viewBox="0 0 24 24"><path d="M3 12c3-5 6-5 9 0s6 5 9 0"/><path d="M3 18h18"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></symbol>
+  <symbol id="i-people" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14a5 5 0 0 1 6 5"/></symbol>
+  <symbol id="i-pilot" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M8 7h8M4 21a8 8 0 0 1 16 0"/></symbol>
+  <symbol id="i-cake" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="9" rx="2"/><path d="M4 15c2 1.5 4 1.5 5.3 0s4-1.5 5.4 0 4 1.5 5.3 0M12 11V7M12 4.5v.5"/></symbol>
+  <symbol id="i-weight" viewBox="0 0 24 24"><path d="M6 8h12l2 12H4z"/><circle cx="12" cy="5" r="2"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M3 20 10 8l4 6 3-4 4 10z"/></symbol>
+  <symbol id="i-engine" viewBox="0 0 24 24"><path d="M12 3c2 3 5 5 5 9a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-5 1-8z"/></symbol>
+  <symbol id="i-radar" viewBox="0 0 24 24"><path d="M12 12 19 5"/><circle cx="12" cy="12" r="9"/><path d="M12 7a5 5 0 1 0 5 5"/><circle cx="12" cy="12" r="1"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></symbol>
+  <symbol id="i-swirl" viewBox="0 0 24 24"><path d="M12 12a2 2 0 1 1 2-2 4 4 0 0 1-4 4 6 6 0 0 1-6-6 8 8 0 0 1 8-6"/><path d="M12 12a2 2 0 1 1-2 2 4 4 0 0 1 4-4 6 6 0 0 1 6 6 8 8 0 0 1-8 6"/></symbol>
+  <symbol id="i-ghost" viewBox="0 0 24 24"><path d="M5 21V10a7 7 0 0 1 14 0v11l-2.5-2-2.5 2-2-2-2 2-2.5-2z"/><circle cx="9.5" cy="10" r="1"/><circle cx="14.5" cy="10" r="1"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></symbol>
+  <symbol id="i-takeoff" viewBox="0 0 24 24"><path d="M3 20h18"/><path d="m4 14 3 1 4-3-5-5 2-1 7 4 4-2a1.5 1.5 0 0 1 1.5 2.5L8 17z"/></symbol>
+  <symbol id="i-weak" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4M11 8v3M11 14h0"/></symbol>
+  <symbol id="i-spin" viewBox="0 0 24 24"><path d="M21 12a9 4 0 1 1-6-3.8"/><path d="m15 5 3 3-3 3"/></symbol>
+  <symbol id="i-reset" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></symbol>
+  <symbol id="i-photo" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-8 8"/></symbol>
+  <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H4a3 3 0 0 0 4 4M16 6h4a3 3 0 0 1-4 4M12 13v4M8 20h8M9 17h6v3H9z"/></symbol>
+  <symbol id="i-gift" viewBox="0 0 24 24"><rect x="3" y="9" width="18" height="12" rx="2"/><path d="M12 9v12M3 13h18M12 9C10 5 6 5 7 8M12 9c2-4 6-4 5-1"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v15H6a2 2 0 0 0-2 2z"/><path d="M4 20a2 2 0 0 0 2 2h13v-4M8 7h7"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-8-4.6-8-10.2A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 8 2.8C20 15.4 12 20 12 20z"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6 19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/></symbol>
+  <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.5 1 2.5h6c0-1 .2-1.7 1-2.5A6 6 0 0 0 12 3z"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-wheel" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3"/><path d="M12 3.5V9M12 15v5.5M3.5 12H9M15 12h5.5"/></symbol>
+  <symbol id="i-tail" viewBox="0 0 24 24"><path d="M4 20h16l-3-4H9L6 4H4z"/><path d="M9 16 7 8"/></symbol>
+  <symbol id="i-bus" viewBox="0 0 30 18"><rect x="1" y="2" width="27" height="11" rx="2.5" fill="currentColor" stroke="none"/><rect x="4" y="4.5" width="4" height="3.5" rx=".8" fill="#fff" stroke="none"/><rect x="10" y="4.5" width="4" height="3.5" rx=".8" fill="#fff" stroke="none"/><rect x="16" y="4.5" width="4" height="3.5" rx=".8" fill="#fff" stroke="none"/><rect x="22" y="4.5" width="4" height="5" rx=".8" fill="#fff" stroke="none"/><circle cx="7" cy="14" r="2.6" fill="#0F1B33" stroke="#fff" stroke-width="1"/><circle cx="22" cy="14" r="2.6" fill="#0F1B33" stroke="#fff" stroke-width="1"/></symbol>
+  <symbol id="i-ele" viewBox="0 0 30 18"><path fill="currentColor" d="M5 15V9c0-4 3-7 9-7 4 0 7 2 8 5 1-1 3-1 4 1 1 3 0 6-2 7v-3c1-1 1-3 0-3-1 0-1 1-1 2v4h-3v-3h-7v3H10v-3H8v3z"/><circle cx="20" cy="6" r="1" fill="#fff"/></symbol>
+  <symbol id="i-mtn" viewBox="0 0 30 18"><path fill="currentColor" d="M1 17 11 3l5 7 3-4 10 11z"/><path fill="#fff" d="m11 3-3 4.2 1.6 1 1.4-1.5 1.4 1.5 1.5-1z"/></symbol>
+  <symbol id="i-person" viewBox="0 0 12 20"><circle cx="6" cy="3.4" r="2.8" fill="currentColor"/><path fill="currentColor" d="M2 8.5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2V14H8.5v5.5h-5V14H2z"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="m12 2.5 2.9 6 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.2 1.3-6.6-4.9-4.6 6.6-.8z"/></symbol>
+  <symbol id="i-star0" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" d="m12 2.5 2.9 6 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.2 1.3-6.6-4.9-4.6 6.6-.8z"/></symbol>
+</svg>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="#home" aria-label="Hangar 360 home">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-plane"/></svg></span>
+      <span class="brand-name">Hangar<span>360</span><small>148 aircraft in 3D</small></span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="#home" data-m="home"><svg class="ico" aria-hidden="true"><use href="#i-home"/></svg>Home</a>
+      <a href="#viewer" data-m="viewer"><svg class="ico" aria-hidden="true"><use href="#i-look"/></svg>Look around</a>
+      <a href="#compare" data-m="compare"><svg class="ico" aria-hidden="true"><use href="#i-compare"/></svg>Compare</a>
+      <a href="#simulate" data-m="simulate"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg>Play</a>
+    </nav>
+    <button class="btn btn-ghost btn-icon head-search" id="headSearch" type="button" aria-label="Find a plane"><svg class="ico" aria-hidden="true"><use href="#i-search"/></svg></button>
+  </div>
+</header>
+
+<main id="content">
+<!-- ================= HOME ================= -->
+<div id="home" hidden>
+  <section class="hero" aria-labelledby="potdName">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <span class="eyebrow"><svg class="ico ico-sm" aria-hidden="true"><use href="#i-sun"/></svg><span id="potdEyebrow">Plane of the day</span></span>
+        <h1 class="hero-name" id="potdName" tabindex="-1">Hangar 360</h1>
+        <p class="hero-lede" id="potdLede"></p>
+        <ul class="facts" id="potdFacts"></ul>
+        <div class="hero-actions">
+          <button class="btn btn-primary" id="potd3d" type="button"><svg class="ico" aria-hidden="true"><use href="#i-look"/></svg>See it in 3D</button>
+          <button class="btn btn-go" id="potdFly" type="button"><svg class="ico" aria-hidden="true"><use href="#i-takeoff"/></svg>Fly it</button>
+          <button class="btn btn-secondary" id="potdCmp" type="button"><svg class="ico" aria-hidden="true"><use href="#i-compare"/></svg>Compare it</button>
+          <button class="btn btn-ghost" id="potdNext" type="button"><svg class="ico" aria-hidden="true"><use href="#i-shuffle"/></svg>Another plane</button>
+        </div>
+      </div>
+      <button class="hero-art" id="potdArt" type="button" aria-label="See the plane of the day in 3D">
+        <svg class="sky" viewBox="0 0 640 440" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs><linearGradient id="skyG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CFE3FC"/><stop offset=".72" stop-color="#EEF5FE"/><stop offset="1" stop-color="#F7FAFE"/></linearGradient>
+          <linearGradient id="rwG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B9C8DE"/><stop offset="1" stop-color="#8FA3C0"/></linearGradient></defs>
+          <rect width="640" height="440" fill="url(#skyG)"/>
+          <circle cx="520" cy="92" r="70" fill="#FFE7C7"/><circle cx="520" cy="92" r="44" fill="#FFD39A"/>
+          <rect x="48" y="78" width="170" height="30" rx="15" fill="#fff" opacity=".85"/><rect x="104" y="114" width="104" height="22" rx="11" fill="#fff" opacity=".7"/><rect x="392" y="190" width="180" height="26" rx="13" fill="#fff" opacity=".75"/>
+          <rect x="0" y="336" width="640" height="104" fill="#E3ECF8"/><path d="M0 336h640" stroke="#C9D7EA" stroke-width="2"/>
+          <polygon points="250,440 390,440 344,336 296,336" fill="url(#rwG)"/>
+          <g fill="#fff" opacity=".9"><rect x="317" y="344" width="6" height="12" rx="2"/><rect x="316" y="366" width="8" height="18" rx="2"/><rect x="315" y="398" width="10" height="26" rx="2"/></g>
+          <g fill="#FFA63D"><circle cx="292" cy="350" r="3"/><circle cx="348" cy="350" r="3"/><circle cx="280" cy="378" r="3.5"/><circle cx="360" cy="378" r="3.5"/><circle cx="265" cy="414" r="4"/><circle cx="375" cy="414" r="4"/></g>
+        </svg>
+        <span class="hero-tag"><i aria-hidden="true"><svg class="ico" style="width:14px;height:14px;color:var(--ink-900)"><use href="#i-sun"/></svg></i><span id="potdDate">Today</span></span>
+        <img id="potdImg" alt="" width="360" height="220">
+        <span class="hero-hint" aria-hidden="true">Tap to see it in 3D <svg class="ico ico-sm"><use href="#i-arrow"/></svg></span>
+      </button>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0" aria-labelledby="doTitle">
+    <div class="wrap">
+      <h2 class="sr" id="doTitle">What would you like to do?</h2>
+      <div class="journeys">
+        <a class="journey" href="#viewer">
+          <span class="journey-pic" aria-hidden="true"><svg viewBox="0 0 48 48" width="44" height="44" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M24 10 12 17v14l12 7 12-7V17z"/><path d="M12 17l12 7 12-7M24 24v14"/><path d="M6 30c-2 6 8 11 18 11s20-5 18-11" stroke="#F08A0C"/><path d="m38 38 4-6 2 6" stroke="#F08A0C"/></svg></span>
+          <span><h3>Look around</h3><p>Spin any plane all the way round and zoom in close.</p></span>
+          <span class="go" aria-hidden="true"><svg class="ico ico-sm"><use href="#i-arrow"/></svg></span>
+        </a>
+        <a class="journey j-cmp" href="#compare">
+          <span class="journey-pic" aria-hidden="true"><svg viewBox="0 0 48 48" width="44" height="44" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 40h32"/><rect x="11" y="22" width="8" height="18" rx="2" fill="#FFD39A"/><rect x="29" y="10" width="8" height="30" rx="2" fill="#FFA63D"/><path d="M15 16v-4M33 6V4" stroke="#1F6AD0"/></svg></span>
+          <span><h3>Compare</h3><p>Which is bigger, faster or older? Put planes side by side.</p></span>
+          <span class="go" aria-hidden="true"><svg class="ico ico-sm"><use href="#i-arrow"/></svg></span>
+        </a>
+        <a class="journey j-play" href="#simulate">
+          <span class="journey-pic" aria-hidden="true"><svg viewBox="0 0 48 48" width="44" height="44" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 38h36"/><path d="M10 38 20 30" stroke-dasharray="2 5"/><path d="m20 30 18-14 4 2-14 14-8 2z" fill="#CDEEDF"/><path d="M34 6v10" stroke="#F08A0C"/><path d="M34 6h8l-2 3 2 3h-8" fill="#FFA63D" stroke="#F08A0C"/></svg></span>
+          <span><h3>Play</h3><p>Race to take off, or have a friendly dogfight. <span id="flyCount">22</span> planes can fly.</p></span>
+          <span class="go" aria-hidden="true"><svg class="ico ico-sm"><use href="#i-arrow"/></svg></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section pz-s" id="puzzle" hidden aria-labelledby="pzQ">
+    <div class="wrap"><div class="puzzle">
+      <div class="pz-h"><span class="eyebrow"><svg class="ico ico-sm" aria-hidden="true"><use href="#i-bulb"/></svg>Today’s puzzle</span><h2 id="pzQ" tabindex="-1">Which is faster?</h2><p id="pzSub"></p></div>
+      <div class="pz-o" id="pzO"></div>
+      <div id="pzA" aria-live="polite"></div>
+    </div></div>
+  </section>
+
+  <section class="section" id="find" style="background:var(--canvas);border-block:1px solid var(--line)" aria-labelledby="findTitle">
+    <div class="wrap">
+      <span class="eyebrow">148 planes to explore</span>
+      <h2 class="section-title" id="findTitle" style="margin:var(--s-2) 0 var(--s-5)">Find a plane</h2>
+      <div class="search" role="search">
+        <svg class="ico" aria-hidden="true"><use href="#i-search"/></svg>
+        <label class="sr" for="hq">Type a plane's name</label>
+        <input id="hq" type="search" placeholder="Type a name, like Concorde" autocomplete="off" spellcheck="false">
+        <button class="btn btn-ghost btn-icon clear" id="hqClear" type="button" aria-label="Clear search" hidden><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button>
+      </div>
+      <div class="chips try" id="tryRow"><span>Try:</span></div>
+      <p class="sr" id="hqStatus" aria-live="polite"></p><div id="hqr" hidden></div>
+      <div id="kindsBlock">
+        <h3 style="font-size:var(--fs-xl);margin-top:var(--s-7)">Kinds of planes</h3>
+        <div class="kinds" id="hk"></div>
+        <div style="margin-top:var(--s-4)"><button class="btn btn-secondary" id="hkMore" type="button" aria-expanded="false">Show all kinds</button></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="colTitle"><div class="wrap"><h2 class="sr" id="colTitle">Collections</h2><div id="rails"></div></div></section>
+
+  <section class="section" id="all" style="padding-top:0" aria-labelledby="allTitle">
+    <div class="wrap">
+      <div class="section-head"><div><h2 class="section-title" id="allTitle" tabindex="-1">All planes</h2><p class="section-sub" id="allSub"></p></div></div>
+      <div class="chips" id="hf" role="group" aria-label="Show planes that are"></div>
+      <div class="grid" id="hg" style="margin-top:var(--s-5)"></div>
+      <div style="text-align:center;margin-top:var(--s-6)"><button class="btn btn-secondary" id="hmore" type="button">Show more planes</button></div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0" aria-labelledby="guTitle">
+    <div class="wrap">
+      <div class="grownups">
+        <div>
+          <span class="eyebrow">For grown-ups</span>
+          <h2 id="guTitle" style="margin-top:var(--s-2)">A calm, safe place to learn about flight</h2>
+          <p class="lead">Hangar 360 is an independent, non-commercial learning site. Hangar 360 itself collects nothing, and nothing here asks children for anything. The optional photo-real models come from Sketchfab, which a grown-up should switch on.</p>
+          <p style="margin-top:var(--s-3)"><a href="privacy.html" style="display:inline-flex;align-items:center;min-height:44px">Read the privacy note</a></p>
+        </div>
+        <ul class="trust">
+          <li><span class="tico"><svg class="ico" aria-hidden="true"><use href="#i-gift"/></svg></span><span><b>Free, no account</b><span>Every plane, every game. No sign-up, no purchases.</span></span></li>
+          <li><span class="tico"><svg class="ico" aria-hidden="true"><use href="#i-shield"/></svg></span><span><b>No ads, no tracking</b><span>Hangar 360 itself sets no cookies and collects nothing about your child (the optional Sketchfab models are the one exception, see the <a href="privacy.html">privacy note</a>).</span></span></li>
+          <li><span class="tico"><svg class="ico" aria-hidden="true"><use href="#i-book"/></svg></span><span><b>Honest numbers</b><span>Figures are rounded public estimates for learning, not official data. Compare has an Expert view with every figure.</span></span></li>
+          <li><span class="tico"><svg class="ico" aria-hidden="true"><use href="#i-heart"/></svg></span><span><b>Made with open models</b><span>Flyable 3D models come from the free FlightGear project. <a href="fg/CREDITS.html">Credits and licences</a>.</span></span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ================= LOOK AROUND / COMPARE / PLAY ================= -->
+<div id="app" class="wrap" hidden>
+<aside aria-label="All aircraft">
+  <div class="filters">
+    <div class="search sm" role="search"><svg class="ico ico-sm" aria-hidden="true"><use href="#i-search"/></svg><input id="q" type="search" placeholder="Search a plane, maker or country" aria-label="Search aircraft"></div>
+    <div class="row">
+      <select class="field" id="fcat" aria-label="Type"><option value="">All types</option></select>
+      <select class="field" id="fst" aria-label="Status"><option value="">Any age</option><option value="A">Flying today</option><option value="R">Retired</option><option value="P">Coming soon</option></select>
+    </div>
+    <div id="count"></div>
+  </div>
+  <div id="list" role="list"></div>
+</aside>
+<div id="stage">
+  <div id="simctl" hidden>
+    <div class="slots" id="simslots"></div>
+    <div class="scen" id="scen" role="group" aria-label="What happens">
+      <button data-sc="takeoff"><svg class="ico" aria-hidden="true"><use href="#i-takeoff"/></svg>Takeoff race<small>Who leaves the runway first?</small></button>
+      <button data-sc="dogfight"><svg class="ico" aria-hidden="true"><use href="#i-swirl"/></svg>Dogfight<small>Close-up chase in the sky</small></button>
+      <button data-sc="bvr"><svg class="ico" aria-hidden="true"><use href="#i-target"/></svg>Long-range fight<small>Who spots the other first?</small></button>
+      <button data-sc="vul"><svg class="ico" aria-hidden="true"><use href="#i-weak"/></svg>Weak spots<small>Where each one is easy to hit</small></button>
+    </div>
+    <div class="hide">
+      <select id="sa" aria-label="Plane A"></select><select id="sb" aria-label="Plane B"></select>
+      <select id="sc" aria-label="What happens"><option value="takeoff">Takeoff race</option><option value="dogfight">Dogfight</option><option value="bvr">Long-range fight</option><option value="vul">Weak spots</option></select>
+    </div>
+  </div>
+  <div id="hud"><h1 id="ttl" tabindex="-1"></h1><p id="sub"></p></div>
+  <div class="slots" id="cmpslots" hidden></div>
+  <div id="view">
+    <div id="loading">Loading 3D engine…</div>
+    <div id="busy" hidden>Loading the aircraft…</div>
+    <div id="shape" hidden></div>
+    <div id="legend"></div>
+    <p class="hs-count" id="hsCount" hidden></p>
+    <div class="hs-pop" id="hsPop" role="dialog" aria-label="Secret" hidden></div>
+    <div class="dyk" id="dyk" hidden></div>
+    <div class="guess" id="guess" hidden></div>
+    <div id="real" hidden></div>
+  </div>
+  <div id="tools">
+    <button class="btn btn-secondary btn-sm" id="bSpin" aria-pressed="false"><svg class="ico ico-sm" aria-hidden="true"><use href="#i-spin"/></svg>Spin</button>
+    <button class="btn btn-secondary btn-sm" id="bReset"><svg class="ico ico-sm" aria-hidden="true"><use href="#i-reset"/></svg>Reset view</button>
+    <button class="btn btn-secondary btn-sm" id="bVul" aria-pressed="false"><svg class="ico ico-sm" aria-hidden="true"><use href="#i-weak"/></svg>Weak spots</button>
+    <button class="btn btn-secondary btn-sm" id="bReal" aria-pressed="false"><svg class="ico ico-sm" aria-hidden="true"><use href="#i-photo"/></svg><span>Photo-real model</span></button>
+    <button class="btn btn-secondary btn-sm" id="bPause" aria-pressed="false" hidden><svg class="ico ico-sm" aria-hidden="true"><use href="#i-clock"/></svg><span>Pause</span></button>
+    <button class="btn btn-primary btn-sm" id="run" hidden><svg class="ico ico-sm" aria-hidden="true"><use href="#i-reset"/></svg>Play again</button>
+  </div>
+
+  <section class="pane" id="p-viewer">
+    <div class="acts">
+      <button class="btn btn-go" id="bTake"><svg class="ico" aria-hidden="true"><use href="#i-takeoff"/></svg>Fly it: takeoff race</button>
+      <button class="btn btn-secondary" id="bFight"><svg class="ico" aria-hidden="true"><use href="#i-swirl"/></svg>Dogfight</button>
+      <button class="btn btn-secondary" id="bAdd"><svg class="ico" aria-hidden="true"><use href="#i-compare"/></svg>Add to compare</button>
+      <button class="btn btn-ghost" id="bPick"><svg class="ico" aria-hidden="true"><use href="#i-swap"/></svg>Pick another plane</button>
+    </div>
+    <p id="simnote" hidden>This one can't fly in the game yet: only planes with a full 3D model can. Look for the "Can fly" badge.</p>
+    <section class="lg" id="lookGuess" aria-label="Guess first"></section>
+    <h3 class="nums-h">All the numbers</h3>
+    <div class="specs" id="specs"></div>
+    <section id="explore" aria-label="Where next?"></section>
+    <p class="credit" id="credit"></p>
+    <p class="note">Numbers are rounded public figures; planes still being built use announced targets. Drag to turn the plane, scroll or pinch to zoom. Tap the glowing dots to find its secrets.</p>
+  </section>
+
+  <section class="pane" id="p-compare" hidden>
+    <div class="cmp-bar">
+      <div><h2 class="h3">Which one wins?</h2><p class="note">Tap a plane above to swap it. Easy explains it for children, Expert shows every figure.</p></div>
+      <div class="seg" role="group" aria-label="How to compare"><button id="tEasy" aria-pressed="true"><svg class="ico ico-sm" aria-hidden="true"><use href="#i-sun"/></svg>Easy</button><button id="tPro" aria-pressed="false"><svg class="ico ico-sm" aria-hidden="true"><use href="#i-ruler"/></svg>Expert</button></div>
+    </div>
+    <div class="hide"><select class="cs" aria-label="Plane 1"></select><select class="cs" aria-label="Plane 2"></select><select class="cs" aria-label="Plane 3"></select></div>
+    <div id="bars"></div>
+  </section>
+
+  <section class="pane" id="p-simulate" hidden>
+    <div id="result"></div>
+    <p class="credit" id="simcredit"></p>
+  </section>
+</div>
+</div>
+
+<dialog id="picker" aria-labelledby="pkT">
+  <div class="dlg-head"><h2 id="pkT">Pick a plane</h2><button class="btn btn-secondary btn-sm" id="pkX" type="button"><svg class="ico ico-sm" aria-hidden="true"><use href="#i-x"/></svg>Close</button></div>
+  <div class="dlg-tools">
+    <div class="search sm" role="search" style="max-width:none"><svg class="ico ico-sm" aria-hidden="true"><use href="#i-search"/></svg><label class="sr" for="pq">Type a plane's name</label><input id="pq" type="search" placeholder="Type a plane's name" autocomplete="off"></div>
+    <div class="chips scroll" id="pb" role="group" aria-label="Kind of plane"></div>
+  </div>
+  <div class="dlg-body"><div class="grid" id="pg"></div></div>
+</dialog>
+
+<p class="sr" id="live" aria-live="polite"></p>
+</main>
+<footer class="wrap site-foot">
+  <p>Made for curious minds. Figures are estimates for learning, not official data. 3D models belong to their authors: photo-real models are on Sketchfab, simulator models come from the free FlightGear project (<a href="fg/CREDITS.html" target="_blank">credits and licences<span class="sr"> (opens in a new tab)</span></a>). Pictures of planes that have a simulator model are snapshots of those FlightGear models (same credits and licences); the other side-view drawings are this site’s own (<a href="fg-source/README.md" target="_blank">how they are made, plain text<span class="sr"> (opens in a new tab)</span></a>).</p>
+  <p>Aircraft, airline and maker names, logos, liveries and markings are trademarks of their owners and are shown only to show what real aircraft look like. This is an independent, free, non-commercial learning site, not made, sponsored or approved by any aircraft maker, airline, air force, FlightGear or Sketchfab. The fights and weak spots are a simple game-like scoring model built from public numbers, not real military information.</p>
+  <p>Questions, corrections or removal requests: <a href="https://github.com/Satwik1590/hangar360/issues" target="_blank" rel="noopener">open an issue on GitHub</a> (public, needs a free GitHub account).</p>
+  <p><a href="privacy.html">Privacy</a>: no accounts, ads, cookies or tracking. The 3D engine loads from cdnjs. Photo-real models load from Sketchfab only after you agree. <a href="#" id="extOff" hidden>Stop loading Sketchfab models</a></p>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="data.js?v=15"></script>
+<script src="models.js?v=15"></script>
+<script src="model.js?v=15"></script>
+<script src="fgmap.js?v=15"></script>
+<script src="fgmodel.js?v=15"></script>
+<script src="look.js?v=15"></script>
+<script src="app.js?v=22"></script>
+</body>
+</html>

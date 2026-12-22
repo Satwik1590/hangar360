@@ -1,0 +1,402 @@
+{
+ "f16": {
+  "acdrop": "^nozzle"
+ },
+ "a10": {
+  "only": [
+   "A10-004-015l3.ac"
+  ]
+ },
+ "sr71": {
+  "reg": [
+   [
+    "eng",
+    "^cone"
+   ]
+  ]
+ },
+ "f15c": {
+  "drop": "fasteners",
+  "acdrop": "f15d|mk-?84|tank|cft"
+ },
+ "f104": {
+  "drop": "propdisc|^lampe|lampes?$|^lights?$|^lights?[_.\\d ]|light$|lights$|beacon|navlite|navlights|^nav|nav$|navglass|strobe|thigh|^PLT_|pilot|cabinlighting|windows-light|\\.spot$|landing_cone|landing_spot|logolts|lltcover",
+  "propsplit": 1,
+  "gear": "^axeAB$"
+ },
+ "me262": {
+  "drop": "propdisc|^lampe|lampes?$|^lights?$|^lights?[_.\\d ]|light$|lights$|beacon|navlite|navlights|^nav|nav$|navglass|strobe|thigh|^PLT_|pilot|cabinlighting|windows-light|\\.spot$|landing_cone|landing_spot|logolts|lltcover",
+  "propsplit": 1,
+  "scale": [
+   0.855,
+   0.92,
+   1.19
+  ]
+ },
+ "b1b": {
+  "drop": "propdisc|^lampe|lampes?$|^lights?$|^lights?[_.\\d ]|light$|lights$|beacon|navlite|navlights|^nav|nav$|navglass|strobe|thigh|^PLT_|pilot|cabinlighting|windows-light|\\.spot$|landing_cone|landing_spot|logolts|lltcover",
+  "propsplit": 1,
+  "acdrop": "landing|poslight",
+  "decim": [
+   [
+    ".",
+    0.04
+   ]
+  ],
+  "gear": "^axle"
+ },
+ "mq9": {
+  "drop": "propdisc|^lampe|lampes?$|^lights?$|^lights?[_.\\d ]|light$|lights$|beacon|navlite|navlights|^nav|nav$|navglass|strobe|thigh|^PLT_|pilot|cabinlighting|windows-light|\\.spot$|landing_cone|landing_spot|logolts|lltcover|^BladesFlat$",
+  "propsplit": 1,
+  "gear": "^JawN"
+ },
+ "uh60": {
+  "drop": "propdisc|^lampe|lampes?$|^lights?$|^lights?[_.\\d ]|light$|lights$|beacon|navlite|navlights|^nav|nav$|navglass|strobe|thigh|^PLT_|pilot|cabinlighting|windows-light|\\.spot$|landing_cone|landing_spot|logolts|lltcover|^probe$|^grue$|^trougrue$|^crochet$|^noze$|^wings$",
+  "propsplit": 1,
+  "noprop": 1
+ },
+ "su25": {
+  "drop": "propdisc|^lampe|lampes?$|^lights?$|^lights?[_.\\d ]|light$|lights$|beacon|navlite|navlights|^nav|nav$|navglass|strobe|thigh|^PLT_|pilot|cabinlighting|windows-light|\\.spot$|landing_cone|landing_spot|logolts|lltcover",
+  "propsplit": 1,
+  "gear": "^Fender"
+ },
+ "il76": {
+  "drop": "propdisc|^lampe|lampes?$|^lights?$|^lights?[_.\\d ]|light$|lights$|beacon|navlite|navlights|^nav|nav$|navglass|strobe|thigh|^PLT_|pilot|cabinlighting|windows-light|\\.spot$|landing_cone|landing_spot|logolts|lltcover",
+  "propsplit": 1,
+  "decim": [
+   [
+    ".",
+    0.02
+   ]
+  ],
+  "gear": "^axeAH?$"
+ },
+ "mi24": {
+  "drop": "propdisc|^lampe|lampes?$|^lights?$|^lights?[_.\\d ]|light$|lights$|beacon|navlite|navlights|^nav|nav$|navglass|strobe|thigh|^PLT_|pilot|cabinlighting|windows-light|\\.spot$|landing_cone|landing_spot|logolts|lltcover|sousmissiles|^gsh30|IR-cooler",
+  "propsplit": 1,
+  "noprop": 1,
+  "decim": [
+   [
+    ".",
+    0.01
+   ]
+  ]
+ },
+ "b757": {
+  "drop": "propdisc|^lampe|lampes?$|^lights?$|^lights?[_.\\d ]|light$|lights$|beacon|navlite|navlights|^nav|nav$|navglass|strobe|thigh|^PLT_|pilot|cabinlighting|windows-light|\\.spot$|landing_cone|landing_spot|logolts|lltcover|taxi|rwy_turnoff|center_light",
+  "propsplit": 1,
+  "acdrop": "PWengines",
+  "decim": [
+   [
+    ".",
+    0.025
+   ]
+  ],
+  "gear": "^compression|^Third\\.arm"
+ },
+ "b787": {
+  "drop": "propdisc|^lampe|lampes?$|^lights?$|^lights?[_.\\d ]|light$|lights$|beacon|navlite|navlights|^nav|nav$|navglass|strobe|thigh|^PLT_|pilot|cabinlighting|windows-light|\\.spot$|landing_cone|landing_spot|logolts|lltcover|fanb$",
+  "propsplit": 1,
+  "acdrop": "^RAT"
+ },
+ "f86": {
+  "drop": "propdisc|^lampe|lampes?$|^lights?$|^lights?[_.\\d ]|light$|lights$|beacon|navlite|navlights|^nav|nav$|navglass|strobe|thigh|^PLT_|pilot|cabinlighting|windows-light|\\.spot$|landing_cone|landing_spot|logolts|lltcover",
+  "propsplit": 1
+ },
+ "b17": {
+  "drop": "propdisc|^lampe|lampes?$|^lights?$|^lights?[_.\\d ]|light$|lights$|beacon|navlite|navlights|^nav|nav$|navglass|strobe|thigh|^PLT_|pilot|cabinlighting|windows-light|\\.spot$|landing_cone|landing_spot|logolts|lltcover|^pistons$",
+  "propsplit": 1,
+  "acdrop": "blocpiston",
+  "decim": [
+   [
+    ".",
+    0.01
+   ]
+  ],
+  "gear": "^axeA$"
+ },
+ "tu95": {
+  "drop": "propdisc|^lampe|lampes?$|^lights?$|^lights?[_.\\d ]|light$|lights$|beacon|navlite|navlights|^nav|nav$|navglass|strobe|thigh|^PLT_|pilot|cabinlighting|windows-light|\\.spot$|landing_cone|landing_spot|logolts|lltcover",
+  "propsplit": 1
+ },
+ "harrier": {
+  "drop": "propdisc|^lampe|lampes?$|^lights?$|^lights?[_.\\d ]|light$|lights$|beacon|navlite|navlights|^nav|nav$|navglass|strobe|thigh|^PLT_|pilot|cabinlighting|windows-light|\\.spot$|landing_cone|landing_spot|logolts|lltcover",
+  "propsplit": 1
+ },
+ "b7478": {
+  "drop": "propdisc|^lampe|lampes?$|^lights?$|^lights?[_.\\d ]|light$|lights$|beacon|navlite|navlights|^nav|nav$|navglass|strobe|thigh|^PLT_|pilot|cabinlighting|windows-light|\\.spot$|landing_cone|landing_spot|logolts|lltcover",
+  "propsplit": 1
+ },
+ "b767": {
+  "drop": "propdisc|^lampe|lampes?$|^lights?$|^lights?[_.\\d ]|light$|lights$|beacon|navlite|navlights|^nav|nav$|navglass|strobe|thigh|^PLT_|pilot|cabinlighting|windows-light|\\.spot$|landing_cone|landing_spot|logolts|lltcover",
+  "propsplit": 1,
+  "acdrop": "cargodoor"
+ },
+ "md11": {
+  "drop": "propdisc|^lampe|lampes?$|^lights?$|^lights?[_.\\d ]|light$|lights$|beacon|navlite|navlights|^nav|nav$|navglass|strobe|thigh|^PLT_|pilot|cabinlighting|windows-light|\\.spot$|landing_cone|landing_spot|logolts|lltcover",
+  "propsplit": 1,
+  "decim": [
+   [
+    ".",
+    0.025
+   ]
+  ],
+  "gear": "main\\.door|^nose\\.arm"
+ },
+ "a320": {
+  "drop": "propdisc|^lampe|lampes?$|^lights?$|^lights?[_.\\d ]|light$|lights$|beacon|navlite|navlights|^nav|nav$|navglass|strobe|thigh|^PLT_|pilot|cabinlighting|windows-light|\\.spot$|landing_cone|landing_spot|logolts|lltcover|\\.Inner$|Placards|^Rat|^WingtipFence$",
+  "propsplit": 1,
+  "decim": [
+   [
+    ".",
+    0.035
+   ]
+  ],
+  "gear": "^MLG|^NLG|^NurbsPath\\.004$",
+  "texsub": {
+   "Fuse-Main.png": "A320-family/Models/Liveries/CFM-NEO/4k/SAS-fuselage.png",
+   "engine-leap1a.png": "A320-family/Models/Liveries/CFM-NEO/2k/SAS-engine.png"
+  }
+ },
+ "a380": {
+  "drop": "propdisc|^lampe|lampes?$|^lights?$|^lights?[_.\\d ]|light$|lights$|beacon|navlite|navlights|^nav|nav$|navglass|strobe|thigh|^PLT_|pilot|cabinlighting|windows-light|\\.spot$|landing_cone|landing_spot|logolts|lltcover|-light",
+  "propsplit": 1,
+  "texdir": [
+   "A380/Textures/Livery/House"
+  ],
+  "gear": "axle$|steercyl|wgdoor|^link(lower|upper)$"
+ },
+ "crj900": {
+  "drop": "propdisc|^lampe|lampes?$|^lights?$|^lights?[_.\\d ]|light$|lights$|beacon|navlite|navlights|^nav|nav$|navglass|strobe|thigh|^PLT_|pilot|cabinlighting|windows-light|\\.spot$|landing_cone|landing_spot|logolts|lltcover|^Stairs$|StairHandles|RATBlades",
+  "propsplit": 1
+ },
+ "hawk": {
+  "drop": "propdisc|^lampe|lampes?$|^lights?$|^lights?[_.\\d ]|light$|lights$|beacon|navlite|navlights|^nav|nav$|navglass|strobe|thigh|^PLT_|pilot|cabinlighting|windows-light|\\.spot$|landing_cone|landing_spot|logolts|lltcover|^Railing$|^Step|^Cube$|^Frame[LR]$|CinderBlock|^steps$",
+  "propsplit": 1,
+  "gear": "^axeA$|^Cylinder[1-5]$"
+ },
+ "p51": {
+  "drop": "propdisc|^lampe|lampes?$|^lights?$|^lights?[_.\\d ]|light$|lights$|beacon|navlite|navlights|^nav|nav$|navglass|strobe|thigh|^PLT_|pilot|cabinlighting|windows-light|\\.spot$|landing_cone|landing_spot|logolts|lltcover|truck|canopyTrack|canopyRelease|Placard",
+  "propsplit": 1,
+  "acdrop": "rbf|tiedown",
+  "decim": [
+   [
+    "[Ww]heel|[Ss]trut|gunBast|exhaustStack|canopyLowerSkin",
+    0.03
+   ],
+   [
+    ".",
+    0.01
+   ]
+  ]
+ },
+ "u2": {
+  "drop": "propdisc|^lampe|lampes?$|^lights?$|^lights?[_.\\d ]|light$|lights$|beacon|navlite|navlights|^nav|nav$|navglass|strobe|thigh|^PLT_|pilot|cabinlighting|windows-light|\\.spot$|landing_cone|landing_spot|logolts|lltcover",
+  "propsplit": 1,
+  "gear": "pogo|^axeA[BH]$"
+ },
+ "an225": {
+  "drop": "propdisc|^lampe|lampes?$|^lights?$|^lights?[_.\\d ]|light$|lights$|beacon|navlite|navlights|^nav|nav$|navglass|strobe|thigh|^PLT_|pilot|cabinlighting|windows-light|\\.spot$|landing_cone|landing_spot|logolts|lltcover",
+  "propsplit": 1,
+  "gear": "-[NM]G-"
+ },
+ "b707": {
+  "drop": "propdisc|^lampe|lampes?$|^lights?$|^lights?[_.\\d ]|light$|lights$|beacon|navlite|navlights|^nav|nav$|navglass|strobe|thigh|^PLT_|pilot|cabinlighting|windows-light|\\.spot$|landing_cone|landing_spot|logolts|lltcover",
+  "propsplit": 1,
+  "acdrop": "^(epu|loader|belly|bellyLoader|container|RCo10)\\.ac$"
+ },
+ "b777": {
+  "drop": "propdisc|^lampe|lampes?$|^lights?$|^lights?[_.\\d ]|light$|lights$|beacon|navlite|navlights|^nav|nav$|navglass|strobe|thigh|^PLT_|pilot|cabinlighting|windows-light|\\.spot$|landing_cone|landing_spot|logolts|lltcover",
+  "propsplit": 1,
+  "gear": "damper$|support$|axle$"
+ },
+ "dc3": {
+  "drop": "propdisc|^lampe|lampes?$|^lights?$|^lights?[_.\\d ]|light$|lights$|beacon|navlite|navlights|^nav|nav$|navglass|strobe|thigh|^PLT_|pilot|cabinlighting|windows-light|\\.spot$|landing_cone|landing_spot|logolts|lltcover|^pistons$|^flotteurs$|^structure$|^[LR](damper|strut[12])$|^roue[AF][DG]$|^axeF[DG]$|^gouvernail[DG]$",
+  "propsplit": 1,
+  "acdrop": "blocpiston",
+  "decim": [
+   [
+    ".",
+    0.015
+   ]
+  ]
+ },
+ "a300": {
+  "drop": "propdisc|^lampe|lampes?$|^lights?$|^lights?[_.\\d ]|light$|lights$|beacon|navlite|navlights|^nav|nav$|navglass|strobe|thigh|^PLT_|pilot|cabinlighting|windows-light|\\.spot$|landing_cone|landing_spot|logolts|lltcover",
+  "propsplit": 1,
+  "decim": [
+   [
+    "^(NGWH|WH[LR]\\d)$",
+    0.03
+   ],
+   [
+    ".",
+    0.025
+   ]
+  ]
+ },
+ "pc12": {
+  "drop": "propdisc|^lampe|lampes?$|^lights?$|^lights?[_.\\d ]|light$|lights$|beacon|navlite|navlights|^nav|nav$|navglass|strobe|thigh|^PLT_|pilot|cabinlighting|windows-light|\\.spot$|landing_cone|landing_spot|logolts|lltcover",
+  "propsplit": 1,
+  "gear": "^axeAB$"
+ },
+ "b52": {
+  "drop": "propdisc|^lampe|lampes?$|^lights?$|^lights?[_.\\d ]|light$|lights$|beacon|navlite|navlights|^nav|nav$|navglass|strobe|thigh|^PLT_|pilot|cabinlighting|windows-light|\\.spot$|landing_cone|landing_spot|logolts|lltcover",
+  "propsplit": 1,
+  "gear": "Hub$"
+ },
+ "v22": {
+  "drop": "propdisc|^lampe|lampes?$|^lights?$|^lights?[_.\\d ]|light$|lights$|beacon|navlite|navlights|^nav|nav$|navglass|strobe|thigh|^PLT_|pilot|cabinlighting|windows-light|\\.spot$|landing_cone|landing_spot|logolts|lltcover|^turretbase$|^turretball$|^FLIRvitre$",
+  "propsplit": 1,
+  "noprop": 1,
+  "anim": [
+   [
+    "^paleD2$",
+    -2.771,
+    7.734,
+    2.572,
+    0,
+    0,
+    -1,
+    120
+   ],
+   [
+    "^paleD3$",
+    -0.377,
+    7.734,
+    2.572,
+    0,
+    0,
+    1,
+    120
+   ],
+   [
+    "^paleG2$",
+    -2.771,
+    -7.734,
+    2.572,
+    0,
+    0,
+    1,
+    120
+   ],
+   [
+    "^paleG3$",
+    -0.377,
+    -7.734,
+    2.572,
+    0,
+    0,
+    -1,
+    120
+   ],
+   [
+    "^(piedpale|pale)G1$",
+    -1.574569,
+    -6.693149,
+    2.533302,
+    0.001439,
+    0.695704,
+    0.012211,
+    100
+   ],
+   [
+    "^(piedpale|pale)G2$",
+    -1.876895,
+    -7.214302,
+    2.533302,
+    -0.603216,
+    -0.346605,
+    -0.012211,
+    100
+   ],
+   [
+    "^(piedpale|pale)G3$",
+    -1.2744,
+    -7.215548,
+    2.533302,
+    0.601777,
+    -0.349097,
+    -0.012211,
+    100
+   ],
+   [
+    "^(piedpale|pale)D1$",
+    -1.574569,
+    6.692998,
+    2.533302,
+    -0.001439,
+    0.695704,
+    0.012211,
+    100
+   ],
+   [
+    "^(piedpale|pale)D2$",
+    -1.876895,
+    7.214001,
+    2.533302,
+    0.603215,
+    -0.346605,
+    0.012211,
+    100
+   ],
+   [
+    "^(piedpale|pale)D3$",
+    -1.274399,
+    7.216,
+    2.533301,
+    -0.601777,
+    -0.349097,
+    0.012211,
+    100
+   ],
+   [
+    "^(pale|piedpale)D\\d$|^bolD$",
+    -1.574,
+    7.041,
+    2.252,
+    0,
+    0,
+    1,
+    -90
+   ],
+   [
+    "^(pale|piedpale)G\\d$|^bolG$",
+    -1.574,
+    -7.041,
+    2.252,
+    0,
+    0,
+    -1,
+    -90
+   ]
+  ]
+ },
+ "ah64": {
+  "drop": "propdisc|^lampe|lampes?$|^lights?$|^lights?[_.\\d ]|light$|lights$|beacon|navlite|navlights|^nav|nav$|navglass|strobe|thigh|^PLT_|pilot|cabinlighting|windows-light|\\.spot$|landing_cone|landing_spot|logolts|lltcover",
+  "propsplit": 1,
+  "acdrop": "^(tach|compass|nd|pfd1?|torque)\\.ac$|sidewinder",
+  "noprop": 1
+ },
+ "mig15": {
+  "drop": "propdisc|^lampe|lampes?$|^lights?$|^lights?[_.\\d ]|light$|lights$|beacon|navlite|navlights|^nav|nav$|navglass|strobe|thigh|^PLT_|pilot|cabinlighting|windows-light|\\.spot$|landing_cone|landing_spot|logolts|lltcover|^CP_[LR](BL|BR|HB|L)",
+  "propsplit": 1,
+  "gear": "^UC_|WheelWell|^FUS_Nose_WWell",
+  "keep": "^CP_CockpitWell$"
+ },
+ "mirage3": {
+  "drop": "propdisc|^lampe|lampes?$|^lights?$|^lights?[_.\\d ]|light$|lights$|beacon|navlite|navlights|^nav|nav$|navglass|strobe|thigh|^PLT_|pilot|cabinlighting|windows-light|\\.spot$|landing_cone|landing_spot|logolts|lltcover|^nezlong2?$|^antennenezlong2?$|^ailettes$|^canards$|^devantailes$|^perche$|^trousNG$",
+  "propsplit": 1,
+  "gear": "^axeA[BH]$|^vitreprojo$"
+ },
+ "l1049": {
+  "drop": "propdisc|^lampe|lampes?$|^lights?$|^lights?[_.\\d ]|light$|lights$|beacon|navlite|navlights|^nav|nav$|navglass|strobe|thigh|^PLT_|pilot|cabinlighting|windows-light|\\.spot$|landing_cone|landing_spot|logolts|lltcover|PropShafts",
+  "propsplit": 1,
+  "gear": "^LG"
+ },
+ "dash8": {
+  "drop": "propdisc|^lampe|lampes?$|^lights?$|^lights?[_.\\d ]|light$|lights$|beacon|navlite|navlights|^nav|nav$|navglass|strobe|thigh|^PLT_|pilot|cabinlighting|windows-light|\\.spot$|landing_cone|landing_spot|logolts|lltcover",
+  "propsplit": 1,
+  "acdrop": "jacks"
+ }
+}

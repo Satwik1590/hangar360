@@ -1,0 +1,675 @@
+{
+ "f22": {
+  "dir": "Lockheed-Martin-FA-22A-Raptor",
+  "author": "Fabrizio Fracaroli (AeroFab)",
+  "desc": "f22-yasim",
+  "lic": "GPL v2 (stated in f22-yasim-set.xml)",
+  "files": [
+   "f22-jsbsim-set.xml",
+   "f22-yasim-set.xml"
+  ],
+  "rev": "21952"
+ },
+ "f35b": {
+  "dir": "F-35B",
+  "author": "Petar Jedvaj, Detlef Faber, F-GTUX, Stuart Cassie and Gary Brown",
+  "desc": "Lockheed Martin F-35B Lightning II (YASim)",
+  "lic": "GPL v3 (License.txt)",
+  "files": [
+   "F-35B-jsbsim-set.xml",
+   "F-35B-yasim-set.xml",
+   "License.txt"
+  ],
+  "rev": "21952"
+ },
+ "f15c": {
+  "dir": "F-15",
+  "author": "Enrique Laso (original 3D model), Richard Harrison (model revisions, flight model, systems), Nikolai V. Chr., Joshua Davidson",
+  "desc": "F-15C",
+  "lic": "none in the folder: FGAddon GPL v2 terms",
+  "files": [
+   "README.txt",
+   "f15-common.xml",
+   "f15c-set.xml",
+   "f15d-set.xml",
+   "f15dbs-set.xml"
+  ],
+  "rev": "21952"
+ },
+ "f16": {
+  "dir": "f16",
+  "author": "Erik Hofman, Martin \"Pegasus\" Schmitt, Pensacola, Nikolai V. Chr., J Maverick 16, Richard Harrison, Josh Davidson, Martien Van Der Plas, Jonathan Redpath, Gary Brown, Justin Nicholson, Enrico Castaldi, Timi, Barszczisbad, PH-JAKE, Baptiste Campion, LJQCN101 and the others in authors.txt",
+  "desc": "General Dynamics F-16CJ Block 52",
+  "lic": "GPL v2 or later (copyright.txt, LICENSE)",
+  "files": [
+   "LICENSE",
+   "README.md",
+   "YF-16-set.xml",
+   "authors.txt",
+   "copyright.txt",
+   "f16-block-10-set.xml",
+   "f16-block-20-set.xml",
+   "f16-block-30-set.xml",
+   "f16-block-32-set.xml",
+   "f16-block-40-set.xml",
+   "f16-block-42-set.xml",
+   "f16-block-50-set.xml",
+   "f16-block-52-set.xml",
+   "f16-block-60-set.xml",
+   "f16-simplified-set.xml"
+  ],
+  "rev": "21952"
+ },
+ "f4": {
+  "dir": "McDonnell-F-4-Phantom",
+  "author": "Emmanuel Baranger (3D, flight model), Paolo Amoroso and Manuel Ace (upgrades, liveries)",
+  "desc": "McDonnell-Douglas F-4 Phantom II (YASim)",
+  "lic": "GPL v2 (COPYING)",
+  "files": [
+   "COPYING",
+   "Read-Me.txt",
+   "Systems/f4-base.xml",
+   "f4-set.xml"
+  ],
+  "rev": "21952"
+ },
+ "f117": {
+  "dir": "F-117",
+  "author": "Gijs de Rooy",
+  "desc": "Lockheed F-117 Nighthawk",
+  "lic": "none in the folder: FGAddon GPL v2 terms",
+  "files": [
+   "F-117-set.xml"
+  ],
+  "rev": "21952"
+ },
+ "a10": {
+  "dir": "A-10",
+  "author": "Lee Elliott, Alexis Bory, David Bastien",
+  "desc": "Fairchild A-10",
+  "lic": "GPL v2 (COPYING)",
+  "files": [
+   "A-10-readme.txt",
+   "A-10-set.xml",
+   "COPYING",
+   "README.armament",
+   "README.nav-system",
+   "README.news"
+  ],
+  "rev": "21952"
+ },
+ "sr71": {
+  "dir": "Lockheed-SR71",
+  "author": "Emmanuel Baranger (3D, flight model, systems), Lionel Adam (F-GTUX), BITW, Paolo Amoroso",
+  "desc": "Lockheed SR 71 Blackbird (YASim)",
+  "lic": "GPL v2 (COPYING)",
+  "files": [
+   "COPYING",
+   "Read-Me.txt",
+   "Systems/sr71-base.xml",
+   "sr71-set.xml"
+  ],
+  "rev": "21952"
+ },
+ "b2": {
+  "dir": "B-2",
+  "author": "Markus Zojer",
+  "desc": "Northrop B-2 Spirit",
+  "lic": "none in the folder: FGAddon GPL v2 terms",
+  "files": [
+   "B-2-set.xml",
+   "readme-spirit.txt"
+  ],
+  "rev": "21952"
+ },
+ "mig29": {
+  "dir": "Mig-29",
+  "author": "Gary R. Neely, building on Detlef Faber's earlier FlightGear MiG-29",
+  "desc": "MiG-29 Fulcrum",
+  "lic": "GPL v2 (COPYING.txt, README.txt)",
+  "files": [
+   "COPYING.txt",
+   "Mig-29-set.xml",
+   "README.txt"
+  ],
+  "rev": "21952"
+ },
+ "mig21": {
+  "dir": "MiG-21bis",
+  "author": "Petar Jedvaj, David Culp, Raptor, Stuart Cassie, Gary Brown, Brendan Black, bugman and Tomaskom",
+  "desc": "Mikoyan-Gurevich MiG-21bis JSBSim",
+  "lic": "GPL v3 (License.txt)",
+  "files": [
+   "License.txt",
+   "MiG-21bis-set.xml",
+   "MiG-21bis-yasim-set.xml"
+  ],
+  "rev": "21952"
+ },
+ "su33": {
+  "dir": "Sukhoi-Su-33",
+  "author": "Emmanuel Baranger",
+  "desc": "Sukhoi Su 33 Flanker D (YASim)",
+  "lic": "GPL v2 (COPYING)",
+  "files": [
+   "COPYING",
+   "Read-Me.txt",
+   "Systems/su33-base.xml",
+   "su33-set.xml"
+  ],
+  "rev": "21952"
+ },
+ "su57": {
+  "dir": "T-50",
+  "author": "Petar Jedvaj, Vodoun da Vinci, Ummon Karpe, StuartC",
+  "desc": "Sukhoi T-50 PAK FA YASim",
+  "lic": "GPL v3 (License.txt)",
+  "files": [
+   "License.txt",
+   "T-50-jsbsim-set.xml",
+   "T-50-yasim-set.xml"
+  ],
+  "rev": "21952"
+ },
+ "m2000": {
+  "dir": "Mirage-2000",
+  "author": "Helijah (3D), 5H1N0B1 (Weapons, Systems), Richard Harrison (FDM), Leto, Josh Davidson (FCS/FBW/Autopilot), hardball, Domokos Juttner (Rudolf), F-Sig, J Maverick 16, legoboyvdlp, onox, ravenclaw_007, Niall \"Salmon\" Roe, Marsdolphin, R. \"Wolf\" Roquefort, Rick Gruber-Riemer",
+  "desc": "Mirage 2000-5",
+  "lic": "GPL v2 (COPYING)",
+  "files": [
+   "COPYING",
+   "Systems/m2000-common.xml",
+   "m2000-5-set.xml",
+   "m2000-5B-backseat-set.xml",
+   "m2000-5B-set.xml",
+   "m2000D-set.xml"
+  ],
+  "rev": "21952"
+ },
+ "typhoon": {
+  "dir": "eurofighter",
+  "author": "Maverick Alex (model), Detlef Faber (flight model), AlMurSi (textures), Algernon",
+  "desc": "EFA Typhoon: AP 2.0 compatible",
+  "lic": "GPL v2 (README, README.2)",
+  "files": [
+   "README",
+   "README.2",
+   "typhoon-2-set.xml",
+   "typhoon-set.xml",
+   "typhoonb-set.xml"
+  ],
+  "rev": "21952"
+ },
+ "gripen": {
+  "dir": "JAS39-Gripen",
+  "author": "Emmanuel Baranger",
+  "desc": "SAAB Jas 39 Gripen (YASim)",
+  "lic": "GPL v2 (COPYING)",
+  "files": [
+   "COPYING",
+   "Read-Me.txt",
+   "Systems/gripen-base.xml",
+   "gripen-set.xml"
+  ],
+  "rev": "21952"
+ },
+ "spitfire": {
+  "dir": "spitfireIX",
+  "author": "Detlef Faber",
+  "desc": "Supermarine Spitfire Mk IX",
+  "lic": "GPL v2 (README)",
+  "files": [
+   "README",
+   "spitfireIX-set.xml"
+  ],
+  "rev": "21952"
+ },
+ "bf109": {
+  "dir": "bf109",
+  "author": "Detlef Faber, Marco Schüle",
+  "desc": "Messerschmitt BF-109 G14",
+  "lic": "GPL v2 (README)",
+  "files": [
+   "README",
+   "bf109g-set.xml"
+  ],
+  "rev": "21952"
+ },
+ "concorde": {
+  "dir": "Concorde",
+  "author": "FlightGear Concorde contributors; the files name no main author (its Changelog credits C. Schmitt, V. Meazza and T. Renk for some parts)",
+  "desc": "Concorde",
+  "lic": "none in the folder (its flight model file says GPL, no version): FGAddon GPL v2 terms",
+  "files": [
+   "Changelog.txt",
+   "Concorde-set.xml",
+   "Concorde.xml",
+   "Nasal/Concorde-sim.xml",
+   "ReadmeConcorde-jbsim.txt"
+  ],
+  "rev": "21952"
+ },
+ "b747": {
+  "dir": "747-400",
+  "author": "Gijs de Rooy (main developer), Jonathan Redpath, Ivan Ngeow, Markus Bulik, Alexander Barrett, Ron Jensen",
+  "desc": "Boeing 747-400",
+  "lic": "GPL v2 (COPYING)",
+  "files": [
+   "747-400-set.xml",
+   "COPYING"
+  ],
+  "rev": "21952"
+ },
+ "b737": {
+  "dir": "737-800",
+  "author": "Innis Cunningham (3D model and panel), David Culp (flight model), Syd Adams (glass instruments), Michael Soitanen",
+  "desc": "Boeing 737-800",
+  "lic": "GPL v2 (LICENSE)",
+  "files": [
+   "737-ng-set-common.xml",
+   "738-set.xml",
+   "LICENSE",
+   "README.md"
+  ],
+  "rev": "21952"
+ },
+ "c130": {
+  "dir": "C130",
+  "author": "Emmanuel Baranger (3D, flight model), Didier Fabert (textures), Jettoo (flight model)",
+  "desc": "C130 Hercules (YASim)",
+  "lic": "GPL v2 (COPYING)",
+  "files": [
+   "COPYING",
+   "Read-Me.txt",
+   "Systems/BASE/c130-base.xml",
+   "ac130-set.xml",
+   "c130-set.xml",
+   "c130k-set.xml",
+   "kc130-set.xml"
+  ],
+  "rev": "21952"
+ },
+ "f104": {
+  "dir": "Lockheed-NF104A",
+  "author": "Emmanuel BARANGER (3D/FDM)",
+  "desc": "Lockheed F 104 Starfighter (YASim)",
+  "lic": "",
+  "files": [
+   "COPYING",
+   "Read-Me.txt"
+  ],
+  "rev": "21993"
+ },
+ "me262": {
+  "dir": "ME-262",
+  "author": "<author n=\"0\"> <name>BARANGER Emmanuel (3D/FDM)</name>",
+  "desc": "Messerschmitt Me-262 (YASim)",
+  "lic": "",
+  "files": [
+   "COPYING"
+  ],
+  "rev": "21993"
+ },
+ "b1b": {
+  "dir": "B-1B",
+  "author": "Markus Zojer, Paul Jay Schrenker, Ludovic Brenta (systems), Andreas Spiekermann (livery)",
+  "desc": "Rockwell B-1B Lancer",
+  "lic": "",
+  "files": [
+   "AUTHORS",
+   "COPYING",
+   "readme-bone.txt"
+  ],
+  "rev": "21993"
+ },
+ "mq9": {
+  "dir": "MQ-9",
+  "author": "Petar Jedvaj",
+  "desc": "General Atomics MQ-9 Reaper bombable",
+  "lic": "",
+  "files": [
+   "License",
+   "README.txt"
+  ],
+  "rev": "21993"
+ },
+ "uh60": {
+  "dir": "UH-60",
+  "author": "<author n=\"0\"> <name>BARANGER Emmanuel (3D/FDM)</name>",
+  "desc": "Sikorsky UH60 BlackHawk",
+  "lic": "",
+  "files": [
+   "COPYING"
+  ],
+  "rev": "21993"
+ },
+ "su25": {
+  "dir": "Su-25",
+  "author": "Petar Jedvaj, Stuart Cassie, Raptor and Gary Brown",
+  "desc": "Sukhoi Su-25",
+  "lic": "",
+  "files": [
+   "License.txt"
+  ],
+  "rev": "21993"
+ },
+ "il76": {
+  "dir": "IL-76",
+  "author": "BARANGER Emmanuel (3D/FDM)",
+  "desc": "Ilyushin Il-76 (YASim)",
+  "lic": "",
+  "files": [
+   "COPYING"
+  ],
+  "rev": "21993"
+ },
+ "mi24": {
+  "dir": "Mil-Mi-24",
+  "author": "<author n=\"0\"> <name>BARANGER Emmanuel (3D/FDM)</name>",
+  "desc": "Mil Mi 24V Hind-E (Yasim)",
+  "lic": "",
+  "files": [
+   "COPYING"
+  ],
+  "rev": "21993"
+ },
+ "b757": {
+  "dir": "757-200",
+  "author": "Juuso Tapaninen, John Williams; original 757-200 authors Liam Gathercole, Skyop, Isais Prestes",
+  "desc": "Boeing 757-200 (Rolls Royce)",
+  "lic": "",
+  "files": [
+   "AUTHORS",
+   "LICENSE"
+  ],
+  "rev": "21993"
+ },
+ "b787": {
+  "dir": "787-8",
+  "author": "",
+  "desc": "Boeing 787-8",
+  "lic": "",
+  "files": [
+   "Authors.txt",
+   "COPYING",
+   "README"
+  ],
+  "rev": "21993"
+ },
+ "f86": {
+  "dir": "F-86",
+  "author": "Detlef Faber",
+  "desc": "F-86F Sabre",
+  "lic": "",
+  "files": [
+   "README"
+  ],
+  "rev": "21993"
+ },
+ "b17": {
+  "dir": "B-17",
+  "author": "BARANGER Emmanuel (3D/FDM)",
+  "desc": "Boeing B 17 (YASim)",
+  "lic": "",
+  "files": [
+   "COPYING"
+  ],
+  "rev": "21993"
+ },
+ "tu95": {
+  "dir": "TU-95",
+  "author": "BARANGER Emmanuel (3D/FDM)",
+  "desc": "Tupolev Tu-95 (YASim)",
+  "lic": "",
+  "files": [
+   "COPYING"
+  ],
+  "rev": "21993"
+ },
+ "harrier": {
+  "dir": "Harrier-GR3",
+  "author": "Petar Jedvaj, Andy Ross, Gary Brown, StuartC, Raptor, Brendan Black, Julian Smith, Ludovic Brenta",
+  "desc": "Hawker Siddeley Harrier GR3",
+  "lic": "",
+  "files": [
+   "License.txt"
+  ],
+  "rev": "21993"
+ },
+ "b7478": {
+  "dir": "747-8i",
+  "author": "John Williams, Grupo FGBr",
+  "desc": "Boeing 747-8 Intercontinental",
+  "lic": "",
+  "files": [
+   "LICENSE",
+   "README"
+  ],
+  "rev": "21993"
+ },
+ "b767": {
+  "dir": "767-300",
+  "author": "Liam Gathercole and Isaias V. Prestes (model, animations), Juuso Tapaninen (cockpit), John Williams (FDM, systems)",
+  "desc": "Boeing 767-300ER",
+  "lic": "",
+  "files": [
+   "LICENCE",
+   "README"
+  ],
+  "rev": "21993"
+ },
+ "md11": {
+  "dir": "MD-11",
+  "author": "",
+  "desc": "McDonnell Douglas MD-11 (CF6-80C2D1F)",
+  "lic": "",
+  "files": [
+   "LICENSE",
+   "README.md"
+  ],
+  "rev": "21993"
+ },
+ "a320": {
+  "dir": "A320-family",
+  "author": "",
+  "desc": "Airbus A320-251N (LEAP-1A26)",
+  "lic": "",
+  "files": [
+   "LICENSE",
+   "README.copyright.md",
+   "README.md"
+  ],
+  "rev": "21993"
+ },
+ "a380": {
+  "dir": "A380",
+  "author": "Ampere.K, I.Cunningham, F.Dalvi, S.Hamilton, et al",
+  "desc": "Airbus A380",
+  "lic": "",
+  "files": [],
+  "rev": "21993"
+ },
+ "crj900": {
+  "dir": "CRJ700-family",
+  "author": "Ryan Miller, Henning S.",
+  "desc": "Bombardier CRJ900",
+  "lic": "",
+  "files": [
+   "LICENSE",
+   "README.md"
+  ],
+  "rev": "21993"
+ },
+ "hawk": {
+  "dir": "HawkT1",
+  "author": "<author n=\"0\"> <name type=\"string\">BARANGER Emmanuel (3D,FDM)</name>",
+  "desc": "BAe Hawk T1",
+  "lic": "",
+  "files": [
+   "COPYING",
+   "LICENSE",
+   "README.md"
+  ],
+  "rev": "21993"
+ },
+ "p51": {
+  "dir": "p51d",
+  "author": "Jim Wilson, Jon Berndt, Hal V. Engel, and onox",
+  "desc": "North American Aviation P-51D-25-NA",
+  "lic": "",
+  "files": [
+   "COPYING",
+   "README.md",
+   "README.p51d"
+  ],
+  "rev": "21993"
+ },
+ "u2": {
+  "dir": "Lockheed-U-2S",
+  "author": "<author n=\"0\"> <name>Cem AYDIN (3D/FDM/System)</name>",
+  "desc": "Lockheed U 2S (YASim)",
+  "lic": "",
+  "files": [
+   "COPYING"
+  ],
+  "rev": "21993"
+ },
+ "an225": {
+  "dir": "AN-225",
+  "author": "Lee Elliott",
+  "desc": "Antonov AN-225 heavy/outsize cargo aircraft (YASim fdm)",
+  "lic": "",
+  "files": [
+   "AN-225-readme.txt",
+   "COPYING"
+  ],
+  "rev": "21993"
+ },
+ "b707": {
+  "dir": "707",
+  "author": "",
+  "desc": "Boeing 707",
+  "lic": "",
+  "files": [
+   "LICENSE"
+  ],
+  "rev": "21993"
+ },
+ "b777": {
+  "dir": "777",
+  "author": "",
+  "desc": "Boeing 777-300ER",
+  "lic": "",
+  "files": [
+   "AUTHORS",
+   "LICENSE"
+  ],
+  "rev": "21993"
+ },
+ "dc3": {
+  "dir": "Douglas-Dc3",
+  "author": "<author n=\"0\"> <name>BARANGER Emmanuel (3D/FDM)</name>",
+  "desc": "Douglas DC-3/C-47 (YASim)",
+  "lic": "",
+  "files": [
+   "COPYING"
+  ],
+  "rev": "21993"
+ },
+ "a300": {
+  "dir": "A300-600",
+  "author": "Models: Toryx, Airbus330, Pierre Duval; Flightdeck: Pierre Duval, C-FWES",
+  "desc": "Airbus A300-603",
+  "lic": "",
+  "files": [
+   "gpl-2.0.txt",
+   "README.md"
+  ],
+  "rev": "21993"
+ },
+ "pc12": {
+  "dir": "Pilatus-PC-12",
+  "author": "Emmanuel BARANGER (3D/FDM)",
+  "desc": "Pilatus PC12/47 (YASim)",
+  "lic": "",
+  "files": [
+   "COPYING"
+  ],
+  "rev": "21993"
+ },
+ "b52": {
+  "dir": "B-52F",
+  "author": "Lee Elliott",
+  "desc": "Boeing B-52 F in Arclight colour scheme",
+  "lic": "",
+  "files": [
+   "B-52F-readme.txt",
+   "COPYING"
+  ],
+  "rev": "21993"
+ },
+ "v22": {
+  "dir": "V22-Osprey",
+  "author": "<author n=\"0\"> <name>BARANGER Emmanuel (3D/FDM/System)</name>",
+  "desc": "Bell Boeing V22 Osprey (Yasim)",
+  "lic": "",
+  "files": [
+   "COPYING"
+  ],
+  "rev": "21993"
+ },
+ "ah64": {
+  "dir": "apache",
+  "author": "maverickalex",
+  "desc": "Apache AH64 D Longbow",
+  "lic": "",
+  "files": [
+   "read-me.txt"
+  ],
+  "rev": "21993"
+ },
+ "mig15": {
+  "dir": "MiG-15",
+  "author": "<name>Ludovic Brenta</name>",
+  "desc": "MiG-15bis",
+  "lic": "",
+  "files": [
+   "About_License.txt",
+   "COPYING",
+   "MiG-15bis-readme.txt"
+  ],
+  "rev": "21993"
+ },
+ "mirage3": {
+  "dir": "MirageIII",
+  "author": "<author n=\"0\"> <name>BARANGER Emmanuel (3D/FDM)</name>",
+  "desc": "Mirage III (YASim)",
+  "lic": "",
+  "files": [
+   "COPYING"
+  ],
+  "rev": "21993"
+ },
+ "l1049": {
+  "dir": "Lockheed1049h",
+  "author": "",
+  "desc": "Lockheed 1049H Super Constellation",
+  "lic": "",
+  "files": [
+   "COPYING.txt",
+   "README.txt"
+  ],
+  "rev": "21993"
+ },
+ "dash8": {
+  "dir": "DHC-8",
+  "author": "",
+  "desc": "De Havilland Canada DHC-8-402 (JSB)",
+  "lic": "",
+  "files": [
+   "COPYING",
+   "README.md"
+  ],
+  "rev": "21993"
+ }
+}

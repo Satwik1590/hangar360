@@ -1,0 +1,1061 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+
+<PropertyList include="MirageIII-bombableinclude.xml">
+
+  <path>mirageIII.ac</path>
+
+  <!-- MP sound call -->
+  <sound>
+    <path>../Sounds/mp-sound.xml</path>
+  </sound>
+
+  <nasal>
+    <load>
+      var livery_update = aircraft.livery_update.new("Aircraft/MirageIII/Models/Liveries", 10);
+    </load>
+    <unload>
+      livery_update.stop();
+    </unload>
+  </nasal>
+
+  <animation>
+    <!-- Objets opaques -->
+    <object-name>fuselage</object-name>
+    <object-name>nezcourt</object-name>
+    <object-name>antennenezcourt</object-name>
+    <object-name>ailes</object-name>
+    <object-name>aileronG</object-name>
+    <object-name>elevonG</object-name>
+    <object-name>aileronD</object-name>
+    <object-name>elevonD</object-name>
+    <object-name>direction</object-name>
+    <object-name>spoilerGH</object-name>
+    <object-name>spoilerDH</object-name>
+    <object-name>spoilerGB</object-name>
+    <object-name>spoilerDB</object-name>
+    <object-name>direction</object-name>
+    <object-name>entrees</object-name>
+    <object-name>canope</object-name>
+    <object-name>antennes</object-name>
+    <object-name>tmp0</object-name>
+    <object-name>queue</object-name>
+    <object-name>porteA1</object-name>
+    <object-name>porteA2</object-name>
+    <object-name>porteG1</object-name>
+    <object-name>porteG2</object-name>
+    <object-name>porteD1</object-name>
+    <object-name>porteD2</object-name>
+    <object-name>trousailes</object-name>
+    <object-name>air</object-name>
+    <object-name>barre</object-name>
+
+    <!-- version IIING -->
+    <object-name>nezlong</object-name>
+    <object-name>antennenezlong</object-name>
+    <object-name>canards</object-name>
+    <object-name>devantailes</object-name>
+    <object-name>perche</object-name>
+
+    <object-name>trousNG</object-name>
+
+    <!-- version IIIE -->
+    <object-name>radar</object-name>
+
+    <!-- version 5 -->
+    <object-name>nezlong2</object-name>
+    <object-name>antennenezlong2</object-name>
+    <object-name>ailettes</object-name>
+
+    <object-name>trous</object-name>
+    <object-name>bruleur</object-name>
+    <object-name>axeAH</object-name>
+    <object-name>axeAB</object-name>
+    <object-name>axeApiston</object-name>
+    <object-name>axeAaxe</object-name>
+    <object-name>roueA</object-name>
+    <object-name>axeGH</object-name>
+    <object-name>axeGaxe</object-name>
+    <object-name>axeGB</object-name>
+    <object-name>roueG</object-name>
+    <object-name>axeDH</object-name>
+    <object-name>axeDaxe</object-name>
+    <object-name>axeDB</object-name>
+    <object-name>roueD</object-name>
+
+    <!-- Objets transparents -->
+    <object-name>vitres</object-name>
+    <object-name>verriere</object-name>
+    <object-name>vitreprojo</object-name>
+    <!-- HDR mode -->
+    <object-name>HDRvitres</object-name>
+    <object-name>HDRverriere</object-name>
+  </animation>
+
+  <animation>
+    <type>material</type>
+    <object-name>fuselage</object-name>
+    <object-name>nezcourt</object-name>
+    <object-name>antennenezcourt</object-name>
+    <object-name>ailes</object-name>
+    <object-name>aileronG</object-name>
+    <object-name>elevonG</object-name>
+    <object-name>aileronD</object-name>
+    <object-name>elevonD</object-name>
+    <object-name>direction</object-name>
+    <object-name>spoilerGH</object-name>
+    <object-name>spoilerDH</object-name>
+    <object-name>spoilerGB</object-name>
+    <object-name>spoilerDB</object-name>
+    <object-name>direction</object-name>
+    <object-name>entrees</object-name>
+    <object-name>canope</object-name>
+    <object-name>antennes</object-name>
+    <object-name>tmp0</object-name>
+    <object-name>queue</object-name>
+    <object-name>porteA1</object-name>
+    <object-name>porteA2</object-name>
+    <object-name>porteG1</object-name>
+    <object-name>porteG2</object-name>
+    <object-name>porteD1</object-name>
+    <object-name>porteD2</object-name>
+    <object-name>trousailes</object-name>
+    <object-name>air</object-name>
+    <object-name>barre</object-name>
+
+    <!-- version IIING -->
+    <object-name>nezlong</object-name>
+    <object-name>antennenezlong</object-name>
+    <object-name>canards</object-name>
+    <object-name>devantailes</object-name>
+    <object-name>perche</object-name>
+
+    <object-name>trousNG</object-name>
+
+    <!-- version IIIE -->
+    <object-name>radar</object-name>
+
+    <!-- version 5 -->
+    <object-name>nezlong2</object-name>
+    <object-name>antennenezlong2</object-name>
+    <object-name>ailettes</object-name>
+
+    <object-name>trous</object-name>
+    <object-name>bruleur</object-name>
+    <object-name>axeAH</object-name>
+    <object-name>axeAB</object-name>
+    <object-name>axeApiston</object-name>
+    <object-name>axeAaxe</object-name>
+    <object-name>roueA</object-name>
+    <object-name>axeGH</object-name>
+    <object-name>axeGaxe</object-name>
+    <object-name>axeGB</object-name>
+    <object-name>roueG</object-name>
+    <object-name>axeDH</object-name>
+    <object-name>axeDaxe</object-name>
+    <object-name>axeDB</object-name>
+    <object-name>roueD</object-name>
+
+    <property-base>sim/model/livery</property-base>
+    <texture-prop>texture</texture-prop>
+    <texture>texture.png</texture>
+    <specular>
+      <red-prop>specular/red</red-prop>
+      <green-prop>specular/green</green-prop>
+      <blue-prop>specular/blue</blue-prop>
+    </specular>
+  </animation>
+
+  <effect>
+    <inherits-from>Aircraft/MirageIII/Models/Effects/Bump/bumpspec</inherits-from>
+    <object-name>fuselage</object-name>
+    <object-name>nezcourt</object-name>
+    <object-name>antennenezcourt</object-name>
+    <object-name>ailes</object-name>
+    <object-name>aileronG</object-name>
+    <object-name>elevonG</object-name>
+    <object-name>aileronD</object-name>
+    <object-name>elevonD</object-name>
+    <object-name>direction</object-name>
+    <object-name>spoilerGH</object-name>
+    <object-name>spoilerDH</object-name>
+    <object-name>spoilerGB</object-name>
+    <object-name>spoilerDB</object-name>
+    <object-name>direction</object-name>
+    <object-name>entrees</object-name>
+    <object-name>canope</object-name>
+    <object-name>antennes</object-name>
+    <object-name>tmp0</object-name>
+    <object-name>queue</object-name>
+    <object-name>porteA1</object-name>
+    <object-name>porteA2</object-name>
+    <object-name>porteG1</object-name>
+    <object-name>porteG2</object-name>
+    <object-name>porteD1</object-name>
+    <object-name>porteD2</object-name>
+    <object-name>trousailes</object-name>
+    <object-name>air</object-name>
+    <object-name>barre</object-name>
+    <!-- version IIING -->
+    <object-name>nezlong</object-name>
+    <object-name>antennenezlong</object-name>
+    <object-name>canards</object-name>
+    <object-name>devantailes</object-name>
+    <object-name>perche</object-name>
+    <object-name>trousNG</object-name>
+    <!-- version IIIE -->
+    <object-name>radar</object-name>
+    <!-- version 5 -->
+    <object-name>nezlong2</object-name>
+    <object-name>antennenezlong2</object-name>
+    <object-name>ailettes</object-name>
+  </effect>
+
+  <!-- working for Compositor -->
+  <effect>
+    <inherits-from>Effects/Glass/glassrain</inherits-from>
+    <object-name>vitres</object-name>
+    <object-name>verriere</object-name>
+  </effect>
+
+  <effect>
+    <inherits-from>Effects/Glass/glass</inherits-from>
+    <object-name>HDRvitres</object-name>
+    <object-name>HDRverriere</object-name>
+  </effect>
+
+  <!-- Sélection des vitres en fonction de HDR ou pas -->
+  <animation>
+    <type>select</type>
+    <condition>
+      <!-- <property>sim/rendering/hdr/hdr-enabled</property> -->
+      <property>sim/multiplay/generic/bool[2]</property>
+    </condition>
+    <object-name>HDRvitres</object-name>
+    <object-name>HDRverriere</object-name>
+  </animation>
+
+  <animation>
+    <type>select</type>
+    <condition>
+      <!-- <not><property>sim/rendering/hdr/hdr-enabled</property></not> -->
+      <not><property>sim/multiplay/generic/bool[2]</property></not>
+    </condition>
+    <object-name>vitres</object-name>
+    <object-name>verriere</object-name>
+  </animation>
+
+  <effect>
+    <inherits-from>Effects/model-transparent</inherits-from>
+    <object-name>vitreprojo</object-name>
+  </effect>
+
+  <animation>
+    <type>select</type>
+    <object-name>nezcourt</object-name>
+    <object-name>antennenezcourt</object-name>
+    <object-name>radar</object-name>
+    <condition>
+      <equals>
+        <!-- <property>sim/model/mode</property> -->
+        <property>sim/multiplay/generic/string[0]</property>
+        <value>mirageIIIE</value>
+      </equals>
+    </condition>
+  </animation>
+
+  <animation>
+    <type>select</type>
+    <object-name>nezlong2</object-name>
+    <object-name>antennenezlong2</object-name>
+    <object-name>ailettes</object-name>
+    <condition>
+      <equals>
+        <!-- <property>sim/model/mode</property> -->
+        <property>sim/multiplay/generic/string[0]</property>
+        <value>mirage5</value>
+      </equals>
+    </condition>
+  </animation>
+
+  <animation>
+    <type>select</type>
+    <object-name>canards</object-name>
+    <object-name>devantailes</object-name>
+    <object-name>perche</object-name>
+    <object-name>nezlong</object-name>
+    <object-name>antennenezlong</object-name>
+    <object-name>trousNG</object-name>
+    <condition>
+      <equals>
+        <!-- <property>sim/model/mode</property> -->
+        <property>sim/multiplay/generic/string[0]</property>
+        <value>mirageIIING</value>
+      </equals>
+    </condition>
+  </animation>
+
+  <!-- Rentré des roues Temporairement disparition/apparition des roues -->
+  <animation>
+    <type>select</type>
+    <object-name>axeGH</object-name>
+    <object-name>axeGaxe</object-name>
+    <object-name>axeGB</object-name>
+    <object-name>roueG</object-name>
+    <condition>
+      <greater-than>
+        <property>gear/gear[1]/position-norm</property>
+        <value>0.1</value>
+      </greater-than>
+    </condition>
+  </animation>
+
+  <animation>
+    <type>select</type>
+    <object-name>axeDH</object-name>
+    <object-name>axeDaxe</object-name>
+    <object-name>axeDB</object-name>
+    <object-name>roueD</object-name>
+    <condition>
+      <greater-than>
+        <property>gear/gear[2]/position-norm</property>
+        <value>0.1</value>
+      </greater-than>
+    </condition>
+  </animation>
+
+  <model>
+    <path>Interior/interior.xml</path>
+  </model>
+
+  <model>
+    <path>Exhausts/all-exhausts.xml</path>
+  </model>
+
+  <model>
+    <path>Effects/Weapons/3d/all-externals.xml</path>
+  </model>
+
+  <model>
+    <path>Effects/Weapons/guns/all-fires.xml</path>
+  </model>
+
+  <model>
+    <path>Effects/ground/all-ground.xml</path>
+  </model>
+
+  <model>
+    <path>Effects/flames/all-flames.xml</path>
+  </model>
+
+  <model>
+    <path>Effects/trail/all-trails.xml</path>
+  </model>
+
+  <model>
+    <path>Effects/smoke/all-smokes.xml</path>
+  </model>
+
+  <model>
+    <path>Effects/tiptrail/all-tiptrails.xml</path>
+  </model>
+
+  <model>
+    <path>Effects/Prandtl-Glauert/all-effects.xml</path>
+  </model>
+
+  <model>
+    <path>lights/all-lights.xml</path>
+  </model>
+
+  <!-- Gouverne de direction -->
+  <animation>
+    <type>rotate</type>
+    <object-name>direction</object-name>
+    <!-- <property>controls/flight/rudder</property> -->
+    <property>surface-positions/rudder-pos-norm</property>
+    <factor> -15 </factor>
+    <axis>
+      <x1-m> 6.430 </x1-m>
+      <y1-m> 0.000 </y1-m>
+      <z1-m> 0.723 </z1-m>
+      <x2-m> 7.066 </x2-m>
+      <y2-m> 0.000 </y2-m>
+      <z2-m> 1.712 </z2-m>
+    </axis>
+  </animation>
+
+  <!-- Animations des élevons -->
+  <animation>
+    <type>rotate</type>
+    <object-name>elevonG</object-name>
+    <!-- <property>controls/flight/elevator</property> -->
+    <property>surface-positions/elevator-pos-norm</property>
+    <factor> 10 </factor>
+    <axis>
+      <x1-m>  4.683 </x1-m>
+      <y1-m> -2.502 </y1-m>
+      <z1-m> -0.693 </z1-m>
+      <x2-m>  4.683 </x2-m>
+      <y2-m> -1.319 </y2-m>
+      <z2-m> -0.678 </z2-m>
+    </axis>
+  </animation>
+
+  <animation>
+    <type>rotate</type>
+    <object-name>elevonD</object-name>
+    <!-- <property>controls/flight/elevator</property> -->
+    <property>surface-positions/elevator-pos-norm</property>
+    <factor> 10 </factor>
+    <axis>
+      <x1-m>  4.683 </x1-m>
+      <y1-m>  1.319 </y1-m>
+      <z1-m> -0.678 </z1-m>
+      <x2-m>  4.683 </x2-m>
+      <y2-m>  2.502 </y2-m>
+      <z2-m> -0.693 </z2-m>
+    </axis>
+  </animation>
+
+  <!-- Animations des ailerons -->
+  <animation>
+    <type>rotate</type>
+    <object-name>aileronG</object-name>
+    <property>surface-positions/left-aileron-pos-norm</property>
+    <factor> 10 </factor>
+    <axis>
+      <x1-m>  4.683 </x1-m>
+      <y1-m> -3.727 </y1-m>
+      <z1-m> -0.709 </z1-m>
+      <x2-m>  4.683 </x2-m>
+      <y2-m> -2.502 </y2-m>
+      <z2-m> -0.693 </z2-m>
+    </axis>
+  </animation>
+
+  <animation>
+    <type>rotate</type>
+    <object-name>aileronG</object-name>
+    <!-- <property>controls/flight/elevator</property> -->
+    <property>surface-positions/elevator-pos-norm</property>
+    <factor> 10 </factor>
+    <axis>
+      <x1-m>  4.683 </x1-m>
+      <y1-m> -3.727 </y1-m>
+      <z1-m> -0.709 </z1-m>
+      <x2-m>  4.683 </x2-m>
+      <y2-m> -2.502 </y2-m>
+      <z2-m> -0.693 </z2-m>
+    </axis>
+  </animation>
+
+  <animation>
+    <type>rotate</type>
+    <object-name>aileronD</object-name>
+    <property>surface-positions/right-aileron-pos-norm</property>
+    <factor> 10 </factor>
+    <axis>
+      <x1-m>  4.683 </x1-m>
+      <y1-m>  2.502 </y1-m>
+      <z1-m> -0.693 </z1-m>
+      <x2-m>  4.683 </x2-m>
+      <y2-m>  3.727 </y2-m>
+      <z2-m> -0.709 </z2-m>
+    </axis>
+  </animation>
+
+  <animation>
+    <type>rotate</type>
+    <object-name>aileronD</object-name>
+    <!-- <property>controls/flight/elevator</property> -->
+    <property>surface-positions/elevator-pos-norm</property>
+    <factor> 10 </factor>
+    <axis>
+      <x1-m>  4.683 </x1-m>
+      <y1-m>  2.502 </y1-m>
+      <z1-m> -0.693 </z1-m>
+      <x2-m>  4.683 </x2-m>
+      <y2-m>  3.727 </y2-m>
+      <z2-m> -0.709 </z2-m>
+    </axis>
+  </animation>
+
+  <!-- Spoilers -->
+  <animation>
+    <type>rotate</type>
+    <object-name>spoilerGH</object-name>
+    <!-- <property>surface-positions/spoiler-pos-norm</property> -->
+    <property>sim/multiplay/generic/float[3]</property>
+    <interpolation>
+      <entry><ind>  0 </ind><dep>   0 </dep></entry>
+      <entry><ind>  1 </ind><dep> -80 </dep></entry>
+    </interpolation>
+    <axis>
+      <x1-m>  1.537 </x1-m>
+      <y1-m> -1.325 </y1-m>
+      <z1-m> -0.585 </z1-m>
+      <x2-m>  1.496 </x2-m>
+      <y2-m> -1.099 </y2-m>
+      <z2-m> -0.580 </z2-m>
+    </axis>
+  </animation>
+
+  <animation>
+    <type>rotate</type>
+    <object-name>spoilerGB</object-name>
+    <!-- <property>surface-positions/spoiler-pos-norm</property> -->
+    <property>sim/multiplay/generic/float[3]</property>
+    <interpolation>
+      <entry><ind>  0 </ind><dep>  0 </dep></entry>
+      <entry><ind>  1 </ind><dep> 80 </dep></entry>
+    </interpolation>
+    <axis>
+      <x1-m>  1.086 </x1-m>
+      <y1-m> -1.385 </y1-m>
+      <z1-m> -0.797 </z1-m>
+      <x2-m>  1.045 </x2-m>
+      <y2-m> -1.159 </y2-m>
+      <z2-m> -0.800 </z2-m>
+    </axis>
+  </animation>
+
+  <animation>
+    <type>rotate</type>
+    <object-name>spoilerDH</object-name>
+    <!-- <property>surface-positions/spoiler-pos-norm</property> -->
+    <property>sim/multiplay/generic/float[3]</property>
+    <interpolation>
+      <entry><ind>  0 </ind><dep>   0 </dep></entry>
+      <entry><ind>  1 </ind><dep> -80 </dep></entry>
+    </interpolation>
+    <axis>
+      <x1-m>  1.496 </x1-m>
+      <y1-m>  1.099 </y1-m>
+      <z1-m> -0.580 </z1-m>
+      <x2-m>  1.537 </x2-m>
+      <y2-m>  1.325 </y2-m>
+      <z2-m> -0.585 </z2-m>
+    </axis>
+  </animation>
+
+  <animation>
+    <type>rotate</type>
+    <object-name>spoilerDB</object-name>
+    <!-- <property>surface-positions/spoiler-pos-norm</property> -->
+    <property>sim/multiplay/generic/float[3]</property>
+    <interpolation>
+      <entry><ind>  0 </ind><dep>  0 </dep></entry>
+      <entry><ind>  1 </ind><dep> 80 </dep></entry>
+    </interpolation>
+    <axis>
+      <x1-m>  1.045 </x1-m>
+      <y1-m>  1.159 </y1-m>
+      <z1-m> -0.800 </z1-m>
+      <x2-m>  1.086 </x2-m>
+      <y2-m>  1.385 </y2-m>
+      <z2-m> -0.797 </z2-m>
+    </axis>
+  </animation>
+
+  <!-- Animation des portes des train -->
+  <animation>
+    <type>rotate</type>
+    <object-name>porteA1</object-name>
+    <property>gear/gear[0]/position-norm</property>
+    <interpolation>
+      <entry><ind> 0 </ind><dep>  0 </dep></entry>
+      <entry><ind> 1 </ind><dep> 90 </dep></entry>
+    </interpolation>
+    <center>
+      <x-m> -2.647 </x-m>
+      <y-m>  0.000 </y-m>
+      <z-m> -0.939 </z-m>
+    </center>
+    <axis>
+      <x> 0 </x>
+      <y> 1 </y>
+      <z> 0 </z>
+    </axis>
+  </animation>
+
+  <animation>
+    <type>rotate</type>
+    <object-name>porteA2</object-name>
+    <property>gear/gear[0]/position-norm</property>
+    <interpolation>
+      <entry><ind> 0.00 </ind><dep>  0 </dep></entry>
+      <entry><ind> 0.20 </ind><dep> 90 </dep></entry>
+      <entry><ind> 0.98 </ind><dep> 90 </dep></entry>
+      <entry><ind> 1.00 </ind><dep>  0 </dep></entry>
+    </interpolation>
+    <axis>
+      <x1-m> -2.260 </x1-m>
+      <y1-m>  0.169 </y1-m>
+      <z1-m> -0.896 </z1-m>
+      <x2-m> -1.048 </x2-m>
+      <y2-m>  0.169 </y2-m>
+      <z2-m> -0.873 </z2-m>
+    </axis>
+  </animation>
+
+  <animation>
+    <type>rotate</type>
+    <object-name>porteG1</object-name>
+    <property>gear/gear[1]/position-norm</property>
+    <interpolation>
+      <entry><ind> 0.00 </ind><dep>  0 </dep></entry>
+      <entry><ind> 0.20 </ind><dep> 90 </dep></entry>
+      <entry><ind> 0.98 </ind><dep> 90 </dep></entry>
+      <entry><ind> 1.00 </ind><dep>  0 </dep></entry>
+    </interpolation>
+    <axis>
+      <x1-m>  1.111 </x1-m>
+      <y1-m> -0.206 </y1-m>
+      <z1-m> -0.907 </z1-m>
+      <x2-m>  1.896 </x2-m>
+      <y2-m> -0.206 </y2-m>
+      <z2-m> -0.922 </z2-m>
+    </axis>
+  </animation>
+
+  <animation>
+    <type>rotate</type>
+    <object-name>porteG2</object-name>
+    <property>gear/gear[1]/position-norm</property>
+    <interpolation>
+      <entry><ind> 0 </ind><dep>    0 </dep></entry>
+      <entry><ind> 1 </ind><dep> -100 </dep></entry>
+    </interpolation>
+    <axis>
+      <x1-m>  2.219 </x1-m>
+      <y1-m> -1.904 </y1-m>
+      <z1-m> -0.789 </z1-m>
+      <x2-m>  2.540 </x2-m>
+      <y2-m> -1.904 </y2-m>
+      <z2-m> -0.787 </z2-m>
+    </axis>
+  </animation>
+
+  <animation>
+    <type>rotate</type>
+    <object-name>porteD1</object-name>
+    <property>gear/gear[2]/position-norm</property>
+    <interpolation>
+      <entry><ind> 0.00 </ind><dep>  0 </dep></entry>
+      <entry><ind> 0.20 </ind><dep> 90 </dep></entry>
+      <entry><ind> 0.98 </ind><dep> 90 </dep></entry>
+      <entry><ind> 1.00 </ind><dep>  0 </dep></entry>
+    </interpolation>
+    <axis>
+      <x1-m>  1.896 </x1-m>
+      <y1-m>  0.206 </y1-m>
+      <z1-m> -0.922 </z1-m>
+      <x2-m>  1.111 </x2-m>
+      <y2-m>  0.206 </y2-m>
+      <z2-m> -0.907 </z2-m>
+    </axis>
+  </animation>
+
+  <animation>
+    <type>rotate</type>
+    <object-name>porteD2</object-name>
+    <property>gear/gear[2]/position-norm</property>
+    <interpolation>
+      <entry><ind> 0 </ind><dep>    0 </dep></entry>
+      <entry><ind> 1 </ind><dep> -100 </dep></entry>
+    </interpolation>
+    <axis>
+      <x1-m>  2.540 </x1-m>
+      <y1-m>  1.904 </y1-m>
+      <z1-m> -0.787 </z1-m>
+      <x2-m>  2.219 </x2-m>
+      <y2-m>  1.904 </y2-m>
+      <z2-m> -0.789 </z2-m>
+    </axis>
+  </animation>
+
+  <!-- Compression -->
+  <animation>
+    <name>SuspensionAvant</name>
+    <object-name>axeAB</object-name>
+    <object-name>roueA</object-name>
+  </animation>
+
+  <animation>
+    <type>rotate</type>
+    <object-name>SuspensionAvant</object-name>
+    <!-- <property>gear/gear[0]/compression-norm</property> -->
+    <property>sim/multiplay/generic/float[12]</property>
+    <interpolation>
+      <entry><ind> 0 </ind><dep>   0 </dep></entry>
+      <entry><ind> 1 </ind><dep> -15 </dep></entry>
+    </interpolation>
+    <center>
+      <x-m> -2.65439 </x-m>
+      <y-m>  0.00000 </y-m>
+      <z-m> -1.83321 </z-m>
+    </center>
+    <axis>
+      <x> 0 </x>
+      <y> 1 </y>
+      <z> 0 </z>
+    </axis>
+  </animation>
+
+  <animation>
+    <name>SuspensionGauche</name>
+    <object-name>axeGB</object-name>
+    <object-name>roueG</object-name>
+  </animation>
+
+  <animation>
+    <type>translate</type>
+    <object-name>SuspensionGauche</object-name>
+    <!-- <property>gear/gear[1]/compression-norm</property> -->
+    <property>sim/multiplay/generic/float[13]</property>
+    <interpolation>
+      <entry><ind> 0.00 </ind><dep> 0.00 </dep></entry>
+      <entry><ind> 0.18 </ind><dep> 0.08 </dep></entry>
+      <entry><ind> 1.00 </ind><dep> 0.12 </dep></entry>
+    </interpolation>
+    <axis>
+      <x> 0 </x>
+      <y> 0 </y>
+      <z> 1 </z>
+    </axis>
+  </animation>
+
+  <animation>
+    <name>SuspensionDroite</name>
+    <object-name>axeDB</object-name>
+    <object-name>roueD</object-name>
+  </animation>
+
+  <animation>
+    <type>translate</type>
+    <object-name>SuspensionDroite</object-name>
+    <!-- <property>gear/gear[2]/compression-norm</property> -->
+    <property>sim/multiplay/generic/float[14]</property>
+    <interpolation>
+      <entry><ind> 0.00 </ind><dep> 0.00 </dep></entry>
+      <entry><ind> 0.18 </ind><dep> 0.08 </dep></entry>
+      <entry><ind> 1.00 </ind><dep> 0.12 </dep></entry>
+    </interpolation>
+    <axis>
+      <x> 0 </x>
+      <y> 0 </y>
+      <z> 1 </z>
+    </axis>
+  </animation>
+
+  <!-- Rentrée des roues -->
+  <animation>
+    <name>TrainAvant</name>
+    <object-name>axeAH</object-name>
+    <object-name>axeAB</object-name>
+    <object-name>axeApiston</object-name>
+    <object-name>axeAaxe</object-name>
+    <object-name>vitreprojo</object-name>
+    <object-name>roueA</object-name>
+  </animation>
+
+  <animation>
+    <type>rotate</type>
+    <object-name>TrainAvant</object-name>
+    <property>gear/gear[0]/position-norm</property>
+    <interpolation>
+      <entry><ind> 0 </ind><dep> -90 </dep></entry>
+      <entry><ind> 1 </ind><dep>   0 </dep></entry>
+    </interpolation>
+    <center>
+      <x-m> -2.565 </x-m>
+      <y-m>  0.000 </y-m>
+      <z-m> -0.824 </z-m>
+    </center>
+    <axis>
+      <x> 0 </x>
+      <y> 1 </y>
+      <z> 0 </z>
+    </axis>
+  </animation>
+
+  <animation>
+    <type>rotate</type>
+    <object-name>axeAaxe</object-name>
+    <property>gear/gear[0]/position-norm</property>
+    <interpolation>
+      <entry><ind> 0 </ind><dep> 130 </dep></entry>
+      <entry><ind> 1 </ind><dep>   0 </dep></entry>
+    </interpolation>
+    <center>
+      <x-m> -2.48091 </x-m>
+      <y-m>  0.00000 </y-m>
+      <z-m> -1.14020 </z-m>
+    </center>
+    <axis>
+      <x> 0 </x>
+      <y> 1 </y>
+      <z> 0 </z>
+    </axis>
+  </animation>
+
+  <animation>
+    <name>RoueGauche</name>
+    <object-name>roueG</object-name>
+    <object-name>axeGB</object-name>
+    <object-name>axeGaxe</object-name>
+    <object-name>axeGH</object-name>
+  </animation>
+
+  <animation>
+    <type>rotate</type>
+    <object-name>RoueGauche</object-name>
+    <property>gear/gear[1]/position-norm</property>
+    <interpolation>
+      <entry><ind> 0 </ind><dep> 92 </dep></entry>
+      <entry><ind> 1 </ind><dep>  0 </dep></entry>
+    </interpolation>
+    <center>
+      <x-m>  2.372 </x-m>
+      <y-m> -1.613 </y-m>
+      <z-m> -0.663 </z-m>
+    </center>
+    <axis>
+      <x> 1 </x>
+      <y> 0 </y>
+      <z> 0 </z>
+    </axis>
+  </animation>
+
+  <animation>
+    <type>rotate</type>
+    <object-name>RoueGauche</object-name>
+    <property>gear/gear[1]/position-norm</property>
+    <interpolation>
+      <entry><ind> 0 </ind><dep> 35 </dep></entry>
+      <entry><ind> 1 </ind><dep>  0 </dep></entry>
+    </interpolation>
+    <center>
+      <x-m>  2.372 </x-m>
+      <y-m> -1.613 </y-m>
+      <z-m> -0.663 </z-m>
+    </center>
+    <axis>
+      <x> 0 </x>
+      <y> 1 </y>
+      <z> 0 </z>
+    </axis>
+  </animation>
+
+  <animation>
+    <type>rotate</type>
+    <object-name>axeGaxe</object-name>
+    <property>gear/gear[1]/position-norm</property>
+    <interpolation>
+      <entry><ind> 0 </ind><dep> -105 </dep></entry>
+      <entry><ind> 1 </ind><dep>    0 </dep></entry>
+    </interpolation>
+    <axis>
+      <x1-m>  2.30308 </x1-m>
+      <y1-m> -1.52234 </y1-m>
+      <z1-m> -0.93559 </z1-m>
+      <x2-m>  2.37900 </x2-m>
+      <y2-m> -1.49470 </y2-m>
+      <z2-m> -0.93559 </z2-m>
+    </axis>
+  </animation>
+
+  <animation>
+    <name>RoueDroite</name>
+    <object-name>roueD</object-name>
+    <object-name>axeDH</object-name>
+    <object-name>axeDaxe</object-name>
+    <object-name>axeDB</object-name>
+  </animation>
+
+  <animation>
+    <type>rotate</type>
+    <object-name>RoueDroite</object-name>
+    <property>gear/gear[2]/position-norm</property>
+    <interpolation>
+      <entry><ind> 0 </ind><dep> -92 </dep></entry>
+      <entry><ind> 1 </ind><dep>   0 </dep></entry>
+    </interpolation>
+    <center>
+      <x-m>  2.372 </x-m>
+      <y-m>  1.613 </y-m>
+      <z-m> -0.663 </z-m>
+    </center>
+    <axis>
+      <x> 1 </x>
+      <y> 0 </y>
+      <z> 0 </z>
+    </axis>
+  </animation>
+
+  <animation>
+    <type>rotate</type>
+    <object-name>RoueDroite</object-name>
+    <property>gear/gear[2]/position-norm</property>
+    <interpolation>
+      <entry><ind> 0 </ind><dep> 35 </dep></entry>
+      <entry><ind> 1 </ind><dep>  0 </dep></entry>
+    </interpolation>
+    <center>
+      <x-m>  2.372 </x-m>
+      <y-m>  1.613 </y-m>
+      <z-m> -0.663 </z-m>
+    </center>
+    <axis>
+      <x> 0 </x>
+      <y> 1 </y>
+      <z> 0 </z>
+    </axis>
+  </animation>
+
+  <animation>
+    <type>rotate</type>
+    <object-name>axeDaxe</object-name>
+    <property>gear/gear[2]/position-norm</property>
+    <interpolation>
+      <entry><ind> 0 </ind><dep> -105 </dep></entry>
+      <entry><ind> 1 </ind><dep>    0 </dep></entry>
+    </interpolation>
+    <axis>
+      <x1-m>  2.37900 </x1-m>
+      <y1-m>  1.49470 </y1-m>
+      <z1-m> -0.93559 </z1-m>
+      <x2-m>  2.30308 </x2-m>
+      <y2-m>  1.52234 </y2-m>
+      <z2-m> -0.93559 </z2-m>
+    </axis>
+  </animation>
+
+  <!-- Rotation de la roue avant en fonction de la gouverne de direction -->
+  <animation>
+    <type>rotate</type>
+    <object-name>TrainAvant</object-name>
+    <object-name>TaxiLightL</object-name>
+    <object-name>TaxiLightR</object-name>
+    <!-- <property>gear/gear[0]/caster-angle-deg</property> -->
+    <property>sim/multiplay/generic/float[15]</property>
+    <factor> -1.2 </factor>
+    <center>
+      <x-m> -2.565 </x-m>
+      <y-m>  0.000 </y-m>
+      <z-m> -0.824 </z-m>
+    </center>
+    <axis>
+      <x> 0 </x>
+      <y> 0 </y>
+      <z> 1 </z>
+    </axis>
+  </animation>
+
+  <!-- Rotation des roues lors du roulage -->
+  <animation>
+    <type>spin</type>
+    <object-name>roueA</object-name>
+    <!-- <property>gear/gear[0]/rollspeed-ms</property> -->
+    <property>sim/multiplay/generic/float[8]</property>
+    <factor> 30 </factor>
+    <center>
+      <x-m> -2.334 </x-m>
+      <y-m>  0.000 </y-m>
+      <z-m> -2.003 </z-m>
+    </center>
+    <axis>
+      <x>  0 </x>
+      <y> -1 </y>
+      <z>  0 </z>
+    </axis>
+  </animation>
+
+  <animation>
+    <type>spin</type>
+    <object-name>roueG</object-name>
+    <!-- <property>gear/gear[1]/rollspeed-ms</property> -->
+    <property>sim/multiplay/generic/float[9]</property>
+    <factor> 30 </factor>
+    <center>
+      <x-m>  2.372 </x-m>
+      <y-m> -1.697 </y-m>
+      <z-m> -1.844 </z-m>
+    </center>
+    <axis>
+      <x>  0 </x>
+      <y> -1 </y>
+      <z>  0 </z>
+    </axis>
+  </animation>
+
+  <animation>
+    <type>spin</type>
+    <object-name>roueD</object-name>
+    <!-- <property>gear/gear[2]/rollspeed-ms</property> -->
+    <property>sim/multiplay/generic/float[10]</property>
+    <factor> 30 </factor>
+    <center>
+      <x-m>  2.372 </x-m>
+      <y-m>  1.697 </y-m>
+      <z-m> -1.844 </z-m>
+    </center>
+    <axis>
+      <x>  0 </x>
+      <y> -1 </y>
+      <z>  0 </z>
+    </axis>
+  </animation>
+
+  <!-- Canopy -->
+  <animation>
+    <type>pick</type>
+    <object-name>canope</object-name>
+    <object-name>verriere</object-name>
+    <object-name>HDRverriere</object-name>
+    <visible>true</visible>
+    <action>
+      <button>0</button>
+      <repeatable>false</repeatable>
+      <binding>
+        <condition>
+          <and>
+            <property>gear/gear[0]/wow</property>
+            <property>gear/gear[1]/wow</property>
+            <property>gear/gear[2]/wow</property>
+            <less-than>
+              <property>gear/gear[0]/rollspeed-ms</property>
+              <value>10</value>
+            </less-than>
+          </and>
+        </condition>
+        <command>nasal</command>
+        <script>doors.crew.toggle();</script>
+      </binding>
+    </action>
+  </animation>
+
+  <animation>
+    <type>rotate</type>
+    <object-name>canope</object-name>
+    <object-name>verriere</object-name>
+    <object-name>HDRverriere</object-name>
+    <!-- <property>sim/model/door-positions/crew/position-norm</property> -->
+    <property>sim/multiplay/generic/float[0]</property>
+    <interpolation>
+      <entry><ind> 0 </ind><dep>  0 </dep></entry>
+      <entry><ind> 1 </ind><dep> 45 </dep></entry>
+    </interpolation>
+    <center>
+      <x-m> -1.921 </x-m>
+      <y-m>  0.000 </y-m>
+      <z-m>  0.460 </z-m>
+    </center>
+    <axis>
+      <x> 0 </x>
+      <y> 1 </y>
+      <z> 0 </z>
+    </axis>
+  </animation>
+
+</PropertyList>
