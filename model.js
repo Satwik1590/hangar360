@@ -54,7 +54,33 @@ function pod(len,r){const g=new T.CylinderGeometry(r,r*.85,len,28);g.rotateZ(Mat
 function prop(r,blades=4){const g=new T.Group();const bm=mat(0x222222);for(let i=0;i<blades;i++){const b=new T.Mesh(new T.BoxGeometry(r*.06,r*2,r*.12),bm);b.rotation.x=i*Math.PI/blades;g.add(b)}
   const disc=new T.Mesh(new T.CircleGeometry(r,24),new T.MeshBasicMaterial({color:0x999999,transparent:true,opacity:.12,side:T.DoubleSide}));disc.rotation.y=Math.PI/2;g.add(disc);return g;}
 
+// The 1903 Wright Flyer, built by hand from its published sizes: two cloth wings, a double elevator in front,
+// two pusher propellers and two rudders behind, and the pilot lying down on the lower wing.
+function wright(a){
+  const G=new T.Group(),gear=new T.Group(),parts={engine:[],cockpit:[],fuel:[],tail:[],sensor:[]},props=[],S=a.span/2;
+  const cloth=mat(0xf1e4c6,{metalness:0,roughness:.85}),wood=mat(0xa8713a,{metalness:0,roughness:.6}),iron=mat(0x3a3f46,{metalness:.6}),suit=mat(0x2b4a7d,{metalness:0,roughness:.8}),skin=mat(0xe0a877,{metalness:0,roughness:.7});
+  G.add(gear);
+  const sheet=(c,s,y,x,tag)=>{const sh=new T.Shape();sh.moveTo(c/2,0);sh.bezierCurveTo(c*.42,c*.09,0,c*.085,-c/2,0);sh.bezierCurveTo(0,c*.06,c*.4,c*.06,c/2,0);
+    const g=new T.ExtrudeGeometry(sh,{depth:s*2,bevelEnabled:false,curveSegments:16});g.translate(0,0,-s);const m=new T.Mesh(g,cloth);m.position.set(x,y,0);G.add(m);if(tag)parts[tag].push(m);return m};
+  const rod=(p,q,r,m=wood,to=G)=>{const A=new T.Vector3(...p),B=new T.Vector3(...q),d=B.clone().sub(A),o=new T.Mesh(new T.CylinderGeometry(r,r,d.length(),8),m);o.position.copy(A).add(B).multiplyScalar(.5);o.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),d.normalize());to.add(o);return o};
+  const c=1.98,lo=-.6,hi=1.28;sheet(c,S,lo,0);sheet(c,S,hi,0);
+  for(let i=-4;i<=4;i++){const z=i*S*.235;rod([c*.42,lo+.05,z],[c*.42,hi,z],.028);rod([-c*.38,lo+.05,z],[-c*.38,hi,z],.028);
+    if(i<4&&i!==0&&i!==-1){const z2=(i+1)*S*.235;rod([c*.42,lo,z],[c*.42,hi,z2],.007,iron);rod([c*.42,hi,z],[c*.42,lo,z2],.007,iron)}}
+  for(let i=0;i<=38;i++){const z=-S+i*S/19;[lo,hi].forEach(y=>{const r=new T.Mesh(new T.BoxGeometry(c*.96,.018,.02),wood);r.position.set(0,y+c*.062,z);G.add(r)})}
+  // front elevator and its booms, on the landing skids
+  [-1,1].forEach(k=>{rod([-1,-1.15,k*.75],[2.6,-1.15,k*.75],.045,wood,gear);rod([2.6,-1.15,k*.75],[3.05,-.1,k*.7],.04);rod([.8,lo,k*.75],[.8,-1.15,k*.75],.035,wood,gear);rod([-.8,lo,k*.75],[-.8,-1.15,k*.75],.035,wood,gear);rod([.83,hi,k*.75],[3.0,.35,k*.7],.03);rod([.83,lo,k*.75],[3.0,-.2,k*.7],.03)});
+  sheet(.75,1.95,-.2,3.0);sheet(.75,1.95,.42,3.0);[-1.6,-.7,.7,1.6].forEach(z=>rod([3,-.2,z],[3,.44,z],.02));
+  // twin rudders
+  [-.28,.28].forEach(z=>{const r=new T.Mesh(new T.BoxGeometry(.6,1.75,.03),cloth);r.position.set(-2.75,.35,z);G.add(r);parts.tail.push(r);rod([-2.45,-.52,z],[-2.45,1.22,z],.02);[hi-.1,lo+.15].forEach(y=>rod([-c*.4,y,z*2.4],[-2.5,y*.8+.05,z],.022))});
+  // two big slow propellers turned by chains
+  [-1,1].forEach(k=>{const p=new T.Group();p.position.set(-1.45,.34,k*1.55);const b=new T.Mesh(new T.BoxGeometry(.05,2.55,.2),wood);b.rotation.y=.3;p.add(b);const h=new T.Mesh(new T.SphereGeometry(.07,12,8),iron);p.add(h);p.rotation.x=.5*k;G.add(p);props.push(p);rod([-c*.3,.34,k*1.55],[-1.45,.34,k*1.55],.035,iron);rod([-.2,-.35,.45],[-c*.35,.34,k*1.55],.012,iron)});
+  const e=new T.Mesh(new T.BoxGeometry(.75,.32,.45),iron);e.position.set(-.05,lo+.33,.45);G.add(e);parts.engine.push(e);const rad=new T.Mesh(new T.BoxGeometry(.06,1.2,.16),iron);rad.position.set(.75,.35,.35);G.add(rad);
+  // the pilot
+  const b=new T.Mesh(new T.CylinderGeometry(.17,.14,.75,14),suit);b.rotation.z=Math.PI/2;b.position.set(.35,lo+.33,-.35);G.add(b);parts.cockpit.push(b);const hd=new T.Mesh(new T.SphereGeometry(.13,18,14),skin);hd.position.set(.88,lo+.43,-.35);G.add(hd);const cap=new T.Mesh(new T.SphereGeometry(.137,18,10,0,Math.PI*2,0,Math.PI/2),iron);cap.position.set(.87,lo+.45,-.35);G.add(cap);
+  [-.45,-.25].forEach(z=>rod([0,lo+.3,z],[-.85,lo+.24,z],.07,suit));
+  G.userData={bodyMat:cloth,parts,props,gear,R:.6};return G}
 window.buildAircraft=function(a){
+  if(a.shape==='biplane')return wright(a);
   const c=SH[a.shape]||SH.al, L=a.len, s=a.span/2, G=new T.Group(), parts={engine:[],cockpit:[],fuel:[],tail:[],sensor:[]}, props=[];
   const isCivil=/Airliner|Regional|Business|General/.test(a.cat);
   const body=mat(isCivil?0xf3f4f6:(c.stealth?0x4a5157:(COL[a.cat]||0x9aa3aa)));
@@ -72,7 +98,7 @@ window.buildAircraft=function(a){
       const e=new T.Mesh(pod(L*(c.bwb?.25:.35),th*.35),c.bwb?engM:body);e.position.set(c.bwb?-L*.22:-L*.05,th*(c.bwb?1.4:.6),z);G.add(e);parts.engine.push(e);
       const ex=new T.Mesh(new T.CircleGeometry(th*.3,12),dark);ex.rotation.y=-Math.PI/2;ex.position.set(e.position.x-L*(c.bwb?.125:.175),e.position.y,z);G.add(ex);}
     if(c.bwb){pair(fin(-L*.35,L*.15,L*.12,40,.15).translate(0,th*1.2,s*.15),body,G,'tail',parts)}
-    addGear(gear,L,s*.25,-th*.4,dark);G.userData={parts,props,gear,R:th};return G;
+    addGear(gear,L,s*.25,-th*.4,dark);G.userData={bodyMat:body,parts,props,gear,R:th};return G;
   }
   // fuselage
   const pts=[],nose=c.stealth?.22:(c.r<.05?.2:.13),tl=.2;
@@ -139,7 +165,7 @@ window.buildAircraft=function(a){
   if(c.dome){const d=new T.Mesh(new T.CylinderGeometry(L*.11,L*.11,R*.35,32),mat(0x333a42));d.position.set(-L*.12,R*2.1,0);G.add(d);parts.sensor.push(d);
     const strut=new T.Mesh(new T.BoxGeometry(L*.04,R*1.2,R*.2),body);strut.position.set(-L*.12,R*1.3,0);G.add(strut);}
   addGear(gear,L,Math.max(R*1.2,s*(c.wy>0?.12:.2)),-R*(c.flat||1)*1.1,dark);
-  G.userData={parts,props,gear,R};return G;
+  G.userData={bodyMat:body,parts,props,gear,R};return G;
 };
 function addGear(g,L,w,y,m){const leg=(x,z,h)=>{const s=new T.Mesh(new T.CylinderGeometry(.06*Math.sqrt(L),.06*Math.sqrt(L),h,6),m);s.position.set(x,y-h/2,z);g.add(s);
   const wh=new T.Mesh(new T.CylinderGeometry(.18*Math.sqrt(L)*.6,.18*Math.sqrt(L)*.6,.12*Math.sqrt(L),12),m);wh.rotation.x=Math.PI/2;wh.position.set(x,y-h,z);g.add(wh)};
@@ -162,6 +188,6 @@ function heli(a,c,G,parts,props,body,dark,glass,engM,gear){
     for(let i=0;i<nR;i++){const p=prop(a.span/2,4);p.rotation.z=Math.PI/2;p.position.set(L*.1,R*1.7+i*R*.6,0);p.userData.vertical=1;p.userData.dir=i?-1:1;G.add(p);props.push(p)}
     if(a.cat==='Helicopter'&&a.radar>0){const s=new T.Mesh(new T.BoxGeometry(L*.12,R*.15,a.span*.25),dark);s.position.set(L*.12,0,0);G.add(s)}
   }
-  addGear(gear,L,R*1.1,-R*1.1,dark);G.userData={parts,props,gear,R};return G;
+  addGear(gear,L,R*1.1,-R*1.1,dark);G.userData={bodyMat:body,parts,props,gear,R};return G;
 }
 })();

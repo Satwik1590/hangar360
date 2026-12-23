@@ -1,22 +1,23 @@
 <!DOCTYPE html><html><head><base href="../"></head><body style="margin:0;background:#cde">
 <p id="st">starting</p>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="../data.js"></script><script src="../model.js"></script><script src="../fgmap.js"></script><script src="../fgmodel.js"></script><script src="../look.js"></script>
+<script src="../data.js"></script><script src="../model.js"></script><script src="../standin.js"></script><script src="../paint.js"></script><script src="../fgmap.js"></script><script src="../fgmodel.js"></script><script src="../look.js"></script>
 <script>
-// Tool page (not part of the site): renders a 3D snapshot of every aircraft that has a real FlightGear model and
-// posts it to a local save server as thumbs/<id>.webp (720x440, transparent). The other aircraft use the drawings.
+// Tool page (not part of the site): renders a 3D snapshot of every aircraft (its own model or its look-alike) and
+// posts it to a local save server as thumbs/<id>.webp (720x440, transparent).
 const T=THREE,W=720,H=440,R=new T.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});R.setPixelRatio(2);R.setSize(W,H);document.body.append(R.domElement);LOOK.renderer(R);const ENV=LOOK.env(R);
 const shrink=c=>{const o=document.createElement('canvas');o.width=W;o.height=H;const x=o.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(c,0,0,W,H);return o};
-const only=new URLSearchParams(location.search).get('only');
-(async()=>{let n=0,bad=[];for(const a of window.RAW){if(only&&!only.split(',').includes(String(a.id)))continue;if(!fgKey(a))continue;
-  try{if(fgKey(a))await needFG([a]);const m=hasFG(a)?buildFG(a):buildAircraft(a);
-    const S=new T.Scene();S.environment=ENV;const LT=LOOK.lights(S);LOOK.cast(m);
+const only=new URLSearchParams(location.search).get('only');const side=new URLSearchParams(location.search).get('side'); // side=1: only show side views, save nothing (to check for readable names)
+(async()=>{let n=0,bad=[];for(const a of window.RAW){if(only&&!only.split(',').includes(String(a.id)))continue;
+  try{await needFG([a]);const m=hasFG(a)?buildFG(a):buildAircraft(a);
+    PAINT.fit(m,a);PAINT.set(m,PAINT.def(a));const S=new T.Scene();S.environment=ENV;const LT=LOOK.lights(S);LOOK.cast(m);
     S.add(m);if(m.userData.gear)m.userData.gear.visible=true;
     if(hasFG(a))await new Promise(r=>setTimeout(r,500)); // textures decode
     const b=new T.Box3().setFromObject(m),c=b.getCenter(new T.Vector3()),sz=b.getSize(new T.Vector3()),rad=sz.length()/2;
     const fl=new T.Mesh(new T.PlaneGeometry(rad*6,rad*6),new T.ShadowMaterial({opacity:.2}));fl.rotation.x=-Math.PI/2;fl.position.y=b.min.y;fl.receiveShadow=true;S.add(fl);LOOK.aim(LT.key,c,rad*1.3);LOOK.fix(S);
-    const C=new T.PerspectiveCamera(30,W/H,.1,5000),dir=new T.Vector3(.9,.55,1.05).normalize();C.position.copy(c).addScaledVector(dir,rad/Math.sin(15*Math.PI/180)*.6);C.lookAt(c);
+    const C=new T.PerspectiveCamera(30,W/H,.1,5000),dir=side?new T.Vector3(0,.12,1).normalize():new T.Vector3(.9,.55,1.05).normalize();C.position.copy(c).addScaledVector(dir,rad/Math.sin(15*Math.PI/180)*.6);C.lookAt(c);
     R.render(S,C);const d=shrink(R.domElement).toDataURL('image/webp',.86);
+    if(side){const g=new Image();g.src=d;g.title=a.name;g.width=400;document.body.append(g);n++;document.body.append(a.name);continue}
     const r=await fetch('/save/'+a.id+'.webp',{method:'POST',body:d});if(!r.ok)bad.push(a.id);
     if(LT.key.shadow.map){LT.key.shadow.map.dispose();LT.key.shadow.mapPass&&LT.key.shadow.mapPass.dispose()}S.traverse(o=>{if(o.geometry&&!o.geometry.userData.keep)o.geometry.dispose();if(o.material&&!o.material.map)o.material.dispose()});if(R.getContext().isContextLost())bad.push(a.id+':context lost');n++;document.getElementById('st').textContent=n+' '+a.name}
   catch(e){bad.push(a.id+':'+e.message)}}

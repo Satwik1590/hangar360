@@ -51,9 +51,14 @@ const GR=[
  {k:'old',t:'Old planes',f:a=>a.cat==='Historic'||a.year<1950},
  {k:'small',t:'Little planes',f:a=>a.cat==='General aviation'},
  {k:'future',t:'Future planes',f:a=>a.status==='P'||a.cat==='Experimental'}];
-const pic=a=>fgKey(a)?`thumbs/${a.id}.webp?v=5`:`thumbs/${a.id}.svg?v=5`; // real 3D snapshots (fg-source/make-thumbs.html) where a FlightGear model exists, else side-view drawings (fg-source/profiles.js)
+// Dogfight, Long-range fight and Weak spots are switched off for now: set this to true to bring them all back
+const FIGHTS=false;document.documentElement.classList.toggle('no-fights',!FIGHTS);
+const pic=a=>`thumbs/${a.id}.webp?v=8`; // 3D snapshots (fg-source/make-thumbs.html)
+const own=a=>real(a)||a.shape==='biplane',stand=a=>own(a)?null:STANDIN[a.name]; // stand: name of the plane whose model is borrowed
 const flyBadge=a=>real(a)?`<span class="badge-fly">${ic('plane','')}Can fly</span>`:'';
-const card=(a,on,stat)=>`<button type="button" class="pcard" data-id="${a.id}"${on?' aria-current="true"':''}><span class="pcard-pic" data-st="${a.status}"><img loading="lazy" decoding="async" alt="" src="${pic(a)}" width="360" height="220">${flyBadge(a)}</span><span class="pcard-body"><span class="pcard-name">${esc(a.name)}</span><span class="pcard-meta">${esc(kindOf(a))} · ${esc(a.country)}</span>${stat?`<span class="pcard-stat">${esc(stat)}</span>`:''}${on?'<span class="picked">Picked</span>':''}</span></button>`;
+const borrowed=a=>badFG(a)?null:stand(a);
+const alike=a=>stand(a)?'<span class="badge-alike">Look-alike</span>':'';
+const card=(a,on,stat)=>`<button type="button" class="pcard" data-id="${a.id}"${on?' aria-current="true"':''}><span class="pcard-pic" data-st="${a.status}"><img loading="lazy" decoding="async" alt="" src="${pic(a)}" width="360" height="220">${flyBadge(a)}${alike(a)}</span><span class="pcard-body"><span class="pcard-name">${esc(a.name)}</span><span class="pcard-meta">${esc(kindOf(a))} · ${esc(a.country)}</span>${stat?`<span class="pcard-stat">${esc(stat)}</span>`:''}${on?'<span class="picked">Picked</span>':''}</span></button>`;
 function bubbles(el,base,cur,set){if(el._base===base){el.querySelectorAll('[data-g]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.g===cur));el.onclick=e=>{const b=e.target.closest('[data-g]');if(b)set(b.dataset.g)};return}el._base=base;
   el.innerHTML=GR.map(g=>{const n=base.filter(g.f).length;return n?`<button type="button" class="chip" data-g="${g.k}" aria-pressed="${g.k===cur}">${g.t} <small>${n}</small></button>`:''}).join('');
   el.onclick=e=>{const b=e.target.closest('[data-g]');if(b)set(b.dataset.g)}}
@@ -63,30 +68,29 @@ const match=(a,q)=>{const n=norm(q||'');return!n||norm(a.name+' '+a.maker+' '+a.
 /* ---------- home ---------- */
 const halfS=x=>{const r=Math.round(x*2)/2;return r%1?(Math.floor(r)||'')+'½':String(r)};
 function factsFor(a){const f=[],bus=a.len/12,r=a.speed/120;
-  f.push({i:'ruler',b:bus<.75?'Shorter than a bus':`${halfS(bus)} school bus${bus>=1.25?'es':''}`,s:`long, nose to tail (${fmt(a.len,1)} m)`});
-  f.push({i:'speed',b:r<1.3?'Car speed':`${Math.round(r)}× faster`,s:r<1.3?`about ${fmt(a.speed)} km/h`:'than a car on the motorway'});
-  if(a.pax>0)f.push({i:'people',b:`${fmt(a.pax)} people`,s:'can ride inside'});
-  else if(a.year>YEAR)f.push({i:'cake',b:String(a.year),s:'first flight planned'});
-  else{const y=YEAR-a.year;f.push({i:'cake',b:String(a.year),s:`first flight, ${y===0?'this year':y===1?'1 year ago':y+' years ago'}`})}
+  f.push({i:'ruler',p:a.len/85,b:bus<.75?'Shorter than a bus':`${halfS(bus)} school bus${bus>=1.25?'es':''}`,s:`long, nose to tail (${fmt(a.len,1)} m)`});
+  f.push({i:'speed',p:Math.sqrt(a.speed/3600),b:r<1.3?'Car speed':`${Math.round(r)}× faster`,s:r<1.3?`about ${fmt(a.speed)} km/h`:'than a car on the motorway'});
+  if(a.pax>0)f.push({i:'people',p:Math.sqrt(a.pax/560),b:`${fmt(a.pax)} people`,s:'can ride inside'});
+  else if(a.year>YEAR)f.push({i:'cake',p:1,b:String(a.year),s:'first flight planned'});
+  else{const y=YEAR-a.year;f.push({i:'cake',p:(a.year-1900)/135,b:String(a.year),s:`first flight, ${y===0?'this year':y===1?'1 year ago':y+' years ago'}`})}
   return f}
 const lede=a=>{const k=kindOf(a).toLowerCase(),st=a.status==='A'?'still flying today':a.status==='R'?'retired now, but still famous':'still being built';return`${/^[aeiou]/.test(k)?'An':'A'} ${k} from ${a.country}, ${st}.`};
-const factHTML=f=>f.map(x=>`<li class="fact">${ic(x.i)}<b>${esc(x.b)}</b><span>${esc(x.s)}</span></li>`).join('');
-const potdPool=A.filter(a=>a.status!=='P'&&a.cat!=='Electronic warfare');
-let potd=potdPool[(Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5)*7)%potdPool.length];
+const factHTML=f=>f.map(x=>`<li class="fact"><i class="dial" aria-hidden="true" style="--n:${Math.round(-120+240*Math.max(0,Math.min(1,x.p)))}deg">${ic(x.i,'ico ico-sm')}</i><b>${esc(x.b)}</b><span>${esc(x.s)}</span></li>`).join('');
+const potdPool=A.filter(a=>own(a)&&a.status!=='P'&&a.cat!=='Electronic warfare');
+// the day's plane is always a well-known one; "Another plane" can be any
+const DAILY=['F-22 Raptor','Concorde','Spitfire','SR-71 Blackbird','Airbus A380-800','AH-64E Apache','B-17 Flying Fortress','F-16 Block 70 Viper','An-225 Mriya','V-22 Osprey','Boeing 747-400','Su-57 Felon','Wright Flyer','C-130J Super Hercules','Eurofighter Typhoon','Douglas DC-3','A-10C Thunderbolt II','Gripen E','P-51 Mustang','B-2 Spirit','U-2 Dragon Lady','MiG-21 Fishbed'].map(n=>A.find(a=>a.name===n)).filter(Boolean);
+let potd=DAILY[Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5)%DAILY.length];
+$$('[data-pic]').forEach(i=>{const a=A.find(x=>x.name===i.dataset.pic);if(a)i.src=pic(a)});
 function showPotd(a,today){potd=a;$('#potdName').textContent=a.name;$('#potdLede').textContent=lede(a);$('#potdFacts').innerHTML=factHTML(factsFor(a));
   $('#potdImg').src=pic(a);$('#potdImg').alt=a.name;$('#potdArt').setAttribute('aria-label',`See ${a.name} in 3D`);
-  $('#potdEyebrow').textContent=today?'Plane of the day':'Here is another one';$('#potdDate').textContent=today?new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'}):'Picked for you';$('#potdFly').hidden=!real(a)}
+  $('#potdEyebrow').textContent=today?'Plane of the day':'Here is another one';$('#potdDate').textContent=today?new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'}):'Picked for you'}
 const openPlane=a=>{sel=a.id;if(mode==='viewer'&&location.hash==='#viewer'){showViewer();scrollTo(0,0);$('#ttl').focus({preventScroll:true})}else go('viewer')};
 const flyPlane=a=>{if(!real(a))return openPlane(a);sel=a.id;$('#sa').value=a.id;$('#sa').dataset.set=1;if(+$('#sb').value===a.id)$('#sb').dataset.set='';$('#sc').value='takeoff';go('simulate')};
 const cmpPlane=a=>{if(!cmp.includes(a.id)){cmp.push(a.id);if(cmp.length>3)cmp.shift()}if(cmp.length<2){const o=A.find(x=>x.id!==a.id&&x.cat===a.cat)||A.find(x=>x.id!==a.id);cmp.push(o.id)}go('compare')};
 showPotd(potd,true);
-$('#potdNext').onclick=()=>{let n;do n=potdPool[Math.floor(Math.random()*potdPool.length)];while(n===potd);showPotd(n,false)};
-$('#potdArt').onclick=$('#potd3d').onclick=()=>openPlane(potd);$('#potdFly').onclick=()=>flyPlane(potd);$('#potdCmp').onclick=()=>cmpPlane(potd);
-$('#flyCount').textContent=REAL.length;
+$('#potdNext').onclick=()=>{let n;do n=potdPool[Math.floor(Math.random()*potdPool.length)];while(n===potd);showPotd(n,false);say(n.name)};
+$('#potdArt').onclick=$('#potd3d').onclick=()=>openPlane(potd);
 /* search */
-const tries=['Concorde','Spitfire','Airbus A380-800','Wright Flyer','SR-71 Blackbird','AH-64E Apache'].map(n=>A.find(a=>a.name===n)).filter(Boolean);
-$('#tryRow').insertAdjacentHTML('beforeend',tries.map(a=>`<button type="button" class="chip" data-id="${a.id}">${esc(a.name.replace('-800',''))}</button>`).join(''));
-$('#tryRow').addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(b)openPlane(byId(+b.dataset.id))});
 let hqN=24;function homeSearch(more){if(!more)hqN=24;const q=$('#hq').value.trim(),box=$('#hqr');$('#hqClear').hidden=!q;$('#kindsBlock').hidden=!!q;
   if(!q){box.hidden=true;box.innerHTML='';$('#hqStatus').textContent='';return}const hits=A.filter(a=>match(a,q));box.hidden=false;
   clearTimeout(homeSearch.t);homeSearch.t=setTimeout(()=>$('#hqStatus').textContent=hits.length?`${hits.length} planes found`:'No planes found',600);
@@ -97,11 +101,11 @@ $('#headSearch').onclick=()=>{if(mode!=='home'){go('home');setTimeout(()=>{$('#f
 /* kinds */
 const kinds=Object.keys(KIND).map(c=>{const L=A.filter(a=>a.cat===c);return{c,n:L.length,rep:L.find(real)||L.find(a=>a.status==='A')||L[0]}}).filter(k=>k.n).sort((x,y)=>y.n-x.n);
 let kindsAll=false;
-function drawKinds(){const vis=kindsAll?kinds:kinds.slice(0,matchMedia('(max-width:640px)').matches?6:12);
+function drawKinds(){const vis=kindsAll?kinds:kinds.slice(0,6);
   $('#hk').innerHTML=vis.map(k=>`<button type="button" class="kind" data-cat="${esc(k.c)}"><span class="kind-pic"><img loading="lazy" alt="" src="${pic(k.rep)}" width="360" height="220"></span><span class="kind-txt"><b>${esc(KIND[k.c][0])}</b><span>${k.n}</span></span></button>`).join('');
   $('#hkMore').textContent=kindsAll?'Show fewer kinds':`Show all ${kinds.length} kinds`;$('#hkMore').setAttribute('aria-expanded',kindsAll)}
 drawKinds();$('#hkMore').onclick=()=>{kindsAll=!kindsAll;drawKinds()};
-$('#hk').addEventListener('click',e=>{const b=e.target.closest('[data-cat]');if(!b)return;filt.cat=b.dataset.cat;shown=PAGE;drawAll();$('#all').scrollIntoView();$('#allTitle').focus({preventScroll:true})});
+$('#hk').addEventListener('click',e=>{const b=e.target.closest('[data-cat]');if(!b)return;filt.cat=b.dataset.cat;shown=PAGE;drawAll();openAll();$('#all').scrollIntoView();$('#allTitle').focus({preventScroll:true})});
 /* rails */
 const by=(k,d=-1)=>(x,y)=>d*(x[k]-y[k]);
 const RAILS=[
@@ -110,13 +114,16 @@ const RAILS=[
  {t:'The fastest',s:'Zoom! These go faster than sound.',i:'bolt',c:['var(--sky-50)','var(--sky-600)'],list:[...A].sort(by('speed')).slice(0,12),stat:a=>`${Math.round(a.speed/120)}× faster than a car`},
  {t:'Planes from long ago',s:'Where it all began.',i:'clock',c:['var(--sun-50)','var(--sun-700)'],list:A.filter(a=>a.year<=YEAR).sort(by('year',1)).slice(0,12),stat:a=>`First flew ${a.year}`},
  {t:'Planes of the future',s:'Being designed and built right now.',i:'spark',c:['var(--tint-planned)','var(--plan-700)'],list:A.filter(a=>a.status==='P').sort(by('year',1)),stat:a=>a.year>YEAR?`Coming ${a.year}`:'Being tested'}];
-$('#rails').innerHTML=RAILS.map((r,i)=>`<div class="rail"><div class="rail-head"><div><h3 id="rail${i}"><span class="dot" style="background:${r.c[0]};color:${r.c[1]}">${ic(r.i)}</span>${r.t}</h3><p>${r.s}</p></div>
+$('#rails').innerHTML=RAILS.map((r,i)=>`<div class="rail" id="railBox${i}"${i===1?'':' hidden'}><div class="rail-head"><div><h3 id="rail${i}"><span class="dot" style="background:${r.c[0]};color:${r.c[1]}">${ic(r.i)}</span>${r.t}</h3><p>${r.s}</p></div>
   <div class="rail-nav"><button class="btn btn-secondary btn-icon" type="button" data-rail="${i}" data-dir="-1" aria-label="Scroll ${r.t} back">${ic('left')}</button><button class="btn btn-secondary btn-icon" type="button" data-rail="${i}" data-dir="1" aria-label="Scroll ${r.t} forward">${ic('right')}</button></div></div>
   <div class="rail-track" id="track${i}" role="list" aria-labelledby="rail${i}" data-fly="${r.fly?1:''}">${r.list.map(a=>`<div role="listitem">${card(a,null,r.stat(a))}</div>`).join('')}</div></div>`).join('');
+$('#railTabs').innerHTML=RAILS.map((r,i)=>`<button type="button" class="chip" data-rt="${i}" aria-pressed="${i===1}">${ic(r.i,'ico ico-sm')}${r.t}</button>`).join('');
+$('#railTabs').addEventListener('click',e=>{const b=e.target.closest('[data-rt]');if(!b)return;$$('#railTabs [data-rt]').forEach(x=>x.setAttribute('aria-pressed',x===b));RAILS.forEach((r,i)=>$('#railBox'+i).hidden=String(i)!==b.dataset.rt)});
 $('#rails').addEventListener('click',e=>{const b=e.target.closest('[data-rail]');if(b){const t=$('#track'+b.dataset.rail);t.scrollBy({left:b.dataset.dir*t.clientWidth*.85,behavior:reduce?'auto':'smooth'});return}
   const c=e.target.closest('.pcard[data-id]');if(c){const a=byId(+c.dataset.id);c.closest('[data-fly="1"]')?flyPlane(a):openPlane(a)}});
 /* all planes */
-const PAGE=24;let shown=PAGE;const filt={cat:'',st:''};
+const openAll=()=>{$('#allClosed').hidden=true;$('#allBody').hidden=false};$('#allOpen').textContent=`Show all ${A.length} planes`;$('#allOpen').onclick=()=>{openAll();$('#allTitle').focus()};
+const PAGE=12;let shown=PAGE;const filt={cat:'',st:''};
 function drawAll(){const L=A.filter(a=>(!filt.cat||a.cat===filt.cat)&&(!filt.st||a.status===filt.st));
   $('#hf').innerHTML=(filt.cat?`<button type="button" class="chip" data-clearcat aria-pressed="true" aria-label="Remove filter ${esc(KIND[filt.cat][0])}">${esc(KIND[filt.cat][0])} ${ic('x','ico ico-sm')}</button>`:'')+[['','All'],['A','Flying today'],['R','Retired'],['P','Coming soon']].map(([k,l])=>`<button type="button" class="chip" data-st="${k}" aria-pressed="${filt.st===k}">${l}</button>`).join('');
   $('#allSub').textContent=`${L.length} plane${L.length===1?'':'s'}${filt.cat?' · '+KIND[filt.cat][0]:''}. Tap one to see it in 3D.`;
@@ -134,7 +141,7 @@ const T=window.THREE, view=$('#view');R3.setPixelRatio(Math.min(devicePixelRatio
 view.prepend(R3.domElement);$('#loading').remove();
 /* clean studio look: soft gradient sky, reflections from a blurred studio sky, one soft shadow */
 const HOR=0xeef3f9;const scene=new T.Scene();
-const bg=(()=>{const c=document.createElement('canvas');c.width=4;c.height=256;const x=c.getContext('2d'),g=x.createLinearGradient(0,0,0,256);g.addColorStop(0,'#bcd4f2');g.addColorStop(.6,'#e8eff8');g.addColorStop(1,'#eef2f7');x.fillStyle=g;x.fillRect(0,0,4,256);const t=new T.CanvasTexture(c);t.encoding=T.sRGBEncoding;return t})();
+const bg=(()=>{const c=document.createElement('canvas');c.width=4;c.height=256;const x=c.getContext('2d'),g=x.createLinearGradient(0,0,0,256);g.addColorStop(0,'#8ec5fb');g.addColorStop(.55,'#d8edff');g.addColorStop(1,'#eef6fd');x.fillStyle=g;x.fillRect(0,0,4,256);const t=new T.CanvasTexture(c);t.encoding=T.sRGBEncoding;return t})();
 scene.background=bg;scene.fog=new T.Fog(HOR,120,700);scene.environment=LOOK.env(R3);
 const cam=new T.PerspectiveCamera(40,1,.1,3000);
 const LT=LOOK.lights(scene);let shadowR=12;
@@ -150,8 +157,28 @@ const ro=new ResizeObserver(resize);ro.observe(view);
    if(mode==='compare')orb.yaw+=(e.clientX-p[0])*.008;else orb.th+=(e.clientX-p[0])*.008;orb.ph=Math.max(.15,Math.min(1.65,orb.ph-(e.clientY-p[1])*.006));p=[e.clientX,e.clientY]});
  const up=e=>{pts.delete(e.pointerId);pinch=0};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
  cv.addEventListener('wheel',e=>{e.preventDefault();orb.go=null;orb.d*=e.deltaY>0?1.1:.9},{passive:false});}
+let moreOn=false;function setMore(v){moreOn=v;const b=$('#bMore');b.setAttribute('aria-expanded',v);b.querySelector('span').textContent=v?'Fewer switches':'More switches';$('#tools').classList.toggle('closed',!v&&mode!=='simulate')}
+$('#bMore').onclick=()=>setMore(!moreOn);
 function setSpin(v){orb.spin=v;$('#bSpin').setAttribute('aria-pressed',v)}
 $('#bSpin').onclick=()=>setSpin(!orb.spin);
+/* cockpit switches: wheels up or down, wing lights (red on the left, green on the right, a pale one on the tail) */
+let lightsOn=false;
+const glow=c=>{const e=document.createElement('canvas');e.width=e.height=64;const x=e.getContext('2d'),g=x.createRadialGradient(32,32,2,32,32,32);g.addColorStop(0,'#fff');g.addColorStop(.18,c);g.addColorStop(.36,c+'cc');g.addColorStop(1,c+'00');x.fillStyle=g;x.fillRect(0,0,64,64);
+  const t=new T.CanvasTexture(e);t.encoding=T.sRGBEncoding;return new T.SpriteMaterial({map:t,transparent:true,depthWrite:false,toneMapped:false})};
+let glowM=null;
+// wheels that never fold; and planes whose model has no separate wheels to fold
+const fixedGear=a=>a.name==='Wright Flyer'||FIXED.test(a.name),noGear=a=>fixedGear(a)||modelKey(a)==='ah64';
+const lit=a=>!heli(a)&&a.shape!=='biplane';
+function lamps(g){const on=lightsOn&&!realOn&&mode!=='simulate'&&lit(g.userData.a);
+  if(on&&!g.userData.lamps){glowM=glowM||[glow('#ff2a2a'),glow('#12c25a'),glow('#ffc94d')];g.updateMatrixWorld(true);const inv=new T.Matrix4().copy(g.matrixWorld).invert(),M=new T.Matrix4(),v=new T.Vector3(),L=new T.Vector3(0,0,1e9),R=new T.Vector3(0,0,-1e9),B=new T.Vector3(1e9,0,0),mid=g.userData.R*g.userData.inner.scale.x*.04,skip=new Set([g.userData.gear,...g.userData.props]);
+    const walk=o=>{if(skip.has(o)||!o.visible)return;o.children.forEach(walk);if(!o.isMesh)return;M.multiplyMatrices(inv,o.matrixWorld);const p=o.geometry.attributes.position;for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i).applyMatrix4(M);if(v.z<L.z)L.copy(v);if(v.z>R.z)R.copy(v);if(v.x<B.x&&Math.abs(v.z)<mid)B.copy(v)}};walk(g.userData.inner);if(B.x>1e8)B.copy(L);
+    const s=Math.max(.7,(R.z-L.z)*.11),q=g.userData.lamps=new T.Group();[L,R,B].forEach((p,i)=>{const k=new T.Sprite(glowM[i]);k.geometry.userData.keep=1;k.position.copy(p);k.scale.setScalar(i===2?s*.8:s);q.add(k)});g.add(q)}
+  if(g.userData.lamps)g.userData.lamps.visible=on}
+function gearHint(){HS.forEach(h=>{if(h.k==='gear')h.off=!gearOn&&!fixedGear(h.a);h.vis=h.all.filter(o=>gearOn||fixedGear(h.a)||!h.gear.has(o))})}
+$('#bGear').onclick=()=>{gearOn=!gearOn;$('#bGear').setAttribute('aria-pressed',gearOn);models.forEach(g=>g.userData.gear.visible=gearOn||fixedGear(g.userData.a));gearHint();if(!gearOn&&!$('#hsPop').hidden)$('#hsPop').hidden=true;say(gearOn?'Wheels down':'Wheels up')};
+$('#bLight').onclick=()=>{lightsOn=!lightsOn;$('#bLight').setAttribute('aria-pressed',lightsOn);models.forEach(lamps);say(lightsOn?'Lights on: red on the left wing, green on the right wing':'Lights off')};
+// a switch is shown only when it can do something for the planes on screen
+function switches(L){const off=realOn||mode==='simulate';$('#bGear').hidden=off||L.every(noGear);$('#bLight').hidden=off||!L.some(lit)}
 $('#bReset').onclick=()=>{orb.go=null;if(mode==='compare'){orb.th=orb.th0;orb.ph=orb.ph0;orb.yaw=YAW0;orb.tgt.copy(orb.tgt0);orb.d=orb.d0;setSpin(false);return}orb.th=.9;orb.ph=1.22;orb.d=orb.d0||17;setSpin(true)};
 /* real models: one Sketchfab viewer per aircraft, only reloaded when the selection changes */
 /* Sketchfab (another company) only loads after the visitor agrees; the choice is kept in this browser only */
@@ -162,13 +189,16 @@ const frame=a=>`<div class="cell"><p>${esc(a.name)}</p><iframe title="3D model o
 function fill(el,L){const k=L.map(a=>a.id).join();if(el.dataset.k===k)return;el.dataset.k=k;el.innerHTML=L.map(frame).join('')}
 function showReal(L){const on=realOn&&mode!=='simulate';view.classList.toggle('realon',on);$('#stage').classList.toggle('realon',on);$('#real').hidden=!on;$('#simctl').hidden=mode!=='simulate';view.classList.toggle('multi',on&&L.length>1);
   if(!on){$('#real').innerHTML='';$('#real').dataset.k=''}else fill($('#real'),L)
-  $('#bReal').hidden=mode==='simulate';$('#bReal').setAttribute('aria-pressed',realOn);$('#bReal').querySelector('span').textContent=realOn?'Back to our 3D view':'Photo-real model';if(on)$('#shape').hidden=true;$('#bSpin').hidden=$('#bReset').hidden=on}
+  $('#bReal').hidden=mode==='simulate';$('#bReal').querySelector('span').textContent=realOn?'Back to our 3D view':'Photo-real model';$('#bReal').classList.toggle('on',realOn);if(on)$('#shape').hidden=true;$('#bSpin').hidden=$('#bReset').hidden=on;switches(L)}
 const fgCredit=a=>{const f=FGMAP[a.name];return f?`${f.n?`<b>${esc(f.n)}</b> `:''}${esc(a.name)} 3D model: <a href="${f.url}" target="_blank" rel="noopener">FlightGear</a> aircraft by ${esc(f.by)}, ${f.lic} (<a href="fg/CREDITS.html" target="_blank">credits and licence</a>).`:''};
 const credit=a=>{const m=MD[a.name];return`${m.n?`<b>${esc(m.n)}</b> `:''}${esc(a.name)} model: <a href="https://sketchfab.com/models/${m.u}" target="_blank" rel="noopener">${esc(m.t)}</a> by ${esc(m.by)}, on Sketchfab.`};
+const folded=a=>!badFG(a)&&modelKey(a)==='b1b'; // swing-wing planes shown with the wings back
+const inked=a=>paintOf(a)>=0?' Repainted by this site.':'';
+const creditOf=a=>realOn?credit(a):badFG(a)?`${esc(a.name)}: simple shape made for this site.`:real(a)?fgCredit(a)+inked(a):stand(a)?`<b>${esc(a.name)} is shown with a look-alike, not its own model.</b> ${fgCredit(A.find(x=>x.name===stand(a)))} Repainted by this site.`:`${esc(a.name)} 3D model: made for this site.`;
 let vulOn=false,gearOn=true,models=[],anim=null,clock=new T.Clock(),t0=0,paused=false;
 function setPause(v){paused=v;const b=$('#bPause');b.setAttribute('aria-pressed',v);b.querySelector('span').textContent=v?'Paused':'Pause'}
 $('#bPause').onclick=()=>setPause(!paused);
-const setVul=v=>{vulOn=v;view.classList.toggle('vul',v);$('#stage').classList.toggle('vul',v);$('#bVul').setAttribute('aria-pressed',v);models.forEach(m=>vul(m,v));legend()};
+const setVul=v=>{v=v&&FIGHTS;vulOn=v;view.classList.toggle('vul',v);$('#stage').classList.toggle('vul',v);$('#bVul').setAttribute('aria-pressed',v);models.forEach(m=>vul(m,v));legend()};
 const cur=()=>mode==='compare'?cmp.map(byId):[byId(sel)];
 $('#bVul').onclick=()=>{if(mode!=='simulate'){realOn=false;setVul(!vulOn);rerender();return}setVul(!vulOn)};
 const rerender=()=>mode==='home'?0:mode==='viewer'?showViewer():mode==='compare'?showCompare():runSim();
@@ -177,12 +207,17 @@ function askExt(){const r=$('#real');r.hidden=false;r.dataset.k='';r.innerHTML=`
   $('#extYes').onclick=()=>setExt(true);$('#extNo').onclick=()=>{r.hidden=true;r.innerHTML=''}}
 $('#extOff').hidden=!ext;$('#extOff').onclick=e=>{e.preventDefault();setExt(false)};
 
+/* paint: every plane keeps the colour picked for it until the page is closed */
+const painted={},paintOf=a=>a.id in painted?painted[a.id]:PAINT.def(a);
+function drawPaint(a){const el=$('#paint');el.hidden=mode!=='viewer'||realOn||vulOn;if(el.hidden)return;const cur=paintOf(a),L=PAINT.list.map((p,i)=>[i,p.n]);if(own(a))L.unshift([-1,'Real']);
+  el.innerHTML=`<span id="paintT">Paint it!</span>${L.map(([i,n])=>`<button type="button" class="sw${i<0?' sw-real':''}" data-pt="${i}" aria-pressed="${i===cur}" aria-label="${i<0?'Real colours':n}" title="${i<0?'Real colours':n}"${i<0?'':` style="--c:${PAINT.list[i].c};--a:${i===6?PAINT.list[a.id%6].c:PAINT.list[i].a}"`}>${i<0?'Real':''}</button>`).join('')}`}
+$('#paint').addEventListener('click',e=>{const b=e.target.closest('[data-pt]');if(!b)return;const a=byId(sel);painted[a.id]=+b.dataset.pt;models.forEach(g=>PAINT.set(g.userData.inner,painted[a.id]));drawPaint(a);shape([a]);$('#credit').innerHTML=creditOf(a);$(`#paint [data-pt="${b.dataset.pt}"]`).focus();say(b.getAttribute('aria-label'))});
 let refTags=[];const dropTags=()=>{$$('#view .lbl').forEach(e=>e.remove());refTags=[]};
 function clear(){dropTags();scene.remove(world);world.traverse(o=>{if(o.geometry&&!o.geometry.userData.keep)o.geometry.dispose()});world=new T.Group();scene.add(world);models=[];pads=[];anim=null;orb.go=null;hsClear()}
-function make(a,k){const m=hasFG(a)?buildFG(a):buildAircraft(a);LOOK.cast(m);m.scale.setScalar(k);const box=new T.Box3().setFromObject(m);m.position.y=-box.min.y;
-  const g=new T.Group();g.rotation.order='YXZ';g.add(m);g.userData=m.userData;g.userData.inner=m;g.userData.a=a;m.userData.gear.visible=gearOn;if(vulOn)vul(g,true);
+function make(a,k){const m=hasFG(a)?buildFG(a):buildAircraft(a);PAINT.fit(m,a);PAINT.set(m,paintOf(a));LOOK.cast(m);m.scale.setScalar(k);const box=new T.Box3().setFromObject(m);m.position.y=-box.min.y;
+  const g=new T.Group();g.rotation.order='YXZ';g.add(m);g.userData=m.userData;g.userData.inner=m;g.userData.a=a;m.userData.gear.visible=mode==='simulate'||gearOn||fixedGear(a);if(vulOn)vul(g,true);
   if(mode==='simulate'||mode==='compare'){const i=models.length%3,d=document.createElement(mode==='compare'?'button':'div');d.className='lbl';d.style.background=SLOT[i];
-    if(mode==='compare'){d.type='button';d.dataset.i=models.length;d.setAttribute('aria-label',`Zoom in on ${a.name}`);g.userData.cap=`${fmt(a.len,1)} m long`}
+    if(mode==='compare'){d.type='button';d.dataset.i=models.length;d.setAttribute('aria-label',`Zoom in on ${a.name}`)}
     view.append(d);g.userData.tag=d;g.userData.lift=mode==='compare'?(box.max.y-box.min.y)+.5:a.len*k*.22+.6}models.push(g);return g}
 const fadeTex=(()=>{const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d'),g=x.createRadialGradient(128,128,0,128,128,128);
   g.addColorStop(0,'rgba(214,222,233,1)');g.addColorStop(.5,'rgba(224,231,240,.85)');g.addColorStop(1,'rgba(238,243,249,0)');x.fillStyle=g;x.fillRect(0,0,256,256);const t=new T.CanvasTexture(c);t.encoding=T.sRGBEncoding;return t})();
@@ -209,19 +244,25 @@ function hud(t,s){$('#ttl').textContent=t;$('#sub').textContent=s}
 /* ---------- viewer ---------- */
 let ver=0;const later=(L,f)=>{const v=++ver;anim=null;dropTags();hsClear();
   if(mode!=='simulate'&&realOn){$('#busy').hidden=true;f();return} // canvas hidden behind the Sketchfab viewer: nothing to download yet
-  if(L.some(a=>real(a)&&!hasFG(a)))$('#busy').hidden=false;needFG(L).then(()=>{if(v!==ver)return;$('#busy').hidden=true;f()})};
-function showViewer(){const a=byId(sel);const r=real(a);$('#bTake').disabled=$('#bFight').disabled=!r;$('#simnote').hidden=r;later([a],()=>viewerScene(a));showInfo(a)}
-const shape=L=>{const s=L.filter(a=>!hasFG(a));$('#shape').hidden=!s.length||realOn||mode==='simulate';$('#shape').textContent=s.length?`${s.map(a=>a.name).join(', ')}: simple shape only. Press "Photo-real model" to see ${s.length>1?'them':'it'} for real.`:''};
-function viewerScene(a){clear();shape([a]);const k=10/Math.max(a.len,a.span);studio(30);const g=make(a,k);world.add(g);shadowR=9;
-  orb.tgt.set(0,1.1,0);orb.d=orb.d0=17;orb.ph=1.22;orb.th=.9;hotspots(g,a)}
-function showInfo(a){hud(a.name,`${a.maker} · ${a.country} · ${a.cat} · ${ST[a.status]} · first flight ${a.year}`);
-  const sp=[['ruler','Length',fmt(a.len,1)+' m'],['wings','Wingspan',fmt(a.span,1)+' m'],['weight','Max takeoff',fmt(a.mtow,1)+' t'],['speed','Top speed',fmt(a.speed)+' km/h'],['mach','Mach (at 11 km)',(a.speed/1062).toFixed(2)],['globe','Range',fmt(a.range)+' km'],['up','Ceiling',fmt(a.ceil,1)+' km'],['engine','Engines',a.eng],['pilot','Crew',a.crew||'Uncrewed'],['people','Passengers',a.pax||'–']];
+  if(L.some(a=>modelKey(a)&&!hasFG(a)))$('#busy').hidden=false;needFG(L).then(()=>{if(v!==ver)return;$('#busy').hidden=true;f()})};
+function showViewer(){const a=byId(sel),r=real(a);$('#bTake').hidden=$('#bFight').hidden=!r;later([a],()=>viewerScene(a));showInfo(a)}
+const shape=L=>{const el=$('#shape'),st=L.filter(borrowed),bad=L.filter(badFG);el.hidden=!(st.length||bad.length)||realOn||mode==='simulate';
+  el.textContent=!st.length?'':st.length===1&&L.length===1?`Look-alike: we don’t have this exact plane in 3D yet, so here is a similar one, the ${stand(st[0])}.`:`Look-alike${st.length>1?'s':''} shown for ${st.map(a=>a.name).join(' and ')}.`;
+  if(bad.length)el.textContent+=` The 3D model${bad.length>1?'s':''} of ${bad.map(a=>a.name).join(' and ')} could not load, so you see ${bad.length>1?'simple shapes':'a simple shape'}.`;
+  const sw=L.filter(folded);if(mode==='compare'&&sw.length&&!realOn){el.hidden=false;el.textContent+=` The wings of the ${sw.map(a=>a.name).join(' and ')} can swing. Here they are folded back.`}};
+function viewerScene(a){clear();shape([a]);$('#credit').innerHTML=creditOf(a);const k=10/Math.max(a.len,a.span);studio(30);const g=make(a,k);world.add(g);shadowR=9;
+  orb.tgt.set(0,1.1,0);orb.d=orb.d0=17;orb.ph=1.22;orb.th=.9;hotspots(g,a);gearHint();lamps(g)}
+function showInfo(a){hud(a.name,lede(a));drawPaint(a);
+  const sp=[['spark','Made by',a.maker],['clock','Status',ST[a.status]],['ruler','Length',fmt(a.len,1)+' m'],['wings','Wingspan',fmt(a.span,1)+' m'],['weight','Max takeoff',fmt(a.mtow,1)+' t'],['speed','Top speed',fmt(a.speed)+' km/h'],['mach','Mach (at 11 km)',(a.speed/1062).toFixed(2)],['globe','Range',fmt(a.range)+' km'],['up','Ceiling',fmt(a.ceil,1)+' km'],['engine','Engines',a.eng],['pilot','Crew',a.crew||'Uncrewed'],['people','Passengers',a.pax||'–']];
   if(isMil(a))sp.push(['radar','Radar range',a.radar?a.radar+' km':'None'],['target','Longest air-to-air missile',a.bvr?a.bvr+' km':'None'],['swirl','Agility',a.agil+' / 10'],['ghost','Radar size (RCS)',a.rcs+' m²'],['shield','Jamming (EW)',a.ew+' / 10']);
-  showReal([a]);$('#credit').innerHTML=realOn||!real(a)?credit(a):fgCredit(a);if(showInfo.id!==a.id){showInfo.id=a.id;dyk(a);lookGuess(a);explore(a)}else{drawDyk();drawGuess(a)}
-  $('#specs').innerHTML=sp.map(([i,k,v])=>`<div><span>${ic(i)}${k}</span><b>${esc(v)}</b></div>`).join('');renderList()}
+  showReal([a]);$('#credit').innerHTML=creditOf(a);if(showInfo.id!==a.id){showInfo.id=a.id;dyk(a);lookGuess(a);explore(a)}else{drawDyk();drawGuess(a)}
+  const n=ppl(a),few=[['ruler','How long',fmt(a.len,1)+' m'],['speed','Top speed',fmt(a.speed)+' km/h'],['people','People on board',n||'None'],['cake',a.year>YEAR?'First flight planned':'First flight',a.year]];
+  const draw=(el,L)=>$(el).innerHTML=L.map(([i,k,v])=>`<div><span>${ic(i)}${k}</span><b>${esc(v)}</b></div>`).join('');draw('#specs',few);draw('#specsAll',sp);renderList()}
 const isMil=a=>!/Airliner|Regional|Business|General|Historic/.test(a.cat);
 $('#bAdd').onclick=()=>{if(!cmp.includes(sel))cmp.push(sel);if(cmp.length>3)cmp.shift();go('compare')};
-$('#bTake').onclick=()=>{if(!real(byId(sel)))return;$('#sa').dataset.set=$('#sb').dataset.set=1;$('#sa').value=sel;$('#sb').value=A.findIndex(a=>a.name==='Boeing 737-800');$('#sc').value='takeoff';go('simulate')};
+// the red safety cover flips up first, like on a real cockpit switch
+$('#bTake').onclick=()=>{const b=$('#bTake');if(!real(byId(sel))||b.classList.contains('open'))return;b.classList.add('open');const at=sel;setTimeout(()=>{b.classList.remove('open');if(mode==='viewer'&&sel===at)flyIt()},reduce?0:420)};
+const flyIt=()=>{$('#sa').dataset.set=$('#sb').dataset.set=1;$('#sa').value=sel;$('#sb').value=A.findIndex(a=>a.name==='Boeing 737-800');$('#sc').value='takeoff';go('simulate')};
 $('#bFight').onclick=()=>{if(!real(byId(sel)))return;$('#sa').dataset.set=$('#sb').dataset.set=1;$('#sa').value=sel;const ob=byId(+$('#sb').value);if(+$('#sb').value===sel||!ob||!armed(ob)){const pick=['Su-57 Felon','F-22 Raptor','Eurofighter Typhoon'].map(n=>A.find(a=>a.name===n)).find(a=>a&&a.id!==sel);$('#sb').value=pick.id}$('#sc').value='dogfight';go('simulate')};
 
 /* ---------- curiosity: hidden things on the model, did-you-know bubbles, guess first, explore next ---------- */
@@ -255,18 +296,16 @@ function factsAll(a){const f=[],r=k=>RANK[k].get(a.id),N=A.length,mach=a.speed/1
   else f.push(`It first flew in ${a.year}, ${y===0?'this year':y===1?'1 year ago':y+' years ago'}.`);
   if(a.rcs&&a.rcs<.01)f.push('It is a stealth plane: on radar it looks no bigger than a marble, even though it is as big as a bus.');
   if(heli(a))f.push('Helicopters can fly backwards and sideways, and stop still in the air. That is called hovering.');
-  if(isProp(a))f.push(`It uses propellers: spinning blades that ${a.shape==='biplane'?'push it from behind':'pull it through the air'} like a big fan.`);
+  if(isProp(a))f.push(`It uses propellers: spinning blades that ${/^(biplane|uav)$/.test(a.shape)?'push it from behind':'pull it through the air'} like a big fan.`);
   else if(!heli(a)&&a.eng)f.push(a.eng===1?'It has one jet engine. It sucks in air, squeezes it, burns fuel and blasts it out the back.':`It has ${a.eng} jet engines. Each one sucks in air, squeezes it, burns fuel and blasts it out the back.`);
   return f}
-/* the did-you-know bubble on the 3D view */
-// on phones it sits under the 3D view instead of covering it
-{const mq=matchMedia('(max-width:640px)'),put=()=>{const d=$('#dyk');if(mq.matches){if(d.parentNode===view)view.after(d)}else if(d.parentNode!==view)view.append(d)};put();mq.addEventListener('change',put)}
+/* did you know: a card on the page, never on top of the plane */
 let dykI=0,dykL=[];
 function dyk(a){dykL=factsAll(a);dykI=0;drawDyk()}
 const say=t=>{const l=$('#live');l.textContent='';setTimeout(()=>l.textContent=t,60)};
 function drawDyk(){const el=$('#dyk');if(!el)return;if(!dykL.length||mode!=='viewer'){el.hidden=true;return}el.hidden=false;
-  el.innerHTML=`<span class="dyk-t">${ic('bulb','ico ico-sm')}Did you know?</span><p>${esc(dykL[dykI%dykL.length])}</p><button type="button" class="dyk-n" id="dykN">Tell me another${ic('right','ico ico-sm')}</button>`;
-  $('#dykN').onclick=()=>{dykI++;drawDyk();say('Did you know? '+dykL[dykI%dykL.length]);$('#dykN').focus()}}
+  el.innerHTML=`<h2 class="eyebrow">${ic('bulb','ico ico-sm')}Did you know?</h2><p>${esc(dykL[dykI%dykL.length])}</p><button type="button" class="btn btn-secondary btn-sm" id="dykN">Another fact${ic('right','ico ico-sm')}</button>`;
+  $('#dykN').onclick=()=>{dykI++;drawDyk();say(dykL[dykI%dykL.length]);$('#dykN').focus()}}
 /* hidden things: tap the glowing dots on the model */
 let HS=[],hsFound=new Set(),hsT=0;const ray=new T.Raycaster();
 function hsClear(){HS.forEach(h=>h.el.remove());HS=[];const p=$('#hsPop');if(p)p.hidden=true;const c=$('#hsCount');if(c)c.hidden=true}
@@ -276,15 +315,24 @@ function hsInfo(k,a){const n=a.eng,s=n===1?'':'s',crew=a.crew,it=heli(a)?'helico
   if(k==='cockpit'&&a.name==='Wright Flyer')return['The pilot lay down here!','There was no cockpit at all: the pilot lay flat on the bottom wing, out in the wind, and steered by moving his hips.'];
   if(k==='cockpit'&&crew>2&&!a.pax)return[`${crew} crew on board`,`The pilots sit behind the front windows. The other ${crew-2} crew work in the cabin behind them.`];
   if(k==='cockpit'&&civil0(a)&&!a.pax)return['The pilot sits up front','The pilot flies from the cockpit, looking out through the front windows.'];
+  if(k==='cockpit'&&/^X-59/.test(a.name))return['A pilot with no front window','The nose is so long that the pilot cannot see past it. A camera and a screen show what is ahead.'];
+  if(k==='cockpit'&&crew>0&&!a.pax&&!heli(a)&&/Bomber|Transport|Tanker|AEW/.test(a.cat))return[crew===1?'One pilot sits here':`${crew} crew sit up front`,'The pilots sit behind the front windows and fly the plane from there.'];
   if(k==='cockpit')return crew===0?['No pilot in here!','This is where its cameras and computers sit. People fly it by remote control from the ground.']:
     [crew===1?'One pilot sits here':`${crew} crew sit up front`,a.pax?`The pilots fly from the cockpit at the front. Behind them, up to ${fmt(a.pax)} passengers ride in the cabin.`:heli(a)?'The pilots sit behind the big front windows so they can see the ground below while they hover.':`The pilot${crew>1?'s':''} sit${crew>1?'':'s'} under the clear canopy, which gives a view all around, even behind.`];
   if(k==='engine')return heli(a)?[`${n} engine${s}`,'The engines turn the big rotor on top. Its blades are thin wings that spin round and round to lift the helicopter.']:
-    isProp(a)?[`${n} engine${s} and propeller${s}`,`The engine${s} spin${n===1?'s':''} the propeller${s}, which ${a.shape==='biplane'?`push${n===1?'es':''} the plane from behind`:`pull${n===1?'s':''} the plane through the air`} like a giant fan.`]:
-    [`${n} jet engine${s}`,`A jet engine sucks air in at the front, squeezes it, burns fuel in it and blasts it out of the back. That push moves the plane forward.${isMil(a)?' The hot exhaust is what heat-seeking missiles follow.':''}`];
+    isProp(a)?[`${n} engine${s} and propeller${s}`,`The engine${s} spin${n===1?'s':''} the propeller${s}, which ${/^(biplane|uav)$/.test(a.shape)?`push${n===1?'es':''} the plane from behind`:`pull${n===1?'s':''} the plane through the air`} like a giant fan.`]:
+    [`${n} jet engine${s}`,`A jet engine sucks air in at the front, squeezes it, burns fuel in it and blasts it out of the back. That push moves the plane forward.${FIGHTS&&isMil(a)?' The hot exhaust is what heat-seeking missiles follow.':''}`];
+  if(k==='tail'&&a.name==='Ka-52 Alligator')return['A tail with no rotor','The real Ka-52 has no tail rotor. It has two big rotors, one above the other, that turn opposite ways, so it does not spin round.'+(borrowed(a)?' This look-alike has a little rotor on its tail.':'')];
+  if(k==='tail'&&modelKey(a)==='b2')return['Look, no tail!',`This kind of plane is one big wing. Flaps along the back edge of the wing steer it.${a.name==='JetZero Z4'?' The real Z4 also has two small fins at the back.':''}`];
+  if(k==='tail'&&a.name==='J-36 (6th gen)')return['The real one has no tail','Flaps on the edge of its wings steer it.'+(borrowed(a)?' This look-alike still has tail fins.':'')];
+  if(k==='wing'&&a.shape==='sw')return['Wings that can swing!',`These wings move. Spread wide (${fmt(a.span,1)} m) they help at takeoff and landing. Folded back they help the plane go fast.${folded(a)?' Here they are folded back.':borrowed(a)?` This look-alike, the ${borrowed(a)}, has wings that stay still.`:''}`];
+  if(k==='tail'&&(/^(d|cd|stc|concorde)$/.test(a.shape)&&a.name!=='Boom Overture'||a.name==='Avro Vulcan'))return['The tail fin','The tail fin keeps the plane flying straight and helps it turn left and right. There is no flat tail at the back: flaps on the wings, or little wings near the nose, point the nose up and down.'];
   if(k==='tail')return heli(a)?['The tail rotor','Without this little rotor, the helicopter body would spin round the opposite way to the big rotor. It also steers left and right.']:
     ['The tail','The tail keeps the plane flying straight, like the feathers on an arrow. Its moving flaps point the nose up and down and left and right.'];
   if(k==='wing')return heli(a)?['The rotor blades',`The blades spin about ${a.span>15?'4 to 5':'5 to 6'} times every second. Their circle is ${fmt(a.span,1)} m wide: ${busN(a.span)}.`]:
     ['The wings',`As the plane rushes forward, the curved wings push air down and the air pushes the wings up: that is lift.${a.cat==='Historic'||a.shape==='biplane'?'':' Wings also hold most of the fuel.'} Tip to tip: ${fmt(a.span,1)} m, ${busN(a.span)}.`];
+  if(k==='sensor'&&/AEW/.test(a.cat))return['A giant radar on its back',`This plane is a flying lookout. Its big radar sends out radio waves and listens for the echoes, and can spot other planes up to ${fmt(a.radar)} km away.`];
+  if(k==='sensor'&&/^AH-64/.test(a.name))return['Radar on top of the rotor',`The round dome above the big rotor hides a radar. The helicopter can peek over a hill with just the dome showing, and spot things up to ${fmt(a.radar)} km away.`];
   if(k==='sensor')return['Radar in the nose',`The radar sends out invisible radio waves and listens for the echoes, a bit like a bat. It can spot other planes up to ${fmt(a.radar)} km away.`];
   if(k==='gear')return FIXED.test(a.name)?['Landing gear',`These wheels carry the whole ${it} on the ground and stay down all the time, even in the air.`]:['Landing gear',`The wheels carry the whole ${it} on the ground, ${fmt(a.mtow,1)} tonnes when full. After takeoff they fold away inside so the air flows smoothly.${real(a)?' Watch them tuck up in Play!':''}`];
   return['','']}
@@ -296,19 +344,20 @@ function hotspots(g,a){hsClear();if(mode!=='viewer')return;g.updateMatrixWorld(t
   const add=(k,v)=>{if(v)pts.push([k,v])};
   {const b=boxOf(meshes('cockpit'));add('cockpit',b&&b.getCenter(new T.Vector3()))}
   {const b=boxOf(meshes('engine'));if(b){const c=b.getCenter(new T.Vector3()),w=b.max.z-b.min.z;if(w>S.z*.25)c.z=b.max.z-Math.min(w*.12,S.x*.06);add('engine',c)}}
-  {const b=boxOf(meshes('tail'));add('tail',b?b.getCenter(new T.Vector3()):new T.Vector3(all.min.x+S.x*.07,all.min.y+S.y*.75,C.z))}
+  {const b=boxOf(meshes('tail'));add('tail',b?b.getCenter(new T.Vector3()):new T.Vector3(all.min.x+S.x*.07,all.min.y+S.y*(modelKey(a)==='b2'?.5:.75),C.z))}
   add('wing',heli(a)?new T.Vector3(C.x,all.max.y-S.y*.02,C.z+S.z*.3):new T.Vector3(C.x-S.x*.06,C.y,all.max.z-S.z*.18));
-  if(a.radar>0){const b=boxOf(meshes('sensor'));add('sensor',b?b.getCenter(new T.Vector3()):new T.Vector3(all.max.x-S.x*.04,C.y,C.z))}
+  if(a.radar>0){const b=/^AH-64/.test(a.name)?null:boxOf(meshes('sensor'));add('sensor',/^AH-64/.test(a.name)?new T.Vector3(C.x+S.x*.02,all.max.y-S.y*.03,C.z):b?b.getCenter(new T.Vector3()):new T.Vector3(all.max.x-S.x*.04,C.y,C.z))}
   if(a.name!=='Wright Flyer'&&g.userData.gear&&g.userData.gear.children.length){const b=new T.Box3().setFromObject(g.userData.gear);if(!b.isEmpty()){const c=b.getCenter(new T.Vector3());c.y=b.min.y+(b.max.y-b.min.y)*.35;add('gear',c)}}
+  const gearSet=new Set();if(g.userData.gear)g.userData.gear.traverse(o=>gearSet.add(o));
   const vis=[];g.traverse(o=>{if(!o.isMesh)return;let v=true;for(let p=o;p;p=p.parent)if(!p.visible){v=false;break}if(v&&!(o.material&&o.material.transparent))vis.push(o)});
-  pts.forEach(([k,p])=>{const[t,x]=hsInfo(k,a);if(!t)return;const el=document.createElement('button');el.type='button';el.className='hs'+(hsFound.has(a.id+k)?' found':'');el.dataset.k=k;
-    const fd=hsFound.has(a.id+k);el.setAttribute('aria-label',`${fd?'Secret found':'Secret'}: ${t}`);el.innerHTML=ic(fd?'check':HSI[k],'ico');view.append(el);HS.push({k,p,el,t,x,a,vis})});
+  pts.forEach(([k,p])=>{let[t,x]=hsInfo(k,a);const sb=borrowed(a)&&A.find(z=>z.name===stand(a));if(k==='engine'&&sb&&sb.eng!==a.eng)x+=` The real ${a.name} has ${a.eng}. This look-alike has ${sb.eng}.`;if(!t)return;const el=document.createElement('button');el.type='button';el.className='hs'+(hsFound.has(a.id+k)?' found':'');el.dataset.k=k;
+    const fd=hsFound.has(a.id+k);el.setAttribute('aria-label',`${fd?'Secret found':'Secret'}: ${t}`);el.innerHTML=ic(fd?'check':'plus','ico');view.append(el);HS.push({k,p,el,t,x,a,vis,all:vis,gear:gearSet})});
   hsCountDraw(a)}
-function hsCountDraw(a){const c=$('#hsCount');if(!c||!HS.length){if(c)c.hidden=true;return}const n=HS.filter(h=>hsFound.has(a.id+h.k)).length;c.hidden=false;
+function hsCountDraw(a){const c=$('#hsCount');if(!c||!HS.length){if(c)c.hidden=true;return}const n=HS.filter(h=>hsFound.has(a.id+h.k)).length;c.hidden=!n;
   c.innerHTML=n===HS.length?`${ic('trophy','ico ico-sm')}You found all ${n} secrets!`:`${ic('search','ico ico-sm')}Secrets found: <b>${n}</b> of ${HS.length}`;c.classList.toggle('done',n===HS.length)}
 function hsMove(t){if(!HS.length)return;const W=view.clientWidth,H=view.clientHeight,v=new T.Vector3(),off=vulOn||realOn;
   const chk=t-hsT>.25;if(chk)hsT=t;
-  HS.forEach(h=>{if(off){h.el.hidden=true;return}v.copy(h.p).project(cam);const hide=v.z>1||Math.abs(v.x)>.98||Math.abs(v.y)>.96;h.el.hidden=hide;if(hide)return;
+  HS.forEach(h=>{if(off||h.off){h.el.hidden=true;return}v.copy(h.p).project(cam);const hide=v.z>1||Math.abs(v.x)>.98||Math.abs(v.y)>.96;h.el.hidden=hide;if(hide)return;
     h.sx=(v.x+1)/2*W;h.sy=(1-v.y)/2*H;h.el.style.transform=`translate(${h.sx}px,${h.sy}px) translate(-50%,-50%)`;
     if(chk){const d=cam.position.distanceTo(h.p);ray.set(cam.position,h.p.clone().sub(cam.position).normalize());ray.far=d;const hit=ray.intersectObjects(h.vis,false)[0];h.el.classList.toggle('behind',!!hit&&hit.distance<d-Math.max(.25,d*.025))}});
   const p=$('#hsPop');if(p&&!p.hidden&&p._h){const h=p._h;if(h.el.hidden){p.hidden=true;return}const ph=p.offsetHeight,pw=p.offsetWidth,top=h.sy+26+ph<=H-6?h.sy+26:h.sy-26-ph>=6?h.sy-26-ph:Math.max(6,H-ph-6);p.style.transform=`translate(${Math.round(Math.min(Math.max(h.sx-pw/2,8),W-pw-8))}px,${Math.round(top)}px)`}}
@@ -328,7 +377,7 @@ const GQ=[
 let gqI=0,gqAns=null,gqScore=[0,0];
 function lookGuess(a){gqAns=null;drawGuess(a)}
 function drawGuess(a){const el=$('#lookGuess');if(!el)return;if(a.year>YEAR&&GQ[gqI%GQ.length].q.startsWith('When did'))gqI++;const g=GQ[gqI%GQ.length],ok=g.a(a);
-  el.innerHTML=`<div class="lg-h"><i aria-hidden="true">${ic('bulb')}</i><div><span class="eyebrow">Guess first</span><h3 id="lgQ" tabindex="-1">${g.q}</h3></div>${gqScore[1]?`<span class="lg-s">${gqScore[0]} of ${gqScore[1]} right</span>`:''}</div>
+  el.innerHTML=`<div class="lg-h"><i aria-hidden="true">${ic('bulb')}</i><div><span class="eyebrow">Guess first</span><h2 id="lgQ" tabindex="-1">${g.q}</h2></div>${gqScore[1]?`<span class="lg-s">${gqScore[0]} of ${gqScore[1]} right</span>`:''}</div>
     <div class="lg-o" role="group" aria-labelledby="lgQ">${g.o.map((o,i)=>`<button type="button" class="lg-b${gqAns==null?'':i===ok?' ok':i===gqAns?' no':''}" data-o="${i}"${gqAns==null?'':' disabled'}>${esc(o)}${gqAns!=null&&i===ok?ic('trophy','ico ico-sm'):''}</button>`).join('')}</div>
     ${gqAns==null?'':`<p class="lg-fb ${gqAns===ok?'ok':'no'}"><b>${gqAns===ok?'Yes, well done!':'Not quite!'}</b> ${esc(g.say(a))}</p><button type="button" class="btn btn-secondary btn-sm" id="lgNext">Ask me another${ic('right','ico ico-sm')}</button>`}`;
   el.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{gqAns=+b.dataset.o;gqScore[1]++;if(gqAns===ok)gqScore[0]++;drawGuess(a);say(`${gqAns===ok?'Yes, well done!':'Not quite!'} ${g.say(a)}`);$('#lgNext').focus()});
@@ -337,8 +386,8 @@ function drawGuess(a){const el=$('#lookGuess');if(!el)return;if(a.year>YEAR&&GQ[
 function explore(a){const el=$('#explore');if(!el)return;const o=A.filter(x=>x.id!==a.id),pickMin=(L,f)=>L.sort((x,y)=>f(x)-f(y))[0];
   const S=[['Faster than this',pickMin(o.filter(x=>x.speed>a.speed),x=>x.speed),x=>`${fmt(x.speed)} km/h`],['Heavier than this',pickMin(o.filter(x=>x.mtow>a.mtow),x=>x.mtow),x=>`${fmt(x.mtow,1)} tonnes`],
     ['Older than this',pickMin(o.filter(x=>x.year<a.year&&x.year<=YEAR),x=>-x.year),x=>`first flew ${x.year}`],['Same kind of plane',o.filter(x=>x.cat===a.cat).sort((x,y)=>Math.abs(x.year-a.year)-Math.abs(y.year-a.year))[0],x=>kindOf(x)],
-    ['Also from '+a.country,o.filter(x=>x.country===a.country&&x.cat!==a.cat)[0],x=>kindOf(x)]].filter(s=>s[1]);
-  el.innerHTML=`<div class="section-head"><div><h3>Where next?</h3><p class="section-sub">Follow a clue to another plane.</p></div></div><div class="ex">${S.map(([l,x,st])=>`<div class="ex-i"><span class="ex-l">${esc(l)}</span>${card(x,null,st(x))}</div>`).join('')}</div>`}
+    ['Also from '+a.country,o.filter(x=>x.country===a.country&&x.cat!==a.cat)[0],x=>kindOf(x)]].filter(s=>s[1]).slice(0,4);
+  el.innerHTML=`<div class="section-head"><div><h2 class="h3">Where next?</h2></div></div><div class="ex">${S.map(([l,x,st])=>`<div class="ex-i"><span class="ex-l">${esc(l)}</span>${card(x,null,st(x))}</div>`).join('')}</div>`}
 $('#explore').addEventListener('click',e=>{const c=e.target.closest('.pcard[data-id]');if(c)openPlane(byId(+c.dataset.id))});
 
 /* ---------- compare ---------- */
@@ -362,7 +411,7 @@ function person(){const g=new T.Group(),sk=flat(0xE0A877),sh=flat(0x1F6AD0),tr=f
   const t=new T.Mesh(new T.CylinderGeometry(.17,.2,.62,14),sh);t.position.y=1.24;g.add(t);
   [-.1,.1].forEach(z=>{const l=new T.Mesh(new T.CylinderGeometry(.075,.075,.9,10),tr);l.position.set(0,.45,z);g.add(l);
     const a=new T.Mesh(new T.CylinderGeometry(.05,.05,.6,8),sh);a.position.set(0,1.2,z*2.5);g.add(a)});return g}
-function compareScene(L){clear();shape(L);if(vulOn)setVul(true);pads=[];
+function compareScene(L){clear();shape(L);$('#cmpcredit').innerHTML=L.map(creditOf).join('<br>');if(vulOn)setVul(true);pads=[];
   const M=Math.max(...L.map(a=>Math.max(a.len,a.span)),12),k=14/M,gap=Math.max(2.5,M*k*.12);
   // each plane needs a circle as wide as its longest side so it can turn without touching its neighbour
   const r=L.map(a=>Math.max(a.len,a.span)*k/2*1.04),ref=Math.max(13*k/2,1.2),all=[...r,ref];
@@ -376,15 +425,14 @@ function compareScene(L){clear();shape(L);if(vulOn)setVul(true);pads=[];
   refTags.push({el:tg,pos:new T.Vector3(0,3.4*k+.5,sz.position.z)});
   const span=z-gap,R=span/2+Math.max(...r);studio(Math.max(30,R*1.6));shadowR=Math.min(60,R*1.1);
   const tall=Math.max(...L.map(a=>a.len*k*.3),2);orb.tgt.set(0,tall*.42,0);orb.tgt0.copy(orb.tgt);
-  orb.th=orb.th0=.04;orb.ph=orb.ph0=1.3;orb.yaw=YAW0;orb.d=orb.d0=Math.max(12,span*1.02+Math.max(...r)*.7);showReal(L)}
+  orb.th=orb.th0=.04;orb.ph=orb.ph0=1.3;orb.yaw=YAW0;orb.d=orb.d0=Math.max(12,span*1.02+Math.max(...r)*.7);showReal(L);ezCaps(L);models.forEach(lamps)}
 // tapping a plane's name tag flies the camera to it; Reset view goes back to the whole line-up
 view.addEventListener('click',e=>{const b=e.target.closest('.lbl[data-i]');if(!b||mode!=='compare')return;const g=models[+b.dataset.i];if(!g||!g.isObject3D)return;
   const box=new T.Box3().setFromObject(g),c=box.getCenter(new T.Vector3()),s=box.getSize(new T.Vector3());setSpin(false);orb.go={tgt:c,d:Math.max(4,Math.max(s.x,s.z,s.y*2)*1.7)}});
 // winner glow: a short pulse on the winner's parking ring
 function cheer(i){const p=pads[i];if(!p)return;p.userData.cheer=clock.getElapsedTime()}
-function compareInfo(L){showReal(L);hud(L.map(a=>a.name).join('  vs  '),'Parked side by side, all to the same scale. Drag to turn them; tap a name to zoom in.');cmpSlots(L);tabs();board(L)}
-function board(L){$('#bars').innerHTML=L.length<2?'<p class="note">Pick one more plane to compare.</p>':(cmpTab==='pro'?pro(L):easy(L))+`<p class="credit">${L.map(a=>realOn||!real(a)?credit(a):fgCredit(a)).join('<br>')}</p>`}
-$('#bars').addEventListener('click',e=>{const b=e.target.closest('[data-x]');if(!b)return;cmp=cmp.filter(x=>x!==+b.dataset.x);syncCmp();showCompare();renderList()});
+function compareInfo(L){showReal(L);hud('Compare planes',L.length<2?'Pick one more plane.':L.some(borrowed)?'Shown at their real length. Look-alikes are close, not exact. Drag to spin.':'These are their real sizes, side by side. Drag to spin them.');cmpSlots(L);tabs();board(L)}
+function board(L){$('#bars').innerHTML=L.length<2?'<p class="note">Pick one more plane to compare.</p>':cmpTab==='pro'?pro(L):easy(L);$('#cmpcredit').innerHTML=L.map(creditOf).join('<br>');if(models.length===L.length&&models.every((g,i)=>g.userData.a===L[i]))ezCaps(L)}
 
 /* ---------- simulation maths ---------- */
 const SLOW={prop1:[100,300],ww2:[160,400],ww2b:[180,1100],biplane:[40,30],uav:[140,500],tp:[190,1300],prop2:[140,900],glider:[180,600],tu95:[300,2500],b52:[290,2900],concorde:[400,3400],sr:[390,1800]};
@@ -420,7 +468,7 @@ function weak(a){const w=[];
   if(a.agil>=9)w.push('Strong dogfighter, but hard turning bleeds energy and makes it a slow target afterwards.');
   if(a.crew===1&&a.cat==='Fighter')w.push('One pilot: high workload when flying, sensing and fighting at once.');
   if(a.crew===0)w.push('Uncrewed: vulnerable to jamming or loss of the control or satellite link.');
-  if(a.cat==='Helicopter')w.push('Low and slow: exposed to shoulder-fired missiles, guns and a fragile tail rotor or rotor hub.');
+  if(a.cat==='Helicopter')w.push('Low and slow: exposed to shoulder-fired missiles, guns and a fragile '+(a.name==='Ka-52 Alligator'?'rotor hub.':'tail rotor or rotor hub.'));
   if(/Airliner|Regional|Transport|Tanker|AEW|Business/.test(a.cat))w.push('Large, slow and non-manoeuvring: defenceless against fighters or surface-to-air missiles without escort.');
   if(a.range<1500)w.push(`Short reach (~${fmt(a.range)} km): needs bases close to the fight or tanker support.`);
   if(a.speed>2000)w.push('Afterburner at high speed burns fuel very fast and lights up infrared sensors.');
@@ -432,8 +480,8 @@ const smokeM=new T.MeshBasicMaterial({color:0x777777,transparent:true,opacity:.5
 function boom(pos,size){const b=new T.Mesh(new T.SphereGeometry(1,16,12),new T.MeshBasicMaterial({color:0xff7a20,transparent:true}));b.position.copy(pos);b.userData.boom={t:0,size};world.add(b);return b}
 function missile(from,to,col){const m=new T.Mesh(new T.CylinderGeometry(.08,.08,1.2,6),new T.MeshBasicMaterial({color:col}));m.rotation.z=Math.PI/2;world.add(m);
   const geo=new T.BufferGeometry().setFromPoints([from.clone(),from.clone()]);const line=new T.Line(geo,new T.LineBasicMaterial({color:col,transparent:true,opacity:.7}));world.add(line);return{m,line,from:from.clone()}}
-function runSim(){setPause(false);const a=byId(+$('#sa').value),b=byId(+$('#sb').value),sc=$('#sc').value;if(a===b){$('#sb').value=REAL.find(x=>x.id!==a.id&&armed(x)).id;return runSim()}simSlots();renderList();showReal([a,b]);
-  $('#simcredit').innerHTML=[a,b].map(fgCredit).join('<br>');later([a,b],()=>simScene(a,b,sc))}
+function runSim(){if(!FIGHTS)$('#sc').value='takeoff';setPause(false);const a=byId(+$('#sa').value),b=byId(+$('#sb').value),sc=$('#sc').value;if(a===b){$('#sb').value=REAL.find(x=>x.id!==a.id&&armed(x)).id;return runSim()}simSlots();renderList();showReal([a,b]);
+  const cr=()=>$('#simcredit').innerHTML=[a,b].map(x=>badFG(x)?`${esc(x.name)}: simple shape made for this site.`:fgCredit(x)+inked(x)).join('<br>');cr();later([a,b],()=>{cr();simScene(a,b,sc)})}
 function simScene(a,b,sc){if(sc!=='vul'&&vulOn)setVul(false);clear();setSpin(false);const out=$('#result');simWin=null;
   if(sc==='takeoff')simTakeoff(a,b,out);else if(sc==='vul')simVul(a,b,out);else if(sc==='dogfight')simDog(a,b,out);else simBvr(a,b,out);askGuess(a,b,sc)}
 /* guess first: who will win? The animation waits at the start until the child picks */
@@ -544,7 +592,7 @@ $('#bPick').onclick=async()=>{const id=await pick('Pick a plane to look at',A,[s
 /* slots */
 const slot=(a,i,label,canX)=>a?`<div class="slotw"><button class="slot" data-slot="${i}" aria-label="${label}: ${esc(a.name)}. Change it" style="--sc:${SLOT[i]}"><span class="pcard-pic" data-st="${a.status}"><img alt="" src="${pic(a)}" width="360" height="220">${flyBadge(a)}</span><span class="slot-body"><span class="pcard-meta">${label}</span><span class="pcard-name">${esc(a.name)}</span><span class="change">${ic('swap','ico ico-sm')}Change</span></span></button>${canX?`<button class="x" data-x="${i}" aria-label="Remove ${esc(a.name)}">${ic('x')}</button>`:''}</div>`
   :`<div class="slotw"><button class="slot empty" data-slot="${i}"><i>${ic('plus')}</i><span>Add a plane<br><small>${label}</small></span></button></div>`;
-function cmpSlots(L){const n=Math.min(3,L.length+1);let h='';for(let i=0;i<n;i++)h+=(i?'<span class="vs" aria-hidden="true">vs</span>':'')+slot(L[i],i,i<2?`Plane ${i+1}`:L[2]?'Plane 3':'Plane 3 (if you like)',L.length>2||(L.length>1&&i>0));$('#cmpslots').innerHTML=h}
+function cmpSlots(L){$('#cmpslots').innerHTML=L.map((a,i)=>`<div class="cs-w" style="--sc:${SLOT[i]}"><button type="button" class="cs-b" data-slot="${i}" aria-label="Plane ${i+1}: ${esc(a.name)}. Change it"><img alt="" src="${pic(a)}" width="360" height="220"><span><b>${esc(a.name)}</b><small>${ic('swap','ico')}Change</small></span></button>${L.length>2?`<button type="button" class="cs-x" data-x="${i}" aria-label="Remove ${esc(a.name)}">${ic('x','ico ico-sm')}</button>`:''}</div>`).join('')+(L.length<3?`<button type="button" class="cs-add" data-slot="${L.length}">${ic('plus','ico ico-sm')}Add a plane</button>`:'')}
 $('#cmpslots').addEventListener('click',async e=>{const x=e.target.closest('[data-x]');if(x){cmp.splice(+x.dataset.x,1);syncCmp();showCompare();renderList();return}
   const s=e.target.closest('[data-slot]');if(!s)return;const i=+s.dataset.slot,id=await pick(cmp[i]!=null?`Swap ${byId(cmp[i]).name} for…`:'Pick a plane to compare',cmp[i]!=null?A:A.filter(a=>!cmp.includes(a.id)),cmp);
   if(id!=null){const j=cmp.indexOf(id);if(i<cmp.length){if(j>=0&&j!==i)[cmp[i],cmp[j]]=[cmp[j],cmp[i]];else cmp[i]=id}else if(j<0)cmp.push(id);cmp=cmp.slice(0,3);syncCmp();showCompare();renderList()}
@@ -558,8 +606,8 @@ $('#scen').addEventListener('click',e=>{const b=e.target.closest('[data-sc]');if
 
 /* ---------- comparisons: Easy (for kids) and Expert ---------- */
 let cmpTab='easy';
-function tabs(){[['#tEasy','easy'],['#tPro','pro']].forEach(([s,k])=>{$(s).classList.toggle('on',cmpTab===k);$(s).setAttribute('aria-pressed',cmpTab===k)})}
-$('#tEasy').onclick=()=>{cmpTab='easy';tabs();compareInfo(cmp.map(byId))};$('#tPro').onclick=()=>{cmpTab='pro';tabs();compareInfo(cmp.map(byId))};
+function tabs(){const p=cmpTab==='pro';$('#tEasy').hidden=!p;$('#tPro').hidden=p;$('#stage').classList.toggle('pro-on',p)}
+const setTab=t=>{cmpTab=t;tabs();compareInfo(cmp.map(byId));$('#hud').scrollIntoView({block:'center'});$('#ttl').focus({preventScroll:true})};$('#tEasy').onclick=()=>setTab('easy');$('#tPro').onclick=()=>setTab('pro');
 
 const half=x=>x>=10?Math.round(x):Math.round(x*2)/2;
 const an=w=>(/^[aeiou]/i.test(w)?'an ':'a ')+w;
@@ -586,39 +634,36 @@ const SV={ruler:a=>`${fmt(a.len,1)} m`,wings:a=>`${fmt(a.span,1)} m`,speed:a=>`$
   weight:a=>`${fmt(a.mtow,1)} t`,people:a=>fmt((a.crew||0)+(a.pax||0)),cake:a=>a.year>YEAR?'Not yet':String(a.year),swirl:a=>`${a.agil} / 10`,ghost:a=>`${stealthScore(a).toFixed(1)} / 10`,radar:a=>a.radar?`${fmt(a.radar)} km`:'None'};
 const BV={cake:a=>Math.max(0,YEAR-a.year)};                         // bar for "oldest" = years since first flight
 const NONE={radar:'None of them has a radar.',people:'None of them carries people: pilots fly them from the ground.'};
-const FUN={cake:1};                                                 // shown, but not counted in "who wins the most"
 const soon=a=>a.year>YEAR;
 function results(L){const mil=L.every(isMil);return QS.filter(q=>!q.mil||mil).map(q=>{const vals=L.map(q.v),top=Math.max(...vals);
   const none=(q.none&&q.none(L))||(NONE[q.e]&&top<=0&&NONE[q.e]),tie=!none&&vals.every(v=>v===top),win=L.map((a,i)=>!none&&!tie&&vals[i]===top);
   const raw=L.map(a=>Math.max(0,+(BV[q.e]||q.v)(a)||0)),bmx=Math.max(...raw),pos=raw.filter(v=>v>0),sq=pos.length>1&&bmx/Math.min(...pos)>20; // squeeze huge gaps so small ones still show
   return{q,none,tie,win,shared:win.filter(Boolean).length>1,sq,bar:raw.map(v=>bmx?(sq?Math.sqrt(v/bmx):v/bmx):0)}})}
-function scoreboard(L,R){const S=R.filter(r=>!r.q.fun&&!FUN[r.q.e]),w=L.map((a,i)=>S.filter(r=>r.win[i]).length),n=S.filter(r=>!r.none&&!r.tie).length,top=Math.max(...w),lead=n>0&&w.filter(x=>x===top).length===1;
-  const shared=S.some(r=>r.shared);
-  return`<section class="score" aria-labelledby="scH"><h3 id="scH">Who wins the most?</h3><div class="score-row" style="--n:${L.length}">${L.map((a,i)=>`<div class="sc${lead&&w[i]===top?' lead':''}" style="--sc:${SLOT[i]}">
-    <img alt="" src="${pic(a)}"><b>${esc(a.name)}</b><span class="sc-n">${n?`won <strong>${w[i]}</strong> of ${n} question${n===1?'':'s'}`:'no clear winners'}</span>${lead&&w[i]===top?`<span class="win">${ic('trophy')}Most wins</span>`:''}${soon(a)?'<span class="soon">Not built yet: guessed numbers</span>':''}</div>`).join('')}</div>
-    ${n&&!lead?'<p class="note">It’s level at the top!</p>':''}${shared?'<p class="note">When two planes share the top spot, both get the win.</p>':''}</section>`}
-let guesses={},gKey='';
 const wname=(L,win)=>{const n=L.filter((a,i)=>win[i]).map(a=>a.name);return n.length>1?n.slice(0,-1).join(', ')+' and '+n[n.length-1]:n[0]};
-function qcard(L,r,k,open){const{q,none,tie,win,shared,sq,bar}=r,g=guesses[q.e];
-  const head=`<div class="qc-h"><i aria-hidden="true">${ic(q.e)}</i><h4 id="qq${k}">${q.q}</h4>${FUN[q.e]?'<span class="fun">Just for fun</span>':''}</div>`;
-  if(!open)return`<article class="qc" data-q="${q.e}" aria-labelledby="qq${k}">${head}<p class="qc-ask">What do you think? Tap a plane.</p>
-    <div class="qc-opts" style="--n:${L.length}">${L.map((a,i)=>`<button type="button" class="qc-o" data-g="${q.e}" data-i="${i}" style="--sc:${SLOT[i]}"><img alt="" src="${pic(a)}"><b>${esc(a.name)}</b></button>`).join('')}</div>
-    <button type="button" class="qc-skip" data-g="${q.e}" data-i="-1">Just show me the answer</button></article>`;
-  const fb=typeof g==='number'&&!none&&!tie?(win[g]?`<p class="qc-fb ok">${ic('trophy')}You got it!</p>`:`<p class="qc-fb no">${ic('bulb')}Good guess! It’s the ${esc(wname(L,win))}.</p>`):'';
-  const rows=L.map((a,i)=>`<div class="qc-r${win[i]?' best':''}${soon(a)?' est':''}" style="--sc:${SLOT[i]}"><div class="qc-n"><b>${esc(a.name)}</b>${win[i]?`<span class="win">${ic('trophy')}${shared?'Shared win':'Winner'}</span>`:''}${g===i?'<span class="mine">Your guess</span>':''}</div>
-    <div class="qc-v"><b>${SV[q.e]?SV[q.e](a):''}</b><span class="bd-bar" aria-hidden="true"><i style="width:${bar[i]>0?Math.max(3,bar[i]*100).toFixed(1):0}%"></i></span></div><p class="say">${q.say(a)}</p></div>`).join('');
-  return`<article class="qc open" data-q="${q.e}" aria-labelledby="qq${k}" tabindex="-1">${head}${none?`<p class="qc-fb">${none}</p>`:tie?'<p class="qc-fb">It’s a tie!</p>':''}${fb}<div class="qc-rs">${rows}</div>${sq?'<small class="sq">Bars are squeezed so the small ones still show.</small>':''}</article>`}
-function easy(L){const R=results(L),key=L.map(a=>a.id).join();if(key!==gKey){gKey=key;guesses={}}
-  const open=R.map(r=>!!(r.none||r.tie||guesses[r.q.e]!=null||guesses.all)),done=open.every(Boolean);
-  const asked=R.filter(r=>typeof guesses[r.q.e]==='number'&&guesses[r.q.e]>=0&&!r.none&&!r.tie),right=asked.filter(r=>r.win[guesses[r.q.e]]).length;
-  return`<section class="quiz" aria-labelledby="qzH"><div class="qz-head"><i aria-hidden="true">${ic('bulb')}</i><div><h3 id="qzH" tabindex="-1">Guess first, then see!</h3><p>Tap the plane you think wins each question. The winner’s parking ring in the 3D view above lights up.${L.some(soon)?' Planes not built yet use guessed numbers (in italics).':''}</p></div>
-    <p class="qz-tally" aria-live="polite">${asked.length?`You got <b>${right}</b> of ${asked.length} right`:''}</p>${done?'':'<button class="btn btn-secondary btn-sm" type="button" data-all>Show all answers</button>'}</div>
-    <div class="qz">${R.map((r,k)=>qcard(L,r,k,open[k])).join('')}</div></section>
-    ${done?scoreboard(L,R):'<p class="note qz-wait">Answer every question to see who wins the most.</p>'}
-  <p class="note">One school bus is about 12 m long. One elephant weighs about 6 tonnes. Mount Everest is 8.85 km high. A car on the motorway goes about 120 km/h.</p>`}
-$('#bars').addEventListener('click',e=>{const all=e.target.closest('[data-all]');if(all){guesses.all=1;board(cmp.map(byId));$('#qzH').focus({preventScroll:true});return}
-  const b=e.target.closest('[data-g]');if(!b)return;const L=cmp.map(byId),qe=b.dataset.g,i=+b.dataset.i;guesses[qe]=i;board(L);
-  const r=results(L).find(x=>x.q.e===qe);if(r){r.win.forEach((w,j)=>w&&cheer(j));const ww=wname(L,r.win);say(r.none?r.none:r.tie?'It’s a tie!':(i>=0&&r.win[i]?'You got it! ':i>=0?'Good guess! ':'')+(ww?`The answer is the ${ww}.`:''))}const c=$(`#bars .qc[data-q="${qe}"]`);if(c)c.focus({preventScroll:true})});
+/* Easy: one question at a time, up to five, then a cheer */
+const EZ=['ruler','speed','weight','up','people','wings','globe'];
+let ez={key:'',i:0,g:null,right:0,asked:0};
+const ezQ=L=>{const R=results(L);return EZ.map(e=>R.find(r=>r.q.e===e)).filter(r=>r&&!r.none&&!r.tie).slice(0,5)};
+// the answer on each plane's name tag, also after the 3D view was rebuilt
+function ezCaps(L){const r=cmpTab!=='pro'&&ez.g!=null&&ez.key===L.map(a=>a.id).join()&&ezQ(L)[ez.i];models.forEach(g=>g.userData.cap=r?SV[r.q.e](g.userData.a):null)}
+function easy(L){const Q=ezQ(L),key=L.map(a=>a.id).join();if(key!==ez.key)ez={key,i:0,g:null,right:0,asked:0};
+  if(!Q.length)return'<section class="q1"><h2>These planes match in every way!</h2><p>Change one of them to play.</p></section>';
+  if(ez.i>=Q.length)return`<section class="q1 q1-end"><span class="q1-cup" aria-hidden="true">${ic('trophy')}</span><h2 id="q1H" tabindex="-1">${ez.asked?(ez.right===ez.asked?'You got them all right!':`You got ${ez.right} of ${ez.asked} right!`):'All done!'}</h2><p>Now try it with different planes.</p>
+    <button type="button" class="btn btn-primary btn-lg" data-ez="new">${ic('shuffle')}Surprise me</button><button type="button" class="btn btn-ghost" data-ez="again">Play again</button></section>`;
+  const r=Q[ez.i],{q,win,bar,shared,sq}=r,open=ez.g!=null,n=ez.i+1;
+  return`<section class="q1" aria-labelledby="q1H"><p class="q1-p"><span>Question ${n} of ${Q.length}</span>${Q.map((x,i)=>`<i aria-hidden="true" class="${i<ez.i?'on':i===ez.i?'now':''}"></i>`).join('')}</p>
+    <h2 id="q1H" tabindex="-1">${L.length===2&&PZQ[q.e]?PZQ[q.e]:q.q}</h2>
+    <p class="q1-s${open?(ez.g>=0&&win[ez.g]?' ok':''):''}">${!open?'Tap the one you think.':ez.g<0?'Here is the answer.':win[ez.g]?'You got it!':`Good try! It’s the ${esc(wname(L,win))}.`}</p>
+    <div class="q1-o">${L.map((a,i)=>`<button type="button" class="q1-b${open?(win[i]?' win':' lose'):''}" data-g="${i}" style="--sc:${SLOT[i]}"${open?' disabled':''}><img alt="" src="${pic(a)}" width="360" height="220"><span><b>${esc(a.name)}</b>${open?`<span class="q1-v">${SV[q.e](a)}${soon(a)?' (a guess)':''}</span><span class="bd-bar" aria-hidden="true"><i style="width:${bar[i]>0?Math.max(4,bar[i]*100).toFixed(1):0}%"></i></span>`:''}</span>${open&&win[i]?`<i class="q1-t" aria-label="${shared?'Shared winner':'Winner'}" role="img">${ic('trophy')}</i>`:''}</button>`).join('')}</div>
+    ${open?`<p class="q1-say">${(t=>t[0].toUpperCase()+t.slice(1))(q.say(L[win.indexOf(true)]))}.${sq?' <small>(The bars are squeezed so the small one still shows.)</small>':''}</p><button type="button" class="btn btn-primary btn-lg" data-ez="next">${n<Q.length?'Next question':'See how you did'}${ic('arrow')}</button>`:'<button type="button" class="qc-skip" data-ez="skip">Just show me</button>'}</section>`}
+$('#bars').addEventListener('click',e=>{const b=e.target.closest('[data-ez],[data-g]');if(!b)return;const L=cmp.map(byId),Q=ezQ(L),k=b.dataset.ez,live=models.length===L.length&&models.every((g,i)=>g.userData.a===L[i]);
+  if(k==='new'){cmp=surprise();syncCmp();showCompare();renderList();$('#hud').scrollIntoView({block:'center'});$('#q1H').focus({preventScroll:true});return}
+  if(k==='again'){ez.key='';board(L);ezCaps(L)}else if(k==='next'){ez.i++;ez.g=null;board(L);ezCaps(L);if(ez.i>=Q.length)say($('#q1H').textContent)}
+  else{const r=Q[ez.i],i=k==='skip'?-1:+b.dataset.g;ez.g=i;if(i>=0){ez.asked++;if(r.win[i])ez.right++}board(L);if(live){ezCaps(L);r.win.forEach((w,j)=>w&&cheer(j))}say(`${i<0?'':r.win[i]?'You got it! ':'Good try! '}The answer is the ${wname(L,r.win)}.`)}
+  $('#q1H').focus({preventScroll:true})});
+// two well-known planes that differ a lot, never the pair on screen
+const FAMOUS=['F-22 Raptor','Concorde','Airbus A380-800','SR-71 Blackbird','Spitfire','Boeing 747-400','AH-64E Apache','B-2 Spirit','An-225 Mriya','F-16 Block 70 Viper','Su-57 Felon','C-130J Super Hercules','P-51 Mustang','Douglas DC-3','A-10C Thunderbolt II'].map(n=>A.find(a=>a.name===n)).filter(Boolean);
+function surprise(){const L=FAMOUS.filter(a=>!cmp.includes(a.id)),x=L[Math.floor(Math.random()*L.length)],O=L.filter(a=>a!==x&&a.cat!==x.cat);return[x.id,O[Math.floor(Math.random()*O.length)].id]}
 /* Expert: every figure with units, best value per row marked */
 const H2H={};
 function proRows(L){const tk=L.map(takeoff),f1=(v,d=1)=>fmt(v,d),mil=L.some(isMil);
@@ -627,7 +672,7 @@ function proRows(L){const tk=L.map(takeoff),f1=(v,d=1)=>fmt(v,d),mil=L.some(isMi
    ['Performance'],['Top speed',a=>`${fmt(a.speed)} km/h (${fmt(a.speed/1.852)} kn)`,'hi',a=>a.speed],['Mach number (at 11 km)',a=>(a.speed/1062).toFixed(2),'hi',a=>a.speed],['Range',a=>`${fmt(a.range)} km (${fmt(a.range/1.852)} nmi)`,'hi',a=>a.range],['Service ceiling',a=>`${fmt(a.ceil*1000)} m (${fmt(a.ceil*3281)} ft)`,'hi',a=>a.ceil],
    ['Takeoff run, estimate',(a,i)=>tk[i].vert?'Vertical':`${fmt(tk[i].d)} m`,'lo0',(a,i)=>tk[i].vert?0:tk[i].d],['Lift-off speed, estimate',(a,i)=>tk[i].vert?'–':`${tk[i].v} km/h`,'lo',(a,i)=>tk[i].vert?0:tk[i].v],['Time to lift-off, estimate',(a,i)=>`${tk[i].t} s`,'lo',(a,i)=>tk[i].t]];
   if(mil)R.push(['Combat'],['Radar detection range',a=>a.radar?`${fmt(a.radar)} km`:'None','hi',a=>a.radar],['Longest air-to-air missile',a=>a.bvr?`${fmt(a.bvr)} km`:'None','hi',a=>a.bvr],['Frontal radar cross-section',a=>`${a.rcs} m²`,'lo',a=>a.rcs],['Stealth score',a=>`${stealthScore(a).toFixed(1)} / 10`,'hi',stealthScore],['Agility',a=>`${a.agil} / 10`,'hi',a=>a.agil],['Electronic warfare',a=>`${a.ew} / 10`,'hi',a=>a.ew]);
-  if(L.length===2&&armed(L[0])&&armed(L[1])){const [a,b]=L,p=pDog(a,b),key=a.id+'-'+b.id,r=H2H[key]||(H2H[key]=bvrSim(a,b,3000)),far=a.radar||b.radar||a.bvr||b.bvr;
+  if(FIGHTS&&L.length===2&&armed(L[0])&&armed(L[1])){const [a,b]=L,p=pDog(a,b),key=a.id+'-'+b.id,r=H2H[key]||(H2H[key]=bvrSim(a,b,3000)),far=a.radar||b.radar||a.bvr||b.bvr;
     R.push(['Head to head (scoring model)'],['Dogfight win chance',(x,i)=>`${Math.round((i?1-p:p)*100)}%`,'hi',(x,i)=>i?1-p:p],...(far?[['Long-range win chance',(x,i)=>r?`${Math.round((i?r.pB:r.pA)*100)}%`:'–','hi',(x,i)=>r?(i?r.pB:r.pA):0],['Detects the other at',(x,i)=>{const d=i?detect(b,a):detect(a,b);return d?`~${fmt(d)} km`:'By eye only'},'hi',(x,i)=>i?detect(b,a):detect(a,b)]]:[['Long-range fight',()=>'– (no radar or long-range missiles)']]));}
   return R}
 function pro(L){const R=proRows(L);
@@ -635,7 +680,7 @@ function pro(L){const R=proRows(L);
     if(!fn)return`<tr class="grp"><th colspan="${L.length+1}" scope="rowgroup">${lab}</th></tr>`;
     const v=val?L.map((a,i)=>+val(a,i)||0):null,best=v&&new Set(v).size>1?(dir==='lo0'?Math.min(...v):dir==='lo'?Math.min(...v.filter(x=>x>0)):Math.max(...v)):null;
     return`<tr><th scope="row">${lab}</th>${L.map((a,i)=>`<td class="${best!=null&&v[i]===best?'best':''}">${esc(fn(a,i))}</td>`).join('')}</tr>`}).join('')}</tbody></table></div>
-    <p class="foot"><span>“Top” marks the best figure in each row (the lowest for takeoff run, lift-off speed, time to lift-off and radar cross-section, where less is better). Approximate public figures; planned aircraft use announced targets. Mach is worked out from top speed at 11 km altitude, where sound travels at about 1,062 km/h. Takeoff figures are estimates at maximum weight. The head-to-head rows come from the same simple scoring model as the simulator, not from real combat data.</span><button class="btn btn-secondary btn-sm" id="csv">${ic('download','ico ico-sm')}Download this table (CSV)</button></p></div>`}
+    <p class="foot"><span>“Top” marks the best figure in each row (the lowest for takeoff run, lift-off speed, time to lift-off and radar cross-section, where less is better). Approximate public figures; planned aircraft use announced targets. Mach is worked out from top speed at 11 km altitude, where sound travels at about 1,062 km/h. Takeoff figures are estimates at maximum weight.${FIGHTS?' The head-to-head rows come from the same simple scoring model as the simulator, not from real combat data.':''}</span><button class="btn btn-secondary btn-sm" id="csv">${ic('download','ico ico-sm')}Download this table (CSV)</button></p></div>`}
 function csv(L){const R=proRows(L),q=s=>`"${String(s).replace(/"/g,'""')}"`;
   const rows=[['Figure',...L.map(a=>a.name)],...R.filter(r=>r[1]).map(([lab,fn])=>[lab,...L.map((a,i)=>fn(a,i))])].map(r=>r.map(q).join(',')).join('\r\n');
   const u=URL.createObjectURL(new Blob(['\ufeff'+rows],{type:'text/csv'})),x=document.createElement('a');x.href=u;x.download='hangar360-compare.csv';x.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}
@@ -692,11 +737,11 @@ function route(){const h=location.hash.slice(1),known=['viewer','compare','simul
   $('#run').hidden=$('#bPause').hidden=mode!=='simulate';if(mode==='simulate')$('#shape').hidden=true;
   hsClear();revealP=null;if(moved)showInfo.id=null;$('#guess').hidden=true;$('#dyk').hidden=mode!=='viewer';$('#result').classList.remove('veiled');
   $$('header nav a').forEach(a=>a.dataset.m===mode?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));$$('.pane').forEach(p=>p.hidden=p.id!=='p-'+mode);
-  setVul(false);realOn=ext;
-  if(mode==='viewer'){setSpin(!reduce);showViewer()}else if(mode==='compare'){if(cmp.length<2){cmp=[sel,A.findIndex(a=>a.name.startsWith('F-35A')),A.findIndex(a=>a.name.startsWith('Su-57'))].filter((v,i,s)=>s.indexOf(v)===i).slice(0,3)}syncCmp();showCompare();setSpin(!reduce)}
+  setVul(false);realOn=ext;$('#bMore').hidden=mode==='simulate';$('#tools').setAttribute('aria-label',mode==='simulate'?'Game buttons':'Cockpit switches');setMore(false);if(mode!=='viewer'){$('#paint').hidden=true;$('#bFight').hidden=true}
+  if(mode==='viewer'){setSpin(!reduce);showViewer()}else if(mode==='compare'){if(cmp.length<2){const n=x=>A.findIndex(a=>a.name===x);cmp=[sel,n(byId(sel).name==='Concorde'?'F-22 Raptor':'Concorde')]}syncCmp();showCompare();setSpin(!reduce)}
   else{const id=n=>A.findIndex(a=>a.name===n);if(!$('#sa').dataset.set){$('#sa').value=real(byId(sel))?sel:id('F-22 Raptor');$('#sa').dataset.set=1}
     if(!$('#sb').dataset.set||$('#sa').value==$('#sb').value){$('#sb').value=+$('#sa').value===id('Su-57 Felon')?id('F-22 Raptor'):id('Su-57 Felon');$('#sb').dataset.set=1}runSim()}
   legend();renderList();if(moved)$('#ttl').focus({preventScroll:true})}
-$('.skip').onclick=e=>{e.preventDefault();const h=$(mode==='home'?'#potdName':'#ttl');h.focus()};
+$('.skip').onclick=e=>{e.preventDefault();const h=$(mode==='home'?'#homeT':'#ttl');h.focus()};
 addEventListener('hashchange',route);resize();route();loop();
 }

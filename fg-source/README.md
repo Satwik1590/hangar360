@@ -51,17 +51,14 @@ added: `Aircraft/MiG-15/Models/Instruments/Canopy/` and `Aircraft/p51d/Models/Co
 
 ## Pictures (`../thumbs/`)
 
-Planes with a FlightGear model show a snapshot of that model, `../thumbs/<id>.webp` (720x440, transparent).
-`make-thumbs.html` renders them: run `python thumbserver.py` (in this folder; it serves the site folder on
+Every plane shows a snapshot of a 3D model, `../thumbs/<id>.webp` (720x440, transparent).
+Planes without a model of their own borrow the closest one of the same kind (`../standin.js`), and many are repainted
+in made-up colours (`../paint.js`); the Wright Flyer is built in `../model.js`.
+`make-thumbs.html` renders the pictures: run `python thumbserver.py` (in this folder; it serves the site folder on
 http://127.0.0.1:8766/, accepts `POST /save/<id>.webp` and writes the body, a `data:image/webp;base64,...` string,
 into `../thumbs/`), open http://127.0.0.1:8766/fg-source/make-thumbs.html and wait until the tab title says `done`.
 Add `?only=12,40` to redo some ids.
 These pictures are snapshots of the GPL / CC BY models and are under the same licence and credits as each model, as
 listed in `../fg/CREDITS.html`.
-
-All other planes use this site's own side-view drawings, `../thumbs/<id>.svg`, made by `profiles.js` from the
-figures in `../data.js` and the shape table in `../model.js`: run `node profiles.js` (or `node profiles.js 12 40`).
-Planned aircraft are drawn as blueprints. It also writes `../thumbs/geo.js`, which the site no longer loads.
-No FlightGear or Sketchfab artwork is used in the drawings.
 
 After changing pictures, bump the `?v=` number in `pic()` in `../app.js` so browsers fetch the new files.
