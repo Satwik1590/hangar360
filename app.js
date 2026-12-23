@@ -184,11 +184,11 @@ $('#bLight').onclick=()=>{lightsOn=!lightsOn;$('#bLight').setAttribute('aria-pre
 function switches(L){const off=realOn||mode==='simulate';$('#bGear').hidden=off||L.every(noGear);$('#bLight').hidden=off||!L.some(lit)}
 $('#bReset').onclick=()=>{orb.go=null;if(mode==='compare'){orb.th=orb.th0;orb.ph=orb.ph0;orb.yaw=YAW0;orb.tgt.copy(orb.tgt0);orb.d=orb.d0;setSpin(false);return}orb.th=.9;orb.ph=1.22;orb.d=orb.d0||17;setSpin(true)};
 /* real models: one Sketchfab viewer per aircraft, only reloaded when the selection changes */
-/* Sketchfab (another company) loads by itself in Look around, and in Compare when asked for; "Stop loading" at the bottom of the page turns it off, kept in this browser only */
+/* Sketchfab (another company) loads by itself in Look around only; "Stop loading" at the bottom of the page turns it off, kept in this browser only */
 const EXT='h360-sketchfab';let ext=true;try{ext=localStorage.getItem(EXT)!=='0'}catch(e){}
-function setExt(v){ext=v;try{v?localStorage.removeItem(EXT):localStorage.setItem(EXT,'0')}catch(e){}if(v){want.viewer=true;if(mode==='compare')want.compare=true;setVul(false)}else want.viewer=want.compare=false;$('#extOff').hidden=!v;rerender();renderList()}
-// Look around starts photo-real; Compare starts with our own models, which share one true scale. Each page remembers its own switch
-const want={viewer:true,compare:false};
+function setExt(v){ext=v;try{v?localStorage.removeItem(EXT):localStorage.setItem(EXT,'0')}catch(e){}want.viewer=v;if(v)setVul(false);$('#extOff').hidden=!v;rerender();renderList()}
+// Only Look around has photo-real models. Compare always uses our own: they share one true scale, and two Sketchfab viewers at once were too slow
+const want={viewer:true};
 // Our own model shows at once while the photo-real one loads unseen behind it. realOn = photo-real is what you see now
 let realOn=false;const SF='https://sketchfab.com',load={n:0,ok:new Set,all:0,held:false,busy:false,late:false,slow:0,go:false}; // go = our own model is on screen, so the photo-real download may start
 const wanted=()=>ext&&!!want[mode],keyOf=L=>L.map(a=>a.id).join(),loaded=L=>wanted()&&$('#real').dataset.k===keyOf(L)&&load.ok.size===load.all&&!load.held;
@@ -206,15 +206,15 @@ addEventListener('message',e=>{const d=e.data;if(e.origin!==SF||!d||typeof d.ins
 function swapIn(n,asked){if(n!==load.n||realOn||!wanted())return;
   if(!asked&&load.busy){load.held=true;showReal(cur());return}
   if(!asked&&dragging()){setTimeout(()=>swapIn(n),800);return}
-  load.held=false;realOn=true;hsClear();dropTags();if(mode==='viewer'){const a=byId(sel);showReal([a]);drawPaint(a);$('#credit').innerHTML=creditOf(a)}else{const L=cur();showReal(L);$('#sub').textContent='Drag each plane to spin it.';$('#cmpcredit').innerHTML=L.map(creditOf).join('<br>')}}
+  load.held=false;realOn=true;hsClear();dropTags();const a=byId(sel);showReal([a]);drawPaint(a);$('#credit').innerHTML=creditOf(a)}
 function showReal(L){const go=wanted()&&mode!=='simulate',R=$('#real');if(go&&(load.go||R.dataset.k===keyOf(L)))fill(R,L);else if(R.dataset.k!==''){R.innerHTML='';R.dataset.k='';load.n++;load.held=load.late=load.busy=false}
-  realOn=go&&realOn&&loaded(L);const on=realOn,s=L.length>1?'s':'';R.hidden=!go;R.inert=!on;R.classList.toggle('wait',go&&!on);
+  realOn=go&&realOn&&loaded(L);const on=realOn;R.hidden=!go;R.inert=!on;R.classList.toggle('wait',go&&!on);
   view.classList.toggle('realon',on);$('#stage').classList.toggle('realon',on);$('#simctl').hidden=mode!=='simulate';view.classList.toggle('multi',on&&L.length>1);
-  const rn=$('#realNote'),t=!go?'':on?(mode==='compare'?'Each plane fills its own box here, so sizes don’t match. Use our 3D models to see them side by side at true size.':'Want to paint it and find its secrets? Use our 3D model.')
-    :load.held?`The photo-real model${s} ${s?'are':'is'} ready!`:load.late?`The photo-real model${s} ${s?'are':'is'} taking a while. Keep exploring ${s?'these':'this one'}.`:`Loading the photo-real model${s}. Explore ${s?'these':'this one'} while you wait.`;
+  const rn=$('#realNote'),t=!go?'':on?'Want to paint it and find its secrets? Use our 3D model.'
+    :load.held?'The photo-real model is ready!':load.late?'The photo-real model is taking a while. Keep exploring this one.':'Loading the photo-real model. Explore this one while you wait.';
   rn.hidden=!t;if(rn.textContent!==t)rn.textContent=t;
   $('#bMore').hidden=on||mode==='simulate';
-  $('#bReal').hidden=mode==='simulate';$('#bReal').querySelector('span').textContent=on?`Use our 3D model${s}`:load.held&&go?`Show photo-real model${s}`:go?`Stay with our model${s}`:`Photo-real model${s}`;$('#bReal').classList.toggle('on',on);if(on)$('#shape').hidden=true;$('#bSpin').hidden=$('#bReset').hidden=on;switches(L)}
+  $('#bReal').hidden=mode!=='viewer';$('#bReal').querySelector('span').textContent=on?'Use our 3D model':load.held&&go?'Show photo-real model':go?'Stay with our model':'Photo-real model';$('#bReal').classList.toggle('on',on);if(on)$('#shape').hidden=true;$('#bSpin').hidden=$('#bReset').hidden=on;switches(L)}
 const fgCredit=a=>{const f=FGMAP[a.name];return f?`${f.n?`<b>${esc(f.n)}</b> `:''}${esc(a.name)} 3D model: <a href="${f.url}" target="_blank" rel="noopener">FlightGear</a> aircraft by ${esc(f.by)}, ${f.lic} (<a href="fg/CREDITS.html" target="_blank">credits and licence</a>).`:''};
 const credit=a=>{const m=MD[a.name];return`${m.n?`<b>${esc(m.n)}</b> `:''}${esc(a.name)} model: <a href="https://sketchfab.com/models/${m.u}" target="_blank" rel="noopener">${esc(m.t)}</a> by ${esc(m.by)}, on Sketchfab.`};
 const folded=a=>!badFG(a)&&modelKey(a)==='b1b'; // swing-wing planes shown with the wings back
