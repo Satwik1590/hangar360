@@ -111,7 +111,7 @@ $('#hk').addEventListener('click',e=>{const b=e.target.closest('[data-cat]');if(
 /* rails */
 const by=(k,d=-1)=>(x,y)=>d*(x[k]-y[k]);
 const RAILS=[
- {t:'You can fly these',s:'Tap one to race it down the runway.',i:'plane',c:['var(--go-50)','var(--go-600)'],list:REAL,stat:a=>a.status==='A'?'Flying today':a.status==='R'?`Retired, from ${a.year}`:'Coming soon',fly:1},
+ {t:'You can play these',s:'Tap one to race it down the runway.',i:'plane',c:['var(--go-50)','var(--go-600)'],list:REAL,stat:a=>a.status==='A'?'Flying today':a.status==='R'?`Retired, from ${a.year}`:'Coming soon',fly:1},
  {t:'The biggest',s:'The heaviest planes ever built, when full.',i:'weight',c:['var(--sun-50)','var(--sun-700)'],list:[...A].sort(by('mtow')).slice(0,12),stat:a=>`Heavy as ${fmt(Math.round(a.mtow/6))} elephants`},
  {t:'The fastest',s:'Zoom! These go faster than sound.',i:'bolt',c:['var(--sky-50)','var(--sky-600)'],list:[...A].sort(by('speed')).slice(0,12),stat:a=>`${Math.round(a.speed/120)}× faster than a car`},
  {t:'Planes from long ago',s:'Where it all began.',i:'clock',c:['var(--sun-50)','var(--sun-700)'],list:A.filter(a=>a.year<=YEAR).sort(by('year',1)).slice(0,12),stat:a=>`First flew ${a.year}`},
@@ -210,7 +210,7 @@ function swapIn(n,asked){if(n!==load.n||realOn||!wanted())return;
 function showReal(L){const go=wanted()&&mode!=='simulate',R=$('#real');if(go&&(load.go||R.dataset.k===keyOf(L)))fill(R,L);else if(R.dataset.k!==''){R.innerHTML='';R.dataset.k='';load.n++;load.held=load.late=load.busy=false}
   realOn=go&&realOn&&loaded(L);const on=realOn;R.hidden=!go;R.inert=!on;R.classList.toggle('wait',go&&!on);
   view.classList.toggle('realon',on);$('#stage').classList.toggle('realon',on);$('#simctl').hidden=mode!=='simulate';view.classList.toggle('multi',on&&L.length>1);
-  const rn=$('#realNote'),t=!go?'':on?'Want to paint it and find its secrets? Use our 3D model.'
+  const rn=$('#realNote'),t=!go?'':on?(trivia(L[0]).length?'Want to paint it and find its secrets? Use our 3D model.':'Want to paint it? Use our 3D model.')
     :load.held?'The photo-real model is ready!':load.late?'The photo-real model is taking a while. Keep exploring this one.':'Loading the photo-real model. Explore this one while you wait.';
   rn.hidden=!t;if(rn.textContent!==t)rn.textContent=t;
   $('#bMore').hidden=on||mode==='simulate';
@@ -336,51 +336,30 @@ function drawDyk(){const el=$('#dyk');if(!el)return;if(!dykL.length||mode!=='vie
 let HS=[],hsFound=new Set(),hsT=0;const ray=new T.Raycaster();
 function hsClear(){HS.forEach(h=>h.el.remove());HS=[];const p=$('#hsPop');if(p)p.hidden=true;const c=$('#hsCount');if(c)c.hidden=true}
 const FIXED=/^(Cessna 172 Skyhawk|AH-64E Apache|UH-60 Black Hawk|Bayraktar TB2)$/;
-const civil0=a=>/Airliner|Regional|Business|General/.test(a.cat);
-function hsInfo(k,a){const n=a.eng,s=n===1?'':'s',crew=a.crew,it=heli(a)?'helicopter':'plane';
-  if(k==='cockpit'&&a.name==='Wright Flyer')return['The pilot lay down here!','There was no cockpit at all: the pilot lay flat on the bottom wing, out in the wind, and steered by moving his hips.'];
-  if(k==='cockpit'&&crew>2&&!a.pax)return[`${crew} crew on board`,`The pilots sit behind the front windows. The other ${crew-2} crew work in the cabin behind them.`];
-  if(k==='cockpit'&&civil0(a)&&!a.pax)return['The pilot sits up front','The pilot flies from the cockpit, looking out through the front windows.'];
-  if(k==='cockpit'&&/^X-59/.test(a.name))return['A pilot with no front window','The nose is so long that the pilot cannot see past it. A camera and a screen show what is ahead.'];
-  if(k==='cockpit'&&crew>0&&!a.pax&&!heli(a)&&/Bomber|Transport|Tanker|AEW/.test(a.cat))return[crew===1?'One pilot sits here':`${crew} crew sit up front`,'The pilots sit behind the front windows and fly the plane from there.'];
-  if(k==='cockpit')return crew===0?['No pilot in here!','This is where its cameras and computers sit. People fly it by remote control from the ground.']:
-    [crew===1?'One pilot sits here':`${crew} crew sit up front`,a.pax?`The pilots fly from the cockpit at the front. Behind them, up to ${fmt(a.pax)} passengers ride in the cabin.`:heli(a)?'The pilots sit behind the big front windows so they can see the ground below while they hover.':`The pilot${crew>1?'s':''} sit${crew>1?'':'s'} under the clear canopy, which gives a view all around, even behind.`];
-  if(k==='engine')return heli(a)?[`${n} engine${s}`,'The engines turn the big rotor on top. Its blades are thin wings that spin round and round to lift the helicopter.']:
-    isProp(a)?[`${n} engine${s} and propeller${s}`,`The engine${s} spin${n===1?'s':''} the propeller${s}, which ${/^(biplane|uav)$/.test(a.shape)?`push${n===1?'es':''} the plane from behind`:`pull${n===1?'s':''} the plane through the air`} like a giant fan.`]:
-    [`${n} jet engine${s}`,`A jet engine sucks air in at the front, squeezes it, burns fuel in it and blasts it out of the back. That push moves the plane forward.${FIGHTS&&isMil(a)?' The hot exhaust is what heat-seeking missiles follow.':''}`];
-  if(k==='tail'&&a.name==='Ka-52 Alligator')return['A tail with no rotor','The real Ka-52 has no tail rotor. It has two big rotors, one above the other, that turn opposite ways, so it does not spin round.'+(borrowed(a)?' This look-alike has a little rotor on its tail.':'')];
-  if(k==='tail'&&modelKey(a)==='b2')return['Look, no tail!',`This kind of plane is one big wing. Flaps along the back edge of the wing steer it.${a.name==='JetZero Z4'?' The real Z4 also has two small fins at the back.':''}`];
-  if(k==='tail'&&a.name==='J-36 (6th gen)')return['The real one has no tail','Flaps on the edge of its wings steer it.'+(borrowed(a)?' This look-alike still has tail fins.':'')];
-  if(k==='wing'&&a.shape==='sw')return['Wings that can swing!',`These wings move. Spread wide (${fmt(a.span,1)} m) they help at takeoff and landing. Folded back they help the plane go fast.${folded(a)?' Here they are folded back.':borrowed(a)?` This look-alike, the ${borrowed(a)}, has wings that stay still.`:''}`];
-  if(k==='tail'&&(/^(d|cd|stc|concorde)$/.test(a.shape)&&a.name!=='Boom Overture'||a.name==='Avro Vulcan'))return['The tail fin','The tail fin keeps the plane flying straight and helps it turn left and right. There is no flat tail at the back: flaps on the wings, or little wings near the nose, point the nose up and down.'];
-  if(k==='tail')return heli(a)?['The tail rotor','Without this little rotor, the helicopter body would spin round the opposite way to the big rotor. It also steers left and right.']:
-    ['The tail','The tail keeps the plane flying straight, like the feathers on an arrow. Its moving flaps point the nose up and down and left and right.'];
-  if(k==='wing')return heli(a)?['The rotor blades',`The blades spin about ${a.span>15?'4 to 5':'5 to 6'} times every second. Their circle is ${fmt(a.span,1)} m wide: ${busN(a.span)}.`]:
-    ['The wings',`As the plane rushes forward, the curved wings push air down and the air pushes the wings up: that is lift.${a.cat==='Historic'||a.shape==='biplane'?'':' Wings also hold most of the fuel.'} Tip to tip: ${fmt(a.span,1)} m, ${busN(a.span)}.`];
-  if(k==='sensor'&&/AEW/.test(a.cat))return['A giant radar on its back',`This plane is a flying lookout. Its big radar sends out radio waves and listens for the echoes, and can spot other planes up to ${fmt(a.radar)} km away.`];
-  if(k==='sensor'&&/^AH-64/.test(a.name))return['Radar on top of the rotor',`The round dome above the big rotor hides a radar. The helicopter can peek over a hill with just the dome showing, and spot things up to ${fmt(a.radar)} km away.`];
-  if(k==='sensor')return['Radar in the nose',`The radar sends out invisible radio waves and listens for the echoes, a bit like a bat. It can spot other planes up to ${fmt(a.radar)} km away.`];
-  if(k==='gear')return FIXED.test(a.name)?['Landing gear',`These wheels carry the whole ${it} on the ground and stay down all the time, even in the air.`]:['Landing gear',`The wheels carry the whole ${it} on the ground, ${fmt(a.mtow,1)} tonnes when full. After takeoff they fold away inside so the air flows smoothly.${real(a)?' Watch them tuck up in Play!':''}`];
-  return['','']}
-const HSI={cockpit:'pilot',engine:'engine',tail:'tail',wing:'wings',sensor:'radar',gear:'wheel'};
-function hotspots(g,a){hsClear();if(mode!=='viewer')return;g.updateMatrixWorld(true);
+// what the spots say: checked facts about this one plane (trivia.js, made by _trivia/build.mjs). A plane without facts has no spots
+const trivia=a=>(window.TRIVIA||{})[a.name]||[];
+function hotspots(g,a){hsClear();const facts=trivia(a);if(mode!=='viewer'||!facts.length)return;g.updateMatrixWorld(true);
   const P=g.userData.parts,all=new T.Box3().setFromObject(g),S=all.getSize(new T.Vector3()),C=all.getCenter(new T.Vector3());
   const boxOf=arr=>{const b=new T.Box3();arr.forEach(o=>{if(!o.geometry)return;if(!o.geometry.boundingBox)o.geometry.computeBoundingBox();b.union(o.geometry.boundingBox.clone().applyMatrix4(o.matrixWorld))});return b.isEmpty()?null:b};
   const meshes=k=>(P[k]||[]).filter(o=>o.isMesh),pts=[];
   const add=(k,v)=>{if(v)pts.push([k,v])};
   {const b=boxOf(meshes('cockpit'));add('cockpit',b&&b.getCenter(new T.Vector3()))}
   {const b=boxOf(meshes('engine'));if(b){const c=b.getCenter(new T.Vector3()),w=b.max.z-b.min.z;if(w>S.z*.25)c.z=b.max.z-Math.min(w*.12,S.x*.06);add('engine',c)}}
-  {const b=boxOf(meshes('tail'));add('tail',b?b.getCenter(new T.Vector3()):new T.Vector3(all.min.x+S.x*.07,all.min.y+S.y*(modelKey(a)==='b2'?.5:.75),C.z))}
+  {const b=heli(a)?null:boxOf(meshes('tail'));add('tail',b?b.getCenter(new T.Vector3()):new T.Vector3(all.min.x+S.x*.07,all.min.y+S.y*(modelKey(a)==='b2'?.5:heli(a)?.68:.75),C.z))}
   add('wing',heli(a)?new T.Vector3(C.x,all.max.y-S.y*.02,C.z+S.z*.3):new T.Vector3(C.x-S.x*.06,C.y,all.max.z-S.z*.18));
   if(a.radar>0){const b=/^AH-64/.test(a.name)?null:boxOf(meshes('sensor'));add('sensor',/^AH-64/.test(a.name)?new T.Vector3(C.x+S.x*.02,all.max.y-S.y*.03,C.z):b?b.getCenter(new T.Vector3()):new T.Vector3(all.max.x-S.x*.04,C.y,C.z))}
   if(a.name!=='Wright Flyer'&&g.userData.gear&&g.userData.gear.children.length){const b=new T.Box3().setFromObject(g.userData.gear);if(!b.isEmpty()){const c=b.getCenter(new T.Vector3());c.y=b.min.y+(b.max.y-b.min.y)*.35;add('gear',c)}}
   const gearSet=new Set();if(g.userData.gear)g.userData.gear.traverse(o=>gearSet.add(o));
   const vis=[];g.traverse(o=>{if(!o.isMesh)return;let v=true;for(let p=o;p;p=p.parent)if(!p.visible){v=false;break}if(v&&!(o.material&&o.material.transparent))vis.push(o)});
-  pts.forEach(([k,p])=>{let[t,x]=hsInfo(k,a);const sb=borrowed(a)&&A.find(z=>z.name===stand(a));if(k==='engine'&&sb&&sb.eng!==a.eng)x+=` The real ${a.name} has ${a.eng}. This look-alike has ${sb.eng}.`;if(!t)return;const el=document.createElement('button');el.type='button';el.className='hs'+(hsFound.has(a.id+k)?' found':'');el.dataset.k=k;
-    const fd=hsFound.has(a.id+k);el.setAttribute('aria-label',`${fd?'Secret found':'Secret'}: ${t}`);el.innerHTML=ic(fd?'check':'plus','ico');view.append(el);HS.push({k,p,el,t,x,a,vis,all:vis,gear:gearSet})});
+  // facts about the whole plane sit on the skin of the body, as far as possible from the other spots
+  const skin=f=>{const x=C.x+S.x*f,top=heli(a)?new T.Vector3(x,C.y-S.y*.1,all.max.z+5):new T.Vector3(x,all.max.y+5,C.z);ray.set(top,heli(a)?new T.Vector3(0,0,-1):new T.Vector3(0,-1,0));ray.far=1/0;const h=ray.intersectObjects(vis,false)[0];const q=h?h.point.clone():new T.Vector3(x,C.y,C.z);if(h)heli(a)?q.z+=.08:q.y+=.08;return q};
+  const at=new Map(pts),spot=facts.map(([k])=>{const p=at.get(k);at.delete(k);return p}),free=[.27,.12,-.05,-.2,-.32].map(skin);
+  spot.forEach((p,n)=>{if(p)return;const used=spot.filter(Boolean),gap=q=>Math.min(9,...used.map(u=>u.distanceTo(q)));free.sort((x,y)=>gap(y)-gap(x));spot[n]=free.shift()});
+  facts.forEach(([k,t,x],n)=>{const id=a.id+':'+n,p=spot[n],fd=hsFound.has(id),el=document.createElement('button');el.type='button';el.className='hs'+(fd?' found':'');el.dataset.k=k;
+    el.setAttribute('aria-label',`${fd?'Secret found':'Secret'}: ${t}`);el.innerHTML=ic(fd?'check':'plus','ico');view.append(el);HS.push({k,id,p,el,t,x,a,vis,all:vis,gear:gearSet})});
   hsCountDraw(a)}
-function hsCountDraw(a){const c=$('#hsCount');if(!c||!HS.length){if(c)c.hidden=true;return}const n=HS.filter(h=>hsFound.has(a.id+h.k)).length;c.hidden=!n;
-  c.innerHTML=n===HS.length?`${ic('trophy','ico ico-sm')}You found all ${n} secrets!`:`${ic('search','ico ico-sm')}Secrets found: <b>${n}</b> of ${HS.length}`;c.classList.toggle('done',n===HS.length)}
+function hsCountDraw(a){const c=$('#hsCount');if(!c||!HS.length){if(c)c.hidden=true;return}const n=HS.filter(h=>hsFound.has(h.id)).length;c.hidden=!n;
+  c.innerHTML=n===HS.length?`${ic('trophy','ico ico-sm')}${n===1?'You found the secret!':`You found all ${n} secrets!`}`:`${ic('search','ico ico-sm')}Secrets found: <b>${n}</b> of ${HS.length}`;c.classList.toggle('done',n===HS.length)}
 function hsMove(t){if(!HS.length)return;const W=view.clientWidth,H=view.clientHeight,v=new T.Vector3(),off=vulOn||realOn;
   const chk=t-hsT>.25;if(chk)hsT=t;
   HS.forEach(h=>{if(off||h.off){h.el.hidden=true;return}v.copy(h.p).project(cam);const hide=v.z>1||Math.abs(v.x)>.98||Math.abs(v.y)>.96;h.el.hidden=hide;if(hide)return;
@@ -388,8 +367,8 @@ function hsMove(t){if(!HS.length)return;const W=view.clientWidth,H=view.clientHe
     if(chk){const d=cam.position.distanceTo(h.p);ray.set(cam.position,h.p.clone().sub(cam.position).normalize());ray.far=d;const hit=ray.intersectObjects(h.vis,false)[0];h.el.classList.toggle('behind',!!hit&&hit.distance<d-Math.max(.25,d*.025))}});
   const p=$('#hsPop');if(p&&!p.hidden&&p._h){const h=p._h;if(h.el.hidden){p.hidden=true;return}const ph=p.offsetHeight,pw=p.offsetWidth,top=h.sy+26+ph<=H-6?h.sy+26:h.sy-26-ph>=6?h.sy-26-ph:Math.max(6,H-ph-6);p.style.transform=`translate(${Math.round(Math.min(Math.max(h.sx-pw/2,8),W-pw-8))}px,${Math.round(top)}px)`}}
 view.addEventListener('click',e=>{const b=e.target.closest('.hs');const p=$('#hsPop');if(!b){if(p&&!e.target.closest('#hsPop'))p.hidden=true;return}
-  const h=HS.find(x=>x.el===b);if(!h)return;setSpin(false);hsFound.add(h.a.id+h.k);b.classList.add('found');b.innerHTML=ic('check','ico');b.setAttribute('aria-label',`Secret found: ${h.t}`);
-  p.innerHTML=`<b>${esc(h.t)}</b><p>${esc(h.x)}</p><button type="button" class="btn btn-secondary btn-sm" id="hsX">Got it</button>`;p.hidden=false;p._h=h;hsMove(clock.getElapsedTime());
+  const h=HS.find(x=>x.el===b);if(!h)return;setSpin(false);hsFound.add(h.id);b.classList.add('found');b.innerHTML=ic('check','ico');b.setAttribute('aria-label',`Secret found: ${h.t}`);
+  p.innerHTML=`<b>${esc(h.t)}</b><p>${esc(h.x)}</p>${h.k!=='body'&&borrowed(h.a)?`<p class="hs-like">The model you see is a look-alike, the ${esc(stand(h.a))}.</p>`:''}<button type="button" class="btn btn-secondary btn-sm" id="hsX">Got it</button>`;p.hidden=false;p._h=h;hsMove(clock.getElapsedTime());
   $('#hsX').onclick=()=>{p.hidden=true;b.focus()};$('#hsX').focus();hsCountDraw(h.a)});
 view.addEventListener('keydown',e=>{if(e.key==='Escape'){const p=$('#hsPop');if(p&&!p.hidden){p.hidden=true;if(p._h)p._h.el.focus()}}});
 /* guess first: one question at a time, multiple choice */

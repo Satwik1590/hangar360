@@ -895,3 +895,5 @@ button.lbl:hover{filter:brightness(1.08)}button.lbl:focus-visible{outline:3px so
 /* photo-real loads unseen behind our own model */
 #real.wait{opacity:0;pointer-events:none}#real{transition:opacity .5s}
 @media (prefers-reduced-motion:reduce){#real{transition:none}}
+
+.hs-pop .hs-like{font-size:var(--fs-xs);color:var(--ink-500)}
