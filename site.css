@@ -227,8 +227,6 @@ aside{background:var(--surface);border:1px solid var(--line);border-radius:var(-
 #loading,#busy{position:absolute;inset:0;display:grid;place-items:center;font-weight:var(--fw-bold);color:var(--ink-500)}
 #busy{background:rgba(238,245,254,.8);z-index:2}
 #shape{position:absolute;right:12px;top:12px;max-width:60%;background:rgba(255,255,255,.95);border-radius:var(--r-sm);padding:6px 12px;font-size:var(--fs-xs);font-weight:var(--fw-med);color:var(--ink-700);z-index:1;box-shadow:var(--e-1)}
-.consent{margin:auto;max-width:460px;background:#fff;border-radius:var(--r-lg);padding:var(--s-5);box-shadow:var(--e-3);align-self:center;justify-self:center;display:grid;gap:var(--s-3)}.consent h3{font-size:var(--fs-xl)}
-.consent .acts{margin-top:var(--s-2)}
 .pane{display:flex;flex-direction:column;gap:var(--s-4)}
 .acts{display:flex;gap:var(--s-2);flex-wrap:wrap}
 #simnote{color:var(--ink-500);font-size:var(--fs-sm)}
@@ -354,7 +352,6 @@ dialog::backdrop{background:rgba(15,27,51,.45)}
 @media (min-width:761px){.slot .pcard-pic{aspect-ratio:auto;height:104px}}
 @media (max-width:760px){#shape{left:8px;right:8px;top:8px;max-width:none;padding:4px 10px}}
 
-.consent .btn{white-space:normal;height:auto;padding-block:10px;text-align:center}
 .pro .foot .btn{white-space:normal;height:auto;padding-block:10px;max-width:100%}
 .odds div{min-width:3.6em}
 h1:focus,h2:focus{outline:none}
@@ -894,7 +891,4 @@ button.lbl:hover{filter:brightness(1.08)}button.lbl:focus-visible{outline:3px so
 @media (max-width:640px){.deck .fact{padding:0 var(--s-2)}.deck .fact b{font-size:var(--fs-sm)}.year{gap:2px}.year i{width:18px;font-size:17px;line-height:29px}}
 .dial{flex:none}@media (max-width:360px){.dial{zoom:.8}}
 /* photo-real first */
-#view.asking .hs,#view.asking .hs-count,#view.asking .hs-pop,#view.asking .lbl,#view.asking #shape{display:none}
 #realNote{margin:0;text-align:center;font-size:var(--fs-md)}
-#stage.asking #paint,#stage.asking #tools{display:none}
-@media (max-width:640px){.consent{padding:var(--s-3) var(--s-4);gap:var(--s-2);box-shadow:none}.consent h3{font-size:var(--fs-lg)}.consent p{font-size:var(--fs-sm);line-height:1.35;margin:0}.consent .acts{margin:0;display:grid;gap:6px}.consent .btn{min-height:44px;padding-block:6px;font-size:var(--fs-sm)}}
