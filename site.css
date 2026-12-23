@@ -892,3 +892,6 @@ button.lbl:hover{filter:brightness(1.08)}button.lbl:focus-visible{outline:3px so
 .dial{flex:none}@media (max-width:360px){.dial{zoom:.8}}
 /* photo-real first */
 #realNote{margin:0;text-align:center;font-size:var(--fs-md)}
+/* photo-real loads unseen behind our own model */
+#real.wait{opacity:0;pointer-events:none}#real{transition:opacity .5s}
+@media (prefers-reduced-motion:reduce){#real{transition:none}}

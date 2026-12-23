@@ -152,7 +152,8 @@ const YAW0=.75,orb={th:.9,ph:1.22,d:17,th0:.04,ph0:1.3,d0:17,tgt:new T.Vector3()
 function placeCam(){const{th,ph,tgt}=orb,asp=cam.aspect>0&&isFinite(cam.aspect)?cam.aspect:1.6,d=orb.d*Math.min(mode==='viewer'?1.55:2,Math.max(1,1.3/asp));cam.position.set(tgt.x+d*Math.sin(ph)*Math.cos(th),tgt.y+d*Math.cos(ph),tgt.z+d*Math.sin(ph)*Math.sin(th));cam.lookAt(tgt)}
 function resize(){const w=view.clientWidth,h=view.clientHeight;R3.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
 const ro=new ResizeObserver(resize);ro.observe(view);
-{let p=null,pinch=0;const pts=new Map(),cv=R3.domElement;
+let dragging=()=>false;
+{let p=null,pinch=0;const pts=new Map(),cv=R3.domElement;dragging=()=>pts.size>0;
  cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);p=[e.clientX,e.clientY];orb.go=null;setSpin(false)});
  cv.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId))return;pts.set(e.pointerId,[e.clientX,e.clientY]);
    if(pts.size===2){const[a,b]=[...pts.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pinch)orb.d*=pinch/d;pinch=d;return}
@@ -185,16 +186,35 @@ $('#bReset').onclick=()=>{orb.go=null;if(mode==='compare'){orb.th=orb.th0;orb.ph
 /* real models: one Sketchfab viewer per aircraft, only reloaded when the selection changes */
 /* Sketchfab (another company) loads by itself in Look around, and in Compare when asked for; "Stop loading" at the bottom of the page turns it off, kept in this browser only */
 const EXT='h360-sketchfab';let ext=true;try{ext=localStorage.getItem(EXT)!=='0'}catch(e){}
-function setExt(v){ext=v;try{v?localStorage.removeItem(EXT):localStorage.setItem(EXT,'0')}catch(e){}if(v){want.viewer=true;if(mode==='compare')want.compare=true;setVul(false)}else want.viewer=want.compare=false;realOn=v;$('#extOff').hidden=!v;rerender();renderList()}
+function setExt(v){ext=v;try{v?localStorage.removeItem(EXT):localStorage.setItem(EXT,'0')}catch(e){}if(v){want.viewer=true;if(mode==='compare')want.compare=true;setVul(false)}else want.viewer=want.compare=false;$('#extOff').hidden=!v;rerender();renderList()}
 // Look around starts photo-real; Compare starts with our own models, which share one true scale. Each page remembers its own switch
-const want={viewer:true,compare:false};let realOn=ext;
-const frame=a=>`<div class="cell"><p>${esc(a.name)}</p><iframe title="3D model of ${esc(a.name)}" allow="autoplay; fullscreen; xr-spatial-tracking" allowfullscreen style="background:url(${MD[a.name].th}) center/cover" src="https://sketchfab.com/models/${MD[a.name].u}/embed?autostart=1&autospin=0.3&preload=1&ui_hint=0&dnt=1"></iframe></div>`;
-function fill(el,L){const k=L.map(a=>a.id).join();if(el.dataset.k===k)return;el.dataset.k=k;el.innerHTML=L.map(frame).join('')}
-function showReal(L){const on=realOn&&mode!=='simulate';view.classList.toggle('realon',on);$('#stage').classList.toggle('realon',on);$('#real').hidden=!on;$('#simctl').hidden=mode!=='simulate';view.classList.toggle('multi',on&&L.length>1);
-  if(!on){$('#real').innerHTML='';$('#real').dataset.k=''}else fill($('#real'),L);
-  const rn=$('#realNote');rn.hidden=!on;rn.textContent=mode==='compare'?'Each plane fills its own box here, so sizes don’t match. Use our 3D models to see them side by side at true size.':'Want to paint it and find its secrets? Use our 3D model.';
+const want={viewer:true,compare:false};
+// Our own model shows at once while the photo-real one loads unseen behind it. realOn = photo-real is what you see now
+let realOn=false;const SF='https://sketchfab.com',load={n:0,ok:new Set,all:0,held:false,busy:false,late:false,slow:0,go:false}; // go = our own model is on screen, so the photo-real download may start
+const wanted=()=>ext&&!!want[mode],keyOf=L=>L.map(a=>a.id).join(),loaded=L=>wanted()&&$('#real').dataset.k===keyOf(L)&&load.ok.size===load.all&&!load.held;
+const frame=(a,i)=>`<div class="cell"><p>${esc(a.name)}</p><iframe title="3D model of ${esc(a.name)}" allow="autoplay; fullscreen; xr-spatial-tracking" allowfullscreen style="background:url(${MD[a.name].th}) center/cover" src="${SF}/models/${MD[a.name].u}/embed?api_version=1.12.1&api_id=h${load.n}-${i}&autostart=1&autospin=0.3&preload=1&ui_hint=0&dnt=1"></iframe></div>`;
+function fill(el,L){const k=keyOf(L);if(el.dataset.k===k)return;el.dataset.k=k;const n=++load.n;load.ok=new Set;load.all=L.length;load.held=load.late=false;el.innerHTML=L.map(frame).join('');
+  clearTimeout(load.slow);load.slow=setTimeout(()=>{if(n===load.n&&!realOn&&mode!=='home'&&wanted()){load.late=true;showReal(cur())}},60000)}
+// Sketchfab's viewer tells the page when a model is ready to be seen
+addEventListener('message',e=>{const d=e.data;if(e.origin!==SF||!d||typeof d.instanceId!=='string')return;
+  const f=[...document.querySelectorAll('#real iframe')],i=f.findIndex(x=>x.contentWindow===e.source);if(i<0||d.instanceId!==`h${load.n}-${i}`)return;
+  const post=o=>e.source.postMessage({instanceId:d.instanceId,...o},SF);
+  if(d.type==='api.ready')post({type:'api.initialize',requestId:0,name:'1.12.1'});
+  else if(d.type==='api.initialize.result')post({type:'api.request',requestId:1,member:'start',arguments:[]});
+  else if(d.type==='api.event'&&d.results&&d.results[0]==='viewerready'&&!load.ok.has(i)){load.ok.add(i);if(load.ok.size===load.all)swapIn(load.n)}});
+// never take the plane away from someone who is painting it, reading a secret or turning it
+function swapIn(n,asked){if(n!==load.n||realOn||!wanted())return;
+  if(!asked&&load.busy){load.held=true;showReal(cur());return}
+  if(!asked&&dragging()){setTimeout(()=>swapIn(n),800);return}
+  load.held=false;realOn=true;hsClear();dropTags();if(mode==='viewer'){const a=byId(sel);showReal([a]);drawPaint(a);$('#credit').innerHTML=creditOf(a)}else{const L=cur();showReal(L);$('#sub').textContent='Drag each plane to spin it.';$('#cmpcredit').innerHTML=L.map(creditOf).join('<br>')}}
+function showReal(L){const go=wanted()&&mode!=='simulate',R=$('#real');if(go&&(load.go||R.dataset.k===keyOf(L)))fill(R,L);else if(R.dataset.k!==''){R.innerHTML='';R.dataset.k='';load.n++;load.held=load.late=load.busy=false}
+  realOn=go&&realOn&&loaded(L);const on=realOn,s=L.length>1?'s':'';R.hidden=!go;R.inert=!on;R.classList.toggle('wait',go&&!on);
+  view.classList.toggle('realon',on);$('#stage').classList.toggle('realon',on);$('#simctl').hidden=mode!=='simulate';view.classList.toggle('multi',on&&L.length>1);
+  const rn=$('#realNote'),t=!go?'':on?(mode==='compare'?'Each plane fills its own box here, so sizes don’t match. Use our 3D models to see them side by side at true size.':'Want to paint it and find its secrets? Use our 3D model.')
+    :load.held?`The photo-real model${s} ${s?'are':'is'} ready!`:load.late?`The photo-real model${s} ${s?'are':'is'} taking a while. Keep exploring ${s?'these':'this one'}.`:`Loading the photo-real model${s}. Explore ${s?'these':'this one'} while you wait.`;
+  rn.hidden=!t;if(rn.textContent!==t)rn.textContent=t;
   $('#bMore').hidden=on||mode==='simulate';
-  $('#bReal').hidden=mode==='simulate';$('#bReal').querySelector('span').textContent=realOn?`Use our 3D model${L.length>1?'s':''}`:`Photo-real model${L.length>1?'s':''}`;$('#bReal').classList.toggle('on',realOn);if(on)$('#shape').hidden=true;$('#bSpin').hidden=$('#bReset').hidden=on;switches(L)}
+  $('#bReal').hidden=mode==='simulate';$('#bReal').querySelector('span').textContent=on?`Use our 3D model${s}`:load.held&&go?`Show photo-real model${s}`:go?`Stay with our model${s}`:`Photo-real model${s}`;$('#bReal').classList.toggle('on',on);if(on)$('#shape').hidden=true;$('#bSpin').hidden=$('#bReset').hidden=on;switches(L)}
 const fgCredit=a=>{const f=FGMAP[a.name];return f?`${f.n?`<b>${esc(f.n)}</b> `:''}${esc(a.name)} 3D model: <a href="${f.url}" target="_blank" rel="noopener">FlightGear</a> aircraft by ${esc(f.by)}, ${f.lic} (<a href="fg/CREDITS.html" target="_blank">credits and licence</a>).`:''};
 const credit=a=>{const m=MD[a.name];return`${m.n?`<b>${esc(m.n)}</b> `:''}${esc(a.name)} model: <a href="https://sketchfab.com/models/${m.u}" target="_blank" rel="noopener">${esc(m.t)}</a> by ${esc(m.by)}, on Sketchfab.`};
 const folded=a=>!badFG(a)&&modelKey(a)==='b1b'; // swing-wing planes shown with the wings back
@@ -207,7 +227,10 @@ const setVul=v=>{v=v&&FIGHTS;vulOn=v;view.classList.toggle('vul',v);$('#stage').
 const cur=()=>mode==='compare'?cmp.map(byId):[byId(sel)];
 $('#bVul').onclick=()=>{if(mode!=='simulate'){realOn=false;setVul(!vulOn);rerender();return}setVul(!vulOn)};
 const rerender=()=>mode==='home'?0:mode==='viewer'?showViewer():mode==='compare'?showCompare():runSim();
-$('#bReal').onclick=()=>{const on=!realOn;if(on&&!ext){setExt(true);return}want[mode]=realOn=on;if(realOn)setVul(false);rerender()};
+$('#bReal').onclick=()=>{if(!wanted()){want[mode]=true;load.busy=false;if(!ext)setExt(true);else showReal(cur());return}
+  if(load.held&&!realOn){swapIn(load.n,true);return}
+  const was=realOn;want[mode]=false;if(was)rerender();else showReal(cur())};
+['#paint','#hs','#bGear','#bLight'].forEach(q=>{const e=$(q);if(e)e.addEventListener('click',()=>load.busy=true)});view.addEventListener('click',e=>{if(e.target.closest('.hs'))load.busy=true});
 $('#extOff').hidden=!ext;$('#extOff').onclick=e=>{e.preventDefault();setExt(false)};
 
 /* paint: every plane keeps the colour picked for it until the page is closed */
@@ -245,7 +268,7 @@ function legend(){$('#legend').innerHTML=vulOn?Object.entries({engine:'Engines: 
 function hud(t,s){$('#ttl').textContent=t;$('#sub').textContent=s}
 
 /* ---------- viewer ---------- */
-let ver=0;const later=(L,f)=>{const v=++ver;anim=null;dropTags();hsClear();
+let ver=0;const later=(L,f)=>{const v=++ver;realOn=mode!=='simulate'&&realOn&&loaded(L);if(!realOn){const g=f;load.go=false;f=()=>{g();setTimeout(()=>{if(v!==ver||mode==='simulate'||mode==='home')return;load.go=true;showReal(cur())},700)}}anim=null;dropTags();hsClear();
   if(mode!=='simulate'&&realOn){$('#busy').hidden=true;f();return} // canvas hidden behind the Sketchfab viewer: nothing to download yet
   if(L.some(a=>modelKey(a)&&!hasFG(a)))$('#busy').hidden=false;needFG(L).then(()=>{if(v!==ver)return;$('#busy').hidden=true;f()})};
 function showViewer(){const a=byId(sel),r=real(a);$('#bTake').hidden=$('#bFight').hidden=!r;later([a],()=>viewerScene(a));showInfo(a)}
@@ -740,7 +763,7 @@ function route(){const h=location.hash.slice(1),known=['viewer','compare','simul
   $('#run').hidden=$('#bPause').hidden=mode!=='simulate';if(mode==='simulate')$('#shape').hidden=true;
   hsClear();revealP=null;if(moved)showInfo.id=null;$('#guess').hidden=true;$('#dyk').hidden=mode!=='viewer';$('#result').classList.remove('veiled');
   $$('header nav a').forEach(a=>a.dataset.m===mode?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));$$('.pane').forEach(p=>p.hidden=p.id!=='p-'+mode);
-  setVul(false);realOn=ext&&!!want[mode];$('#bMore').hidden=mode==='simulate';$('#tools').setAttribute('aria-label',mode==='simulate'?'Game buttons':'Cockpit switches');setMore(false);if(mode!=='viewer'){$('#paint').hidden=true;$('#bFight').hidden=true}
+  setVul(false);realOn=false;$('#bMore').hidden=mode==='simulate';$('#tools').setAttribute('aria-label',mode==='simulate'?'Game buttons':'Cockpit switches');setMore(false);if(mode!=='viewer'){$('#paint').hidden=true;$('#bFight').hidden=true}
   if(mode==='viewer'){setSpin(!reduce);showViewer()}else if(mode==='compare'){if(cmp.length<2){const n=x=>A.findIndex(a=>a.name===x);cmp=[sel,n(byId(sel).name==='Concorde'?'F-22 Raptor':'Concorde')]}syncCmp();showCompare();setSpin(!reduce)}
   else{const id=n=>A.findIndex(a=>a.name===n);if(!$('#sa').dataset.set){$('#sa').value=real(byId(sel))?sel:id('F-22 Raptor');$('#sa').dataset.set=1}
     if(!$('#sb').dataset.set||$('#sa').value==$('#sb').value){$('#sb').value=+$('#sa').value===id('Su-57 Felon')?id('F-22 Raptor'):id('Su-57 Felon');$('#sb').dataset.set=1}runSim()}
