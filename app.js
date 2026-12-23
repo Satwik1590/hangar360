@@ -185,13 +185,17 @@ $('#bReset').onclick=()=>{orb.go=null;if(mode==='compare'){orb.th=orb.th0;orb.ph
 /* real models: one Sketchfab viewer per aircraft, only reloaded when the selection changes */
 /* Sketchfab (another company) only loads after the visitor agrees; the choice is kept in this browser only */
 const EXT='h360-sketchfab';let ext=false;try{ext=localStorage.getItem(EXT)==='1'}catch(e){}
-function setExt(v){ext=v;try{v?localStorage.setItem(EXT,'1'):localStorage.removeItem(EXT)}catch(e){}realOn=v;if(v)setVul(false);$('#extOff').hidden=!v;rerender();renderList()}
-let realOn=ext;
+function setExt(v){ext=v;try{v?localStorage.setItem(EXT,'1'):localStorage.removeItem(EXT)}catch(e){}want=realOn=v;if(v)setVul(false);$('#extOff').hidden=!v;rerender();renderList()}
+// photo-real is the first choice; our own model is shown only when asked for (want=false), or until a grown-up agrees
+let want=true,realOn=ext;
 const frame=a=>`<div class="cell"><p>${esc(a.name)}</p><iframe title="3D model of ${esc(a.name)}" allow="autoplay; fullscreen; xr-spatial-tracking" allowfullscreen style="background:url(${MD[a.name].th}) center/cover" src="https://sketchfab.com/models/${MD[a.name].u}/embed?autostart=1&autospin=0.3&preload=1&ui_hint=0&dnt=1"></iframe></div>`;
 function fill(el,L){const k=L.map(a=>a.id).join();if(el.dataset.k===k)return;el.dataset.k=k;el.innerHTML=L.map(frame).join('')}
 function showReal(L){const on=realOn&&mode!=='simulate';view.classList.toggle('realon',on);$('#stage').classList.toggle('realon',on);$('#real').hidden=!on;$('#simctl').hidden=mode!=='simulate';view.classList.toggle('multi',on&&L.length>1);
-  if(!on){$('#real').innerHTML='';$('#real').dataset.k=''}else fill($('#real'),L)
-  $('#bReal').hidden=mode==='simulate';$('#bReal').querySelector('span').textContent=realOn?'Back to our 3D view':'Photo-real model';$('#bReal').classList.toggle('on',realOn);if(on)$('#shape').hidden=true;$('#bSpin').hidden=$('#bReset').hidden=on;switches(L)}
+  const ask=!on&&want&&!ext&&mode!=='simulate';view.classList.toggle('asking',ask);$('#stage').classList.toggle('asking',ask);
+  if(ask)askExt();else if(!on){$('#real').innerHTML='';$('#real').dataset.k=''}else fill($('#real'),L);
+  const rn=$('#realNote');rn.hidden=!on;rn.textContent=mode==='compare'?'Each plane fills its own box here, so sizes don’t match. Use our 3D models to see them side by side at true size.':'Want to paint it and find its secrets? Use our 3D model.';
+  $('#bMore').hidden=on||ask||mode==='simulate';
+  $('#bReal').hidden=mode==='simulate'||ask;$('#bReal').querySelector('span').textContent=realOn?`Use our 3D model${L.length>1?'s':''}`:`Photo-real model${L.length>1?'s':''}`;$('#bReal').classList.toggle('on',realOn);if(on)$('#shape').hidden=true;$('#bSpin').hidden=$('#bReset').hidden=on;switches(L)}
 const fgCredit=a=>{const f=FGMAP[a.name];return f?`${f.n?`<b>${esc(f.n)}</b> `:''}${esc(a.name)} 3D model: <a href="${f.url}" target="_blank" rel="noopener">FlightGear</a> aircraft by ${esc(f.by)}, ${f.lic} (<a href="fg/CREDITS.html" target="_blank">credits and licence</a>).`:''};
 const credit=a=>{const m=MD[a.name];return`${m.n?`<b>${esc(m.n)}</b> `:''}${esc(a.name)} model: <a href="https://sketchfab.com/models/${m.u}" target="_blank" rel="noopener">${esc(m.t)}</a> by ${esc(m.by)}, on Sketchfab.`};
 const folded=a=>!badFG(a)&&modelKey(a)==='b1b'; // swing-wing planes shown with the wings back
@@ -204,9 +208,9 @@ const setVul=v=>{v=v&&FIGHTS;vulOn=v;view.classList.toggle('vul',v);$('#stage').
 const cur=()=>mode==='compare'?cmp.map(byId):[byId(sel)];
 $('#bVul').onclick=()=>{if(mode!=='simulate'){realOn=false;setVul(!vulOn);rerender();return}setVul(!vulOn)};
 const rerender=()=>mode==='home'?0:mode==='viewer'?showViewer():mode==='compare'?showCompare():runSim();
-$('#bReal').onclick=()=>{if(realOn){realOn=false;rerender();return}if(!ext){askExt();return}realOn=true;setVul(false);rerender()};
-function askExt(){const r=$('#real');r.hidden=false;r.dataset.k='';r.innerHTML=`<div class="consent"><h3>For grown-ups: load the photo-real model?</h3><p>These extra-detailed models are kept on <b>Sketchfab</b>, another company's website. Loading them sends your device's internet address to Sketchfab, which may also store cookies. Kids: please ask a grown-up to decide.</p><div class="acts"><button class="btn btn-primary" id="extYes">I’m a grown-up: show Sketchfab models</button><button class="btn btn-secondary" id="extNo">No thanks</button></div></div>`;
-  $('#extYes').onclick=()=>setExt(true);$('#extNo').onclick=()=>{r.hidden=true;r.innerHTML=''}}
+$('#bReal').onclick=()=>{want=!realOn;realOn=want&&ext;if(realOn)setVul(false);rerender()};
+function askExt(){const r=$('#real');r.hidden=false;if(r.dataset.k==='ask')return;r.dataset.k='ask';r.innerHTML=`<div class="consent"><h3>See the photo-real model?</h3><p><b>Grown-ups decide:</b> it comes from Sketchfab, another company, which will see your internet address and may store cookies.</p><div class="acts"><button class="btn btn-primary" id="extYes">I’m a grown-up: show photo-real</button><button class="btn btn-secondary" id="extNo">Use the site’s own 3D model</button></div></div>`;
+  $('#extYes').onclick=()=>setExt(true);$('#extNo').onclick=()=>{want=false;showReal(cur());$('#bReal').focus({preventScroll:true})}}
 $('#extOff').hidden=!ext;$('#extOff').onclick=e=>{e.preventDefault();setExt(false)};
 
 /* paint: every plane keeps the colour picked for it until the page is closed */
@@ -433,7 +437,7 @@ view.addEventListener('click',e=>{const b=e.target.closest('.lbl[data-i]');if(!b
   const box=new T.Box3().setFromObject(g),c=box.getCenter(new T.Vector3()),s=box.getSize(new T.Vector3());setSpin(false);orb.go={tgt:c,d:Math.max(4,Math.max(s.x,s.z,s.y*2)*1.7)}});
 // winner glow: a short pulse on the winner's parking ring
 function cheer(i){const p=pads[i];if(!p)return;p.userData.cheer=clock.getElapsedTime()}
-function compareInfo(L){showReal(L);hud('Compare planes',L.length<2?'Pick one more plane.':L.some(borrowed)?'Shown at their real length. Look-alikes are close, not exact. Drag to spin.':'These are their real sizes, side by side. Drag to spin them.');cmpSlots(L);tabs();board(L)}
+function compareInfo(L){showReal(L);hud('Compare planes',L.length<2?'Pick one more plane.':realOn?'Drag each plane to spin it.':L.some(borrowed)?'Shown at their real length. Look-alikes are close, not exact. Drag to spin.':'These are their real sizes, side by side. Drag to spin them.');cmpSlots(L);tabs();board(L)}
 function board(L){$('#bars').innerHTML=L.length<2?'<p class="note">Pick one more plane to compare.</p>':cmpTab==='pro'?pro(L):easy(L);$('#cmpcredit').innerHTML=L.map(creditOf).join('<br>');if(models.length===L.length&&models.every((g,i)=>g.userData.a===L[i]))ezCaps(L)}
 
 /* ---------- simulation maths ---------- */
@@ -739,7 +743,7 @@ function route(){const h=location.hash.slice(1),known=['viewer','compare','simul
   $('#run').hidden=$('#bPause').hidden=mode!=='simulate';if(mode==='simulate')$('#shape').hidden=true;
   hsClear();revealP=null;if(moved)showInfo.id=null;$('#guess').hidden=true;$('#dyk').hidden=mode!=='viewer';$('#result').classList.remove('veiled');
   $$('header nav a').forEach(a=>a.dataset.m===mode?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));$$('.pane').forEach(p=>p.hidden=p.id!=='p-'+mode);
-  setVul(false);realOn=ext;$('#bMore').hidden=mode==='simulate';$('#tools').setAttribute('aria-label',mode==='simulate'?'Game buttons':'Cockpit switches');setMore(false);if(mode!=='viewer'){$('#paint').hidden=true;$('#bFight').hidden=true}
+  setVul(false);realOn=ext&&want;$('#bMore').hidden=mode==='simulate';$('#tools').setAttribute('aria-label',mode==='simulate'?'Game buttons':'Cockpit switches');setMore(false);if(mode!=='viewer'){$('#paint').hidden=true;$('#bFight').hidden=true}
   if(mode==='viewer'){setSpin(!reduce);showViewer()}else if(mode==='compare'){if(cmp.length<2){const n=x=>A.findIndex(a=>a.name===x);cmp=[sel,n(byId(sel).name==='Concorde'?'F-22 Raptor':'Concorde')]}syncCmp();showCompare();setSpin(!reduce)}
   else{const id=n=>A.findIndex(a=>a.name===n);if(!$('#sa').dataset.set){$('#sa').value=real(byId(sel))?sel:id('F-22 Raptor');$('#sa').dataset.set=1}
     if(!$('#sb').dataset.set||$('#sa').value==$('#sb').value){$('#sb').value=+$('#sa').value===id('Su-57 Felon')?id('F-22 Raptor'):id('Su-57 Felon');$('#sb').dataset.set=1}runSim()}
