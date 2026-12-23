@@ -1,5 +1,5 @@
 // Approximate public figures. Fields:
-// name, maker, country, category, status(R retired / A active / P planned or in development), first flight,
+// name, maker, country, category, status(R retired / A active / P planned or in development / X cancelled before it flew), first flight,
 // length m, span m, max takeoff t, top speed km/h, range km, ceiling km, crew, passengers, engines, shape,
 // agility 1-10, radar km, longest air-to-air missile km, frontal RCS m2, electronic warfare 1-10
 window.RAW = `
@@ -87,7 +87,7 @@ TEDBF|ADA / HAL|India|Fighter|P|2032|16.3|11.2|26|2000|2000|16|1|0|2|cd|8|200|16
 Mirage 2000|Dassault|France|Fighter|A|1978|14.4|9.1|17|2530|1550|17|1|0|1|d|7|110|80|1.5|7
 Rafale F4|Dassault|France|Fighter|A|1986|15.3|10.9|24.5|1912|3700|15.2|1|0|2|cd|9|200|200|1|10
 Mirage III|Dassault|France|Fighter|R|1956|15|8.2|13.7|2350|1200|17|1|0|1|d|5|40|20|3|2
-FCAS / NGF|Dassault / Airbus / Indra|Europe|Fighter|P|2029|19|13|40|2200|3500|18|1|0|2|fw|8|300|200|0.0001|10
+FCAS / NGF|Dassault / Airbus / Indra|Europe|Fighter|X|2029|19|13|40|2200|3500|18|1|0|2|fw|8|300|200|0.0001|10
 Eurofighter Typhoon|Eurofighter|Europe|Fighter|A|1994|15.96|10.95|23.5|2495|2900|19.8|1|0|2|cd|10|200|200|0.5|8
 Tornado IDS|Panavia|Europe|Attack|R|1974|16.7|13.9|28|2400|3890|15.2|2|0|2|sw|5|100|50|8|6
 Harrier GR.3|Hawker Siddeley|UK|Attack|R|1967|14.3|7.7|11.4|1176|3300|15.6|1|0|1|f1|5|0|0|8|2

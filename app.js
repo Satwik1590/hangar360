@@ -1,7 +1,7 @@
 {
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const A=window.RAW, byId=i=>A[i], ST={A:'Flying today',R:'Retired',P:'Coming soon'};
+const A=window.RAW, byId=i=>A[i], ST={A:'Flying today',R:'Retired',P:'Coming soon',X:'Cancelled'};
 const SLOT=['#1F6AD0','#C2410C','#0E7A55'];
 const fmt=(v,d=0)=>v==null||isNaN(v)?'–':(+v).toLocaleString('en',{maximumFractionDigits:d});
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -20,7 +20,7 @@ function renderList(){
   const q=$('#q').value.toLowerCase(),c=$('#fcat').value,s=$('#fst').value;
   const rows=A.filter(a=>(mode!=='simulate'||real(a))&&(!c||a.cat===c)&&(!s||a.status===s)&&(!q||(a.name+' '+a.maker+' '+a.country).toLowerCase().includes(q)));
   $('#count').textContent=mode==='simulate'?`${rows.length} planes can fly here · tap one to set Plane ${simPick?'B':'A'}`:`${rows.length} of ${A.length} aircraft`;
-  $('#list').innerHTML=rows.map(a=>`<div role="listitem"><button data-id="${a.id}" class="${isSel(a.id)?'sel':''}"${isSel(a.id)?' aria-current="true"':''}><img loading="lazy" alt="" src="${pic(a)}"><b>${esc(a.name)}</b><small><span class="tag t${a.status}">${a.status==='A'?'Flying':a.status==='R'?'Retired':'Coming soon'}</span>${esc(a.country)} · ${a.year}${mode!=='simulate'&&real(a)?' · <span class="fly">can fly</span>':''}</small></button></div>`).join('');
+  $('#list').innerHTML=rows.map(a=>`<div role="listitem"><button data-id="${a.id}" class="${isSel(a.id)?'sel':''}"${isSel(a.id)?' aria-current="true"':''}><img loading="lazy" alt="" src="${pic(a)}"><b>${esc(a.name)}</b><small><span class="tag t${a.status}">${a.status==='A'?'Flying':a.status==='R'?'Retired':ST[a.status]}</span>${esc(a.country)} · ${a.status==='X'?'never flew':a.year}${mode!=='simulate'&&real(a)?' · <span class="fly">can fly</span>':''}</small></button></div>`).join('');
 }
 const MD=window.MODELS;
 const isSel=id=>mode==='compare'?cmp.includes(id):mode==='simulate'?(+$('#sa').value===id||+$('#sb').value===id):id===sel;
@@ -31,7 +31,7 @@ $('#list').addEventListener('click',e=>{const b=e.target.closest('button');if(!b
   else{const other=$(simPick?'#sa':'#sb');if(+other.value===id)return;($(simPick?'#sb':'#sa')).value=id;simPick^=1;runSim()}
   renderList()});
 
-const YEAR=new Date().getFullYear();
+const YEAR=new Date().getFullYear(),notYet=a=>a.status==='X'||a.year>YEAR; // X = cancelled before it flew
 /* ---------- icons, kinds, picture cards ---------- */
 const ic=(id,c='ico')=>`<svg class="${c}" aria-hidden="true"><use href="#i-${id}"/></svg>`;
 const KIND={Fighter:['Fighter jets','Fighter jet'],Attack:['Attack planes','Attack plane'],Interceptor:['Interceptors','Interceptor'],Trainer:['Trainer planes','Trainer plane'],'Electronic warfare':['Radar jammers','Radar jammer'],Bomber:['Bombers','Bomber'],
@@ -74,9 +74,9 @@ function factsFor(a){const f=[],bus=a.len/12,r=a.speed/120;
   f.push({g:busRow(bus),b:bus<.75?'Shorter than a bus':`${halfS(bus)} school bus${bus>=1.25?'es':''}`,s:`long, nose to tail (${fmt(a.len,1)} m)`});
   f.push({g:`<i class="dial" style="--n:${Math.round(-90+180*Math.min(1,Math.sqrt(a.speed/3600)))}deg"></i>`,b:r<1.3?'Car speed':`${Math.round(r)}× faster`,s:r<1.3?`about ${fmt(a.speed)} km/h`:'than a car on the motorway'});
   if(a.pax>0)f.push({g:SEATS,b:`${fmt(a.pax)} people`,s:'can ride inside'});
-  else{const y=YEAR-a.year;f.push({g:`<i class="year">${[...String(a.year)].map(d=>`<i>${d}</i>`).join('')}</i>`,b:y<0?'First flight planned':y===0?'This year':y===1?'1 year ago':y+' years ago',s:y<0?`for ${a.year}`:`first flew in ${a.year}`})}
+  else{const y=YEAR-a.year;f.push({g:`<i class="year">${[...String(a.year)].map(d=>`<i>${d}</i>`).join('')}</i>`,b:a.status==='X'?'Never flew':y<0?'First flight planned':y===0?'This year':y===1?'1 year ago':y+' years ago',s:a.status==='X'?'the plan was cancelled':y<0?`for ${a.year}`:`first flew in ${a.year}`})}
   return f}
-const lede=a=>{const k=kindOf(a).toLowerCase(),st=a.status==='A'?'still flying today':a.status==='R'?'retired now, but still famous':'still being built';return`${/^[aeiou]/.test(k)?'An':'A'} ${k} from ${a.country}, ${st}.`};
+const lede=a=>{const k=kindOf(a).toLowerCase(),st=a.status==='A'?'still flying today':a.status==='R'?'retired now, but still famous':a.status==='X'?'cancelled before it could fly':'still being built';return`${/^[aeiou]/.test(k)?'An':'A'} ${k} from ${a.country}, ${st}.`};
 const factHTML=f=>f.map(x=>`<li class="fact"><div class="meas" aria-hidden="true">${x.g}</div><b>${esc(x.b)}</b><span>${esc(x.s)}</span></li>`).join('');
 const potdPool=A.filter(a=>own(a)&&a.status!=='P'&&a.cat!=='Electronic warfare');
 // the day's plane is always a well-known one; "Another plane" can be any
@@ -282,7 +282,7 @@ function showInfo(a){hud(a.name,lede(a));drawPaint(a);
   const sp=[['spark','Made by',a.maker],['clock','Status',ST[a.status]],['ruler','Length',fmt(a.len,1)+' m'],['wings','Wingspan',fmt(a.span,1)+' m'],['weight','Max takeoff',fmt(a.mtow,1)+' t'],['speed','Top speed',fmt(a.speed)+' km/h'],['mach','Mach (at 11 km)',(a.speed/1062).toFixed(2)],['globe','Range',fmt(a.range)+' km'],['up','Ceiling',fmt(a.ceil,1)+' km'],['engine','Engines',a.eng],['pilot','Crew',a.crew||'Uncrewed'],['people','Passengers',a.pax||'–']];
   if(isMil(a))sp.push(['radar','Radar range',a.radar?a.radar+' km':'None'],['target','Longest air-to-air missile',a.bvr?a.bvr+' km':'None'],['swirl','Agility',a.agil+' / 10'],['ghost','Radar size (RCS)',a.rcs+' m²'],['shield','Jamming (EW)',a.ew+' / 10']);
   showReal([a]);$('#credit').innerHTML=creditOf(a);if(showInfo.id!==a.id){showInfo.id=a.id;dyk(a);lookGuess(a);explore(a)}else{drawDyk();drawGuess(a)}
-  const n=ppl(a),few=[['ruler','How long',fmt(a.len,1)+' m'],['speed','Top speed',fmt(a.speed)+' km/h'],['people','People on board',n||'None'],['cake',a.year>YEAR?'First flight planned':'First flight',a.year]];
+  const n=ppl(a),few=[['ruler','How long',fmt(a.len,1)+' m'],['speed','Top speed',fmt(a.speed)+' km/h'],['people','People on board',n||'None'],['cake',a.status!=='X'&&notYet(a)?'First flight planned':'First flight',a.status==='X'?'Never flew':a.year]];
   const draw=(el,L)=>$(el).innerHTML=L.map(([i,k,v])=>`<div><span>${ic(i)}${k}</span><b>${esc(v)}</b></div>`).join('');draw('#specs',few);draw('#specsAll',sp);renderList()}
 const isMil=a=>!/Airliner|Regional|Business|General|Historic/.test(a.cat);
 $('#bAdd').onclick=()=>{if(!cmp.includes(sel))cmp.push(sel);if(cmp.length>3)cmp.shift();go('compare')};
@@ -317,6 +317,7 @@ function factsAll(a){const f=[],r=k=>RANK[k].get(a.id),N=A.length,mach=a.speed/1
   if(a.pax>=60)f.push(`It can carry ${fmt(a.pax)} passengers: about ${fmt(Math.round(a.pax/30))} whole school classes.`);
   if(a.crew===0)f.push('Nobody is on board! Pilots fly it by remote control from the ground, sometimes from the other side of the world.');
   if(a.status==='P')f.push(`It isn’t finished yet: engineers in ${a.country} are still building and testing it.`);
+  else if(a.status==='X')f.push('It was never finished. The countries planning it could not agree how to share the work, so they cancelled it in 2026.');
   else if(a.name==='Wright Flyer')f.push(`It was the first plane ever to fly with a pilot, in ${a.year}. Only one was built, and that day it flew just four times.`);
   else if(a.year<1950)f.push(`It first flew in ${a.year}, ${y} years ago. Your great-grandparents might have seen one in the sky!`);
   else f.push(`It first flew in ${a.year}, ${y===0?'this year':y===1?'1 year ago':y+' years ago'}.`);
@@ -376,12 +377,12 @@ const GQ=[
  {q:'How long do you think it is?',o:['Shorter than a school bus','1 to 3 school buses','3 to 6 school buses','More than 6 school buses'],a:a=>a.len<9?0:a.len<36?1:a.len<72?2:3,say:a=>`It is ${fmt(a.len,1)} m long: ${busN(a.len)}.`},
  {q:'How fast can it fly?',o:['About as fast as a car','Faster than a racing car','Almost as fast as sound','Faster than sound!'],a:a=>a.speed<=200?0:a.speed<850?1:a.speed<=1110?2:3,say:a=>`Its top speed is ${fmt(a.speed)} km/h. A car on the motorway goes about 120 km/h, a racing car about 350 km/h and sound about 1,100 km/h up high.`},
  {q:'How many people can ride in it?',o:['Nobody: it is flown from the ground','1 or 2','3 to 50','More than 50'],a:a=>{const n=ppl(a);return n===0?0:n<=2?1:n<=50?2:3},say:a=>{const n=ppl(a);return n?`It carries ${fmt(n)} ${n===1?'person':'people'}${a.pax?`: ${a.crew} crew and ${fmt(a.pax)} passengers`:''}.`:'Nobody rides in it: it is flown by remote control.'}},
- {q:'When did it first fly?',o:['Before 1950','1950 to 1989','1990 to 2019','2020 or later'],a:a=>a.year<1950?0:a.year<1990?1:a.year<2020?2:3,say:a=>a.year>YEAR?`It hasn’t flown yet: its first flight is planned for ${a.year}.`:`It first flew in ${a.year}.`},
+ {q:'When did it first fly?',o:['Before 1950','1950 to 1989','1990 to 2019','2020 or later'],a:a=>a.year<1950?0:a.year<1990?1:a.year<2020?2:3,say:a=>notYet(a)?`It hasn’t flown yet: its first flight is planned for ${a.year}.`:`It first flew in ${a.year}.`},
  {q:'How heavy is it when it is full?',o:['Lighter than an elephant','1 to 10 elephants','10 to 100 elephants','More than 100 elephants'],a:a=>{const e=a.mtow/6;return e<1?0:e<10?1:e<100?2:3},say:a=>{const e=Math.round(a.mtow/6);return`It weighs up to ${fmt(a.mtow,1)} tonnes, like ${a.mtow<6?'less than one elephant':e===1?'1 elephant':fmt(e)+' elephants'}. One elephant is about 6 tonnes.`}},
  {q:'How high can it fly?',o:['Lower than a tall mountain','About as high as Mount Everest','Twice as high as Everest','Near the edge of space'],a:a=>a.ceil<7.5?0:a.ceil<13?1:a.ceil<20?2:3,say:a=>`It can fly up to ${a.ceil<1?fmt(a.ceil*1000)+' m':fmt(a.ceil,1)+' km'} high. Mount Everest is 8.85 km tall.`}];
 let gqI=0,gqAns=null,gqScore=[0,0];
 function lookGuess(a){gqAns=null;drawGuess(a)}
-function drawGuess(a){const el=$('#lookGuess');if(!el)return;if(a.year>YEAR&&GQ[gqI%GQ.length].q.startsWith('When did'))gqI++;const g=GQ[gqI%GQ.length],ok=g.a(a);
+function drawGuess(a){const el=$('#lookGuess');if(!el)return;if(notYet(a)&&GQ[gqI%GQ.length].q.startsWith('When did'))gqI++;const g=GQ[gqI%GQ.length],ok=g.a(a);
   el.innerHTML=`<div class="lg-h"><i aria-hidden="true">${ic('bulb')}</i><div><span class="eyebrow">Guess first</span><h2 id="lgQ" tabindex="-1">${g.q}</h2></div>${gqScore[1]?`<span class="lg-s">${gqScore[0]} of ${gqScore[1]} right</span>`:''}</div>
     <div class="lg-o" role="group" aria-labelledby="lgQ">${g.o.map((o,i)=>`<button type="button" class="lg-b${gqAns==null?'':i===ok?' ok':i===gqAns?' no':''}" data-o="${i}"${gqAns==null?'':' disabled'}>${esc(o)}${gqAns!=null&&i===ok?ic('trophy','ico ico-sm'):''}</button>`).join('')}</div>
     ${gqAns==null?'':`<p class="lg-fb ${gqAns===ok?'ok':'no'}"><b>${gqAns===ok?'Yes, well done!':'Not quite!'}</b> ${esc(g.say(a))}</p><button type="button" class="btn btn-secondary btn-sm" id="lgNext">Ask me another${ic('right','ico ico-sm')}</button>`}`;
@@ -390,7 +391,7 @@ function drawGuess(a){const el=$('#lookGuess');if(!el)return;if(a.year>YEAR&&GQ[
 /* explore next: one step to a faster, bigger, older plane, or a cousin */
 function explore(a){const el=$('#explore');if(!el)return;const o=A.filter(x=>x.id!==a.id),pickMin=(L,f)=>L.sort((x,y)=>f(x)-f(y))[0];
   const S=[['Faster than this',pickMin(o.filter(x=>x.speed>a.speed),x=>x.speed),x=>`${fmt(x.speed)} km/h`],['Heavier than this',pickMin(o.filter(x=>x.mtow>a.mtow),x=>x.mtow),x=>`${fmt(x.mtow,1)} tonnes`],
-    ['Older than this',pickMin(o.filter(x=>x.year<a.year&&x.year<=YEAR),x=>-x.year),x=>`first flew ${x.year}`],['Same kind of plane',o.filter(x=>x.cat===a.cat).sort((x,y)=>Math.abs(x.year-a.year)-Math.abs(y.year-a.year))[0],x=>kindOf(x)],
+    ['Older than this',pickMin(o.filter(x=>x.year<a.year&&!notYet(x)),x=>-x.year),x=>`first flew ${x.year}`],['Same kind of plane',o.filter(x=>x.cat===a.cat).sort((x,y)=>Math.abs(x.year-a.year)-Math.abs(y.year-a.year))[0],x=>kindOf(x)],
     ['Also from '+a.country,o.filter(x=>x.country===a.country&&x.cat!==a.cat)[0],x=>kindOf(x)]].filter(s=>s[1]).slice(0,4);
   el.innerHTML=`<div class="section-head"><div><h2 class="h3">Where next?</h2></div></div><div class="ex">${S.map(([l,x,st])=>`<div class="ex-i"><span class="ex-l">${esc(l)}</span>${card(x,null,st(x))}</div>`).join('')}</div>`}
 $('#explore').addEventListener('click',e=>{const c=e.target.closest('.pcard[data-id]');if(c)openPlane(byId(+c.dataset.id))});
@@ -477,6 +478,7 @@ function weak(a){const w=[];
   if(/Airliner|Regional|Transport|Tanker|AEW|Business/.test(a.cat))w.push('Large, slow and non-manoeuvring: defenceless against fighters or surface-to-air missiles without escort.');
   if(a.range<1500)w.push(`Short reach (~${fmt(a.range)} km): needs bases close to the fight or tanker support.`);
   if(a.speed>2000)w.push('Afterburner at high speed burns fuel very fast and lights up infrared sensors.');
+  if(a.status==='X')w.push('Cancelled before it was built: figures were only targets.');
   if(a.status==='P')w.push('Still in development: figures are targets, not proven in service.');
   return w}
 
@@ -630,16 +632,16 @@ const QS=[
  {e:'globe',q:'Which can fly the farthest?',v:a=>a.range,say:a=>{const h=a.range/100,H=Math.round(h),D=Math.round(h/24);return`${a.range<1?fmt(a.range*1000)+' m':fmt(a.range)+' km'} without stopping: like riding in a car for `+(h<1?(M=>`${M} minute${M===1?'':'s'}`)(Math.max(1,Math.round(h*60))):h<48?`${H} hour${H===1?'':'s'}`:`${D} days and nights`)}},
  {e:'weight',q:'Which is the heaviest?',v:a=>a.mtow,say:a=>`up to ${fmt(a.mtow,1)} tonnes: ${a.mtow/6<.8?'lighter than one elephant':'as heavy as '+about(a.mtow/6,'elephant','elephants')}`,ico:a=>icons('ele',a.mtow/6),pc:'ele'},
  {e:'people',q:'Which carries the most people?',v:a=>(a.crew||0)+(a.pax||0),say:a=>{const n=(a.crew||0)+(a.pax||0);return n?`${fmt(n)} ${n===1?'person':'people'}${a.pax?` (${fmt(a.pax)} passengers)`:''}`:'nobody on board: pilots fly it from the ground'},ico:a=>{const n=(a.crew||0)+(a.pax||0);return n<=20?icons('person',n):n<=200?icons('person',n/10)+' <small>(each figure = 10 people)</small>':icons('person',n/50)+' <small>(each figure = 50 people)</small>'},pc:'ppl'},
- {e:'cake',q:'Which is the oldest?',v:a=>a.year>YEAR?-1e9:-a.year,none:L=>L.every(a=>a.year>YEAR)&&'None of them has flown yet!',say:a=>{const y=YEAR-a.year;return a.year>YEAR?`not flying yet: first flight planned for ${a.year}`:`first flew in ${a.year}: ${y===0?'this year':y===1?'1 year ago':y+' years ago'}`}},
+ {e:'cake',q:'Which is the oldest?',v:a=>notYet(a)?-1e9:-a.year,none:L=>L.every(notYet)&&'None of them has flown yet!',say:a=>{const y=YEAR-a.year;return a.status==='X'?'never flew: the plan was cancelled':notYet(a)?`not flying yet: first flight planned for ${a.year}`:`first flew in ${a.year}: ${y===0?'this year':y===1?'1 year ago':y+' years ago'}`}},
  {e:'swirl',q:'Which turns the best?',mil:1,v:a=>a.agil,say:a=>`${a.agil} out of 10 for turning`,ico:a=>stars(a.agil/2),pc:'star'},
  {e:'ghost',q:'Which hides best from radar?',mil:1,v:stealthScore,say:a=>`${stealthScore(a).toFixed(1)} out of 10 for hiding`,ico:a=>stars(stealthScore(a)/2),pc:'star'},
  {e:'radar',q:'Which can see the farthest?',mil:1,v:a=>a.radar,say:a=>a.radar?`its radar sees ${fmt(a.radar)} km away`:(a.crew?'no radar: the pilot looks out of the window':'no radar: it uses cameras and help from the ground')}];
 /* Easy view: a scoreboard, a to-scale line-up, then one row per question with a column per plane */
 const SV={ruler:a=>`${fmt(a.len,1)} m`,wings:a=>`${fmt(a.span,1)} m`,speed:a=>`${fmt(a.speed)} km/h`,up:a=>a.ceil<1?`${fmt(a.ceil*1000)} m`:`${fmt(a.ceil,1)} km`,globe:a=>a.range<1?`${fmt(a.range*1000)} m`:`${fmt(a.range)} km`,
-  weight:a=>`${fmt(a.mtow,1)} t`,people:a=>fmt((a.crew||0)+(a.pax||0)),cake:a=>a.year>YEAR?'Not yet':String(a.year),swirl:a=>`${a.agil} / 10`,ghost:a=>`${stealthScore(a).toFixed(1)} / 10`,radar:a=>a.radar?`${fmt(a.radar)} km`:'None'};
-const BV={cake:a=>Math.max(0,YEAR-a.year)};                         // bar for "oldest" = years since first flight
+  weight:a=>`${fmt(a.mtow,1)} t`,people:a=>fmt((a.crew||0)+(a.pax||0)),cake:a=>a.status==='X'?'Never flew':notYet(a)?'Not yet':String(a.year),swirl:a=>`${a.agil} / 10`,ghost:a=>`${stealthScore(a).toFixed(1)} / 10`,radar:a=>a.radar?`${fmt(a.radar)} km`:'None'};
+const BV={cake:a=>notYet(a)?0:YEAR-a.year};                         // bar for "oldest" = years since first flight
 const NONE={radar:'None of them has a radar.',people:'None of them carries people: pilots fly them from the ground.'};
-const soon=a=>a.year>YEAR;
+const soon=notYet;
 function results(L){const mil=L.every(isMil);return QS.filter(q=>!q.mil||mil).map(q=>{const vals=L.map(q.v),top=Math.max(...vals);
   const none=(q.none&&q.none(L))||(NONE[q.e]&&top<=0&&NONE[q.e]),tie=!none&&vals.every(v=>v===top),win=L.map((a,i)=>!none&&!tie&&vals[i]===top);
   const raw=L.map(a=>Math.max(0,+(BV[q.e]||q.v)(a)||0)),bmx=Math.max(...raw),pos=raw.filter(v=>v>0),sq=pos.length>1&&bmx/Math.min(...pos)>20; // squeeze huge gaps so small ones still show
@@ -659,7 +661,7 @@ function easy(L){const Q=ezQ(L),key=L.map(a=>a.id).join();if(key!==ez.key)ez={ke
   return`<section class="q1" aria-labelledby="q1H"><p class="q1-p"><span>Question ${n} of ${Q.length}</span>${Q.map((x,i)=>`<i aria-hidden="true" class="${i<ez.i?'on':i===ez.i?'now':''}"></i>`).join('')}</p>
     <h2 id="q1H" tabindex="-1">${L.length===2&&PZQ[q.e]?PZQ[q.e]:q.q}</h2>
     <p class="q1-s${open?(ez.g>=0&&win[ez.g]?' ok':''):''}">${!open?'Tap the one you think.':ez.g<0?'Here is the answer.':win[ez.g]?'You got it!':`Good try! It’s the ${esc(wname(L,win))}.`}</p>
-    <div class="q1-o">${L.map((a,i)=>`<button type="button" class="q1-b${open?(win[i]?' win':' lose'):''}" data-g="${i}" style="--sc:${SLOT[i]}"${open?' disabled':''}><img alt="" src="${pic(a)}" width="360" height="220"><span><b>${esc(a.name)}</b>${open?`<span class="q1-v">${SV[q.e](a)}${soon(a)?' (a guess)':''}</span><span class="bd-bar" aria-hidden="true"><i style="width:${bar[i]>0?Math.max(4,bar[i]*100).toFixed(1):0}%"></i></span>`:''}</span>${open&&win[i]?`<i class="q1-t" aria-label="${shared?'Shared winner':'Winner'}" role="img">${ic('trophy')}</i>`:''}</button>`).join('')}</div>
+    <div class="q1-o">${L.map((a,i)=>`<button type="button" class="q1-b${open?(win[i]?' win':' lose'):''}" data-g="${i}" style="--sc:${SLOT[i]}"${open?' disabled':''}><img alt="" src="${pic(a)}" width="360" height="220"><span><b>${esc(a.name)}</b>${open?`<span class="q1-v">${SV[q.e](a)}${soon(a)&&q.e!=='cake'?' (a guess)':''}</span><span class="bd-bar" aria-hidden="true"><i style="width:${bar[i]>0?Math.max(4,bar[i]*100).toFixed(1):0}%"></i></span>`:''}</span>${open&&win[i]?`<i class="q1-t" aria-label="${shared?'Shared winner':'Winner'}" role="img">${ic('trophy')}</i>`:''}</button>`).join('')}</div>
     ${open?`<p class="q1-say">${(t=>t[0].toUpperCase()+t.slice(1))(q.say(L[win.indexOf(true)]))}.${sq?' <small>(The bars are squeezed so the small one still shows.)</small>':''}</p><button type="button" class="btn btn-primary btn-lg" data-ez="next">${n<Q.length?'Next question':'See how you did'}${ic('arrow')}</button>`:'<button type="button" class="qc-skip" data-ez="skip">Just show me</button>'}</section>`}
 $('#bars').addEventListener('click',e=>{const b=e.target.closest('[data-ez],[data-g]');if(!b)return;const L=cmp.map(byId),Q=ezQ(L),k=b.dataset.ez,live=models.length===L.length&&models.every((g,i)=>g.userData.a===L[i]);
   if(k==='new'){cmp=surprise();syncCmp();showCompare();renderList();$('#hud').scrollIntoView({block:'center'});$('#q1H').focus({preventScroll:true});return}
@@ -672,7 +674,7 @@ function surprise(){const L=FAMOUS.filter(a=>!cmp.includes(a.id)),x=L[Math.floor
 /* Expert: every figure with units, best value per row marked */
 const H2H={};
 function proRows(L){const tk=L.map(takeoff),f1=(v,d=1)=>fmt(v,d),mil=L.some(isMil);
-  const R=[['General'],['Maker',a=>a.maker],['Country',a=>a.country],['Type',a=>a.cat],['Status',a=>ST[a.status]],['First flight',a=>a.year],['Crew',a=>a.crew||'Uncrewed'],['Passengers (max)',a=>a.pax?fmt(a.pax):'–','hi',a=>a.pax],['Engines',a=>a.eng],
+  const R=[['General'],['Maker',a=>a.maker],['Country',a=>a.country],['Type',a=>a.cat],['Status',a=>ST[a.status]],['First flight',a=>a.status==='X'?'Never flew':a.year],['Crew',a=>a.crew||'Uncrewed'],['Passengers (max)',a=>a.pax?fmt(a.pax):'–','hi',a=>a.pax],['Engines',a=>a.eng],
    ['Size and weight'],['Length',a=>`${f1(a.len)} m (${fmt(a.len*3.281)} ft)`,'hi',a=>a.len],['Wingspan / rotor',a=>`${f1(a.span)} m (${fmt(a.span*3.281)} ft)`,'hi',a=>a.span],['Max takeoff weight',a=>`${f1(a.mtow)} t (${fmt(a.mtow*2204.6)} lb)`,'hi',a=>a.mtow],
    ['Performance'],['Top speed',a=>`${fmt(a.speed)} km/h (${fmt(a.speed/1.852)} kn)`,'hi',a=>a.speed],['Mach number (at 11 km)',a=>(a.speed/1062).toFixed(2),'hi',a=>a.speed],['Range',a=>`${fmt(a.range)} km (${fmt(a.range/1.852)} nmi)`,'hi',a=>a.range],['Service ceiling',a=>`${fmt(a.ceil*1000)} m (${fmt(a.ceil*3281)} ft)`,'hi',a=>a.ceil],
    ['Takeoff run, estimate',(a,i)=>tk[i].vert?'Vertical':`${fmt(tk[i].d)} m`,'lo0',(a,i)=>tk[i].vert?0:tk[i].d],['Lift-off speed, estimate',(a,i)=>tk[i].vert?'–':`${tk[i].v} km/h`,'lo',(a,i)=>tk[i].vert?0:tk[i].v],['Time to lift-off, estimate',(a,i)=>`${tk[i].t} s`,'lo',(a,i)=>tk[i].t]];
