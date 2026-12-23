@@ -67,15 +67,17 @@ const match=(a,q)=>{const n=norm(q||'');return!n||norm(a.name+' '+a.maker+' '+a.
 
 /* ---------- home ---------- */
 const halfS=x=>{const r=Math.round(x*2)/2;return r%1?(Math.floor(r)||'')+'½':String(r)};
+// each measurement gets its own kind of picture: buses for length, a dial for speed, people for seats, a counter for the year
+const busRow=n=>{const w=26*(n<.75?1:Math.round(n*2)/2);return`<svg class="buses" viewBox="0 0 ${w} 15" style="width:${w}px">${Array.from({length:Math.ceil(w/26)},(_,i)=>`<g transform="translate(${i*26})"><rect x="1" y="1" width="24" height="11" rx="2.5" fill="#FFC23D"/><path d="M4 4h4v3H4zM10 4h4v3h-4zM16 4h6v3h-6z" fill="#1B2740"/><circle cx="7" cy="12" r="2.4" fill="#C6D0E1"/><circle cx="19" cy="12" r="2.4" fill="#C6D0E1"/></g>`).join('')}</svg>`};
+const SEATS=`<svg class="riders" viewBox="0 0 76 32">${[14,38,62].map((x,i)=>`<g fill="${['#8FC2FF','#FFD39A','#8FE0BC'][i]}"><circle cx="${x}" cy="9" r="6.5"/><path d="M${x-11} 32v-3a11 11 0 0 1 22 0v3z"/></g>`).join('')}</svg>`;
 function factsFor(a){const f=[],bus=a.len/12,r=a.speed/120;
-  f.push({i:'ruler',p:a.len/85,b:bus<.75?'Shorter than a bus':`${halfS(bus)} school bus${bus>=1.25?'es':''}`,s:`long, nose to tail (${fmt(a.len,1)} m)`});
-  f.push({i:'speed',p:Math.sqrt(a.speed/3600),b:r<1.3?'Car speed':`${Math.round(r)}× faster`,s:r<1.3?`about ${fmt(a.speed)} km/h`:'than a car on the motorway'});
-  if(a.pax>0)f.push({i:'people',p:Math.sqrt(a.pax/560),b:`${fmt(a.pax)} people`,s:'can ride inside'});
-  else if(a.year>YEAR)f.push({i:'cake',p:1,b:String(a.year),s:'first flight planned'});
-  else{const y=YEAR-a.year;f.push({i:'cake',p:(a.year-1900)/135,b:String(a.year),s:`first flight, ${y===0?'this year':y===1?'1 year ago':y+' years ago'}`})}
+  f.push({g:busRow(bus),b:bus<.75?'Shorter than a bus':`${halfS(bus)} school bus${bus>=1.25?'es':''}`,s:`long, nose to tail (${fmt(a.len,1)} m)`});
+  f.push({g:`<i class="dial" style="--n:${Math.round(-90+180*Math.min(1,Math.sqrt(a.speed/3600)))}deg"></i>`,b:r<1.3?'Car speed':`${Math.round(r)}× faster`,s:r<1.3?`about ${fmt(a.speed)} km/h`:'than a car on the motorway'});
+  if(a.pax>0)f.push({g:SEATS,b:`${fmt(a.pax)} people`,s:'can ride inside'});
+  else{const y=YEAR-a.year;f.push({g:`<i class="year">${[...String(a.year)].map(d=>`<i>${d}</i>`).join('')}</i>`,b:y<0?'First flight planned':y===0?'This year':y===1?'1 year ago':y+' years ago',s:y<0?`for ${a.year}`:`first flew in ${a.year}`})}
   return f}
 const lede=a=>{const k=kindOf(a).toLowerCase(),st=a.status==='A'?'still flying today':a.status==='R'?'retired now, but still famous':'still being built';return`${/^[aeiou]/.test(k)?'An':'A'} ${k} from ${a.country}, ${st}.`};
-const factHTML=f=>f.map(x=>`<li class="fact"><i class="dial" aria-hidden="true" style="--n:${Math.round(-120+240*Math.max(0,Math.min(1,x.p)))}deg">${ic(x.i,'ico ico-sm')}</i><b>${esc(x.b)}</b><span>${esc(x.s)}</span></li>`).join('');
+const factHTML=f=>f.map(x=>`<li class="fact"><div class="meas" aria-hidden="true">${x.g}</div><b>${esc(x.b)}</b><span>${esc(x.s)}</span></li>`).join('');
 const potdPool=A.filter(a=>own(a)&&a.status!=='P'&&a.cat!=='Electronic warfare');
 // the day's plane is always a well-known one; "Another plane" can be any
 const DAILY=['F-22 Raptor','Concorde','Spitfire','SR-71 Blackbird','Airbus A380-800','AH-64E Apache','B-17 Flying Fortress','F-16 Block 70 Viper','An-225 Mriya','V-22 Osprey','Boeing 747-400','Su-57 Felon','Wright Flyer','C-130J Super Hercules','Eurofighter Typhoon','Douglas DC-3','A-10C Thunderbolt II','Gripen E','P-51 Mustang','B-2 Spirit','U-2 Dragon Lady','MiG-21 Fishbed'].map(n=>A.find(a=>a.name===n)).filter(Boolean);
