@@ -139,6 +139,8 @@ let R3=null;try{if(window.THREE)R3=new THREE.WebGLRenderer({antialias:true})}cat
 if(!R3){const m=document.createElement('section');m.className='wrap no3d';m.innerHTML=`<h1 tabindex="-1">3D can't start on this device</h1><p>${window.THREE?'This browser has 3D graphics (WebGL) turned off.':'The 3D engine could not load. Check the internet connection and reload.'} You can still explore every plane's picture on the home page.</p><a class="btn btn-primary" href="#home">Back to home</a>`;$('#app').before(m);
   const nav=md=>$$('header nav a').forEach(x=>x.dataset.m===md?x.setAttribute('aria-current','page'):x.removeAttribute('aria-current'));
   const r=()=>{const h=location.hash.slice(1),home=!['viewer','compare','simulate'].includes(h);mode=home?'home':h;$('#home').hidden=!home;$('#app').hidden=true;m.hidden=home;nav(mode);scrollTo(0,0)};addEventListener('hashchange',r);r();throw new Error('Hangar 360: 3D unavailable')}
+// phones, tablets and small computers: a lighter shadow, and the photo-real viewer (a second 3D engine) starts only when asked
+const LITE=matchMedia('(pointer:coarse)').matches||navigator.deviceMemory<4;
 const T=window.THREE, view=$('#view');R3.setPixelRatio(Math.min(devicePixelRatio,2));LOOK.renderer(R3);
 view.prepend(R3.domElement);$('#loading').remove();
 /* clean studio look: soft gradient sky, reflections from a blurred studio sky, one soft shadow */
@@ -146,7 +148,7 @@ const HOR=0xeef3f9;const scene=new T.Scene();
 const bg=(()=>{const c=document.createElement('canvas');c.width=4;c.height=256;const x=c.getContext('2d'),g=x.createLinearGradient(0,0,0,256);g.addColorStop(0,'#8ec5fb');g.addColorStop(.55,'#d8edff');g.addColorStop(1,'#eef6fd');x.fillStyle=g;x.fillRect(0,0,4,256);const t=new T.CanvasTexture(c);t.encoding=T.sRGBEncoding;return t})();
 scene.background=bg;scene.fog=new T.Fog(HOR,120,700);scene.environment=LOOK.env(R3);
 const cam=new T.PerspectiveCamera(40,1,.1,3000);
-const LT=LOOK.lights(scene);let shadowR=12;
+const LT=LOOK.lights(scene);if(LITE){LT.key.shadow.mapSize.set(1024,1024);LT.key.shadow.radius=6}let shadowR=12;
 let world=new T.Group();scene.add(world);
 const YAW0=.75,orb={th:.9,ph:1.22,d:17,th0:.04,ph0:1.3,d0:17,tgt:new T.Vector3(),tgt0:new T.Vector3(),spin:true,yaw:YAW0,go:null};
 function placeCam(){const{th,ph,tgt}=orb,asp=cam.aspect>0&&isFinite(cam.aspect)?cam.aspect:1.6,d=orb.d*Math.min(mode==='viewer'?1.55:2,Math.max(1,1.3/asp));cam.position.set(tgt.x+d*Math.sin(ph)*Math.cos(th),tgt.y+d*Math.cos(ph),tgt.z+d*Math.sin(ph)*Math.sin(th));cam.lookAt(tgt)}
@@ -188,7 +190,7 @@ $('#bReset').onclick=()=>{orb.go=null;if(mode==='compare'){orb.th=orb.th0;orb.ph
 const EXT='h360-sketchfab';let ext=true;try{ext=localStorage.getItem(EXT)!=='0'}catch(e){}
 function setExt(v){ext=v;try{v?localStorage.removeItem(EXT):localStorage.setItem(EXT,'0')}catch(e){}want.viewer=v;if(v)setVul(false);$('#extOff').hidden=!v;rerender();renderList()}
 // Only Look around has photo-real models. Compare always uses our own: they share one true scale, and two Sketchfab viewers at once were too slow
-const want={viewer:true};
+const want={viewer:!LITE};
 // Our own model shows at once while the photo-real one loads unseen behind it. realOn = photo-real is what you see now
 let realOn=false;const SF='https://sketchfab.com',load={n:0,ok:new Set,all:0,held:false,busy:false,late:false,slow:0,go:false}; // go = our own model is on screen, so the photo-real download may start
 const wanted=()=>ext&&!!want[mode],keyOf=L=>L.map(a=>a.id).join(),loaded=L=>wanted()&&$('#real').dataset.k===keyOf(L)&&load.ok.size===load.all&&!load.held;
@@ -268,10 +270,21 @@ function legend(){$('#legend').innerHTML=vulOn?Object.entries({engine:'Engines: 
 function hud(t,s){$('#ttl').textContent=t;$('#sub').textContent=s}
 
 /* ---------- viewer ---------- */
+// the box over the 3D view: the plane's picture while its model downloads, or when the device has stopped 3D
+function wait3d(L,t,label,act){const b=$('#busy');b.hidden=!t;if(!t)return;b.innerHTML=`<div>${L.map(a=>`<img alt="" src="${pic(a)}" width="360" height="220">`).join('')}<p role="status">${esc(t)}</p>${label?`<button type="button" class="btn btn-primary btn-sm">${esc(label)}</button>`:''}</div>`;
+  if(label)b.querySelector('button').onclick=act}
+/* phones can switch 3D off when memory runs out. Drop the photo-real viewer, then draw again as soon as the device allows it */
+let lost=false,slowT=0;
+const again=()=>{history.replaceState({sel,cmp},'');location.reload()};
+const lostBox=(stuck)=>{hsClear();dropTags();stuck?wait3d(cur(),'This device stopped the 3D picture.','Show the plane again',again):wait3d(cur(),'One moment, bringing the plane back…')};
+R3.domElement.addEventListener('webglcontextlost',e=>{e.preventDefault();lost=true;if(realOn||mode==='home')return;clearTimeout(slowT);want.viewer=false;showReal(cur());lostBox();setTimeout(()=>{if(lost&&!realOn&&mode!=='home')lostBox(true)},4000)});
+R3.domElement.addEventListener('webglcontextrestored',()=>{lost=false;scene.environment=LOOK.env(R3);if(!realOn&&mode!=='home')rerender()});
 let ver=0;const later=(L,f)=>{const v=++ver;realOn=mode!=='simulate'&&realOn&&loaded(L);if(!realOn){const g=f;load.go=false;f=()=>{g();setTimeout(()=>{if(v!==ver||mode==='simulate'||mode==='home')return;load.go=true;showReal(cur())},700)}}anim=null;dropTags();hsClear();
-  if(mode!=='simulate'&&realOn){$('#busy').hidden=true;f();return} // canvas hidden behind the Sketchfab viewer: nothing to download yet
-  if(L.some(a=>modelKey(a)&&!hasFG(a)))$('#busy').hidden=false;needFG(L).then(()=>{if(v!==ver)return;$('#busy').hidden=true;f()})};
-function showViewer(){const a=byId(sel),r=real(a);$('#bTake').hidden=$('#bFight').hidden=!r;later([a],()=>viewerScene(a));showInfo(a)}
+  clearTimeout(slowT);if(mode!=='simulate'&&realOn){wait3d();f();return} // canvas hidden behind the Sketchfab viewer: nothing to download yet
+  if(lost){lostBox(true);return}
+  if(L.some(a=>modelKey(a)&&!hasFG(a))){wait3d(L,'Loading the 3D model…');slowT=setTimeout(()=>{if(v===ver)wait3d(L,'The internet looks slow. Still loading the 3D model…','Try again',()=>{retryFG(L);wait3d(L,'Trying again…')})},12000)}
+  needFG(L).then(()=>{if(v!==ver)return;clearTimeout(slowT);if(lost){lostBox(true);return}wait3d();f()})};
+function showViewer(){const a=byId(sel),r=real(a);if(LITE&&showViewer.id!==sel){want.viewer=realOn=false}showViewer.id=sel;$('#bTake').hidden=$('#bFight').hidden=!r;later([a],()=>viewerScene(a));showInfo(a)}
 const shape=L=>{const el=$('#shape'),st=L.filter(borrowed),bad=L.filter(badFG);el.hidden=!(st.length||bad.length)||realOn||mode==='simulate';
   el.textContent=!st.length?'':st.length===1&&L.length===1?`Look-alike: we don’t have this exact plane in 3D yet, so here is a similar one, the ${stand(st[0])}.`:`Look-alike${st.length>1?'s':''} shown for ${st.map(a=>a.name).join(' and ')}.`;
   if(bad.length)el.textContent+=` The 3D model${bad.length>1?'s':''} of ${bad.map(a=>a.name).join(' and ')} could not load, so you see ${bad.length>1?'simple shapes':'a simple shape'}.`;
@@ -750,5 +763,6 @@ function route(){const h=location.hash.slice(1),known=['viewer','compare','simul
     if(!$('#sb').dataset.set||$('#sa').value==$('#sb').value){$('#sb').value=+$('#sa').value===id('Su-57 Felon')?id('F-22 Raptor'):id('Su-57 Felon');$('#sb').dataset.set=1}runSim()}
   legend();renderList();if(moved)$('#ttl').focus({preventScroll:true})}
 $('.skip').onclick=e=>{e.preventDefault();const h=$(mode==='home'?'#homeT':'#ttl');h.focus()};
+{const h=history.state;if(h&&byId(h.sel)){sel=h.sel;if(Array.isArray(h.cmp)&&h.cmp.every(i=>byId(i)))cmp=h.cmp;history.replaceState(null,'')}} // back after "Show the plane again"
 addEventListener('hashchange',route);resize();route();loop();
 }

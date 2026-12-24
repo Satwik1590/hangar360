@@ -8,8 +8,14 @@ window.fgKey=keyOf;window.modelKey=modelKey;window.hasFG=window.badFG=()=>false;
 if(!window.THREE)return; // 3D engine missing: app.js shows a message
 const T=THREE,wait={},BAD={};window.badFG=a=>!!BAD[modelKey(a)]; // its model file could not be loaded
 window.FG=window.FG||{};
-window.loadFG=key=>FG[key]?Promise.resolve(FG[key]):wait[key]=wait[key]||new Promise((ok,no)=>{const s=document.createElement('script');s.src='fg/'+key+'.js';
-  s.onload=()=>FG[key]?ok(FG[key]):no(new Error(key));s.onerror=()=>{delete wait[key];s.remove();no(new Error(key))};document.head.append(s)});
+// A download that fails is tried again twice; one that hangs gets a second try after 30 s and is given up after 90 s, so the page never waits for ever.
+const more={};window.retryFG=L=>L.map(modelKey).forEach(k=>more[k]&&more[k]());
+window.loadFG=key=>FG[key]?Promise.resolve(FG[key]):wait[key]=wait[key]||new Promise((ok,no)=>{let n=0,open=0,done=false;
+  const end=(f,v)=>{if(done)return;done=true;clearTimeout(t1);clearTimeout(t2);delete more[key];delete wait[key];f(v)};
+  const get=()=>{if(done||n>4)return;const s=document.createElement('script'),i=n++;open++;s.src='fg/'+key+'.js'+(i?'?try='+i:'');
+    s.onload=()=>{open--;s.remove();FG[key]?end(ok,FG[key]):bad()};s.onerror=()=>{open--;s.remove();bad()};document.head.append(s)};
+  const bad=()=>{if(done||open)return;n<3?setTimeout(get,1200*n):end(no,new Error(key))};
+  const t1=setTimeout(get,30000),t2=setTimeout(()=>end(no,new Error(key)),90000);more[key]=get;get()});
 // resolves when every aircraft in L that has a real model is loaded (failures fall back to the simple shape)
 window.needFG=L=>Promise.all(L.map(modelKey).filter(Boolean).map(k=>loadFG(k).then(d=>{delete BAD[k];return d},()=>{BAD[k]=1;return null})));
 const bytes=b=>Uint8Array.from(atob(b),c=>c.charCodeAt(0)).buffer;
